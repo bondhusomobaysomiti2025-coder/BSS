@@ -70,6 +70,16 @@ header .hn small{display:block;font-size:11px;opacity:.85;white-space:nowrap;ove
 .card[data-a]{cursor:pointer}
 .card.big[data-a] small{color:#cfe6e4}
 details summary .av{margin-right:8px}
+
+:root{--a:var(--p)}
+body{background:var(--bg);color:var(--t)}
+.card,.row,nav,input,select,textarea{background:var(--w);color:var(--t)}
+.card.big{background:var(--p);color:#fff}
+.mq{color:#5a4500}
+details summary,.mk,.box a,.box h1,nav a.on{color:var(--a)}
+.row[data-a]{cursor:pointer}
+nav a{position:relative}
+.bd{position:absolute;top:2px;right:12px;background:var(--r);color:#fff;border-radius:99px;font-size:11px;padding:0 6px}.bd:empty{display:none}
 </style></head>
 <body><div id="app"></div><div id="toast"></div>
 <script type="module">
@@ -84,7 +94,7 @@ const ADMIN_EMAIL="bondhusomobaysomiti2025@gmail.com";
 
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 let lang=localStorage.getItem("bss_lang")||"bn",B={};try{B=JSON.parse(localStorage.getItem("bss_b")||"{}")}catch(e){}
-let me=null,S={mode:"closed",openUntil:0,...B},tab="",regName="",mode="in";
+let me=null,S={mode:"closed",openUntil:0,...B},tab="",sub="",regName="",mode="in";
 const $=s=>document.querySelector(s),A=$("#app");
 const en=()=>lang==="en",loc=()=>en()?"en-US":"bn-BD";
 const D={
@@ -110,6 +120,7 @@ nWrite:["নোটিশ লিখুন","Write notice"],nFrom:["কখন থ�
 needAD:["টাকা ও তারিখ দিন","Enter amount and date"],myProfile:["আমার প্রোফাইল","My profile"],chPhoto:["ছবি বদলান","Change photo"],name:["নাম","Name"],phone:["ফোন","Phone"],address:["ঠিকানা","Address"],savedP:["প্রোফাইল সংরক্ষিত","Profile saved"],
 cName:["নাম","Name"],cNid:["ভোটার আইডি নম্বর","National ID number"],cPhoto:["গ্রাহকের ছবি","Customer photo"],cNidImg:["ভোটার আইডি কার্ডের ছবি","ID card photo"],cJob:["কোথায় চাকরি করেন","Workplace"],cPost:["পদ","Position"],cSal:["মাসিক বেতন","Monthly salary"],guar:["জামিনদার","Guarantor"],gName:["জামিনদারের নাম","Guarantor name"],gPhone:["জামিনদারের ফোন","Guarantor phone"],gMem:["অথবা সদস্য জামিনদার বাছুন","Or choose a member guarantor"],custAdded:["গ্রাহক যোগ হয়েছে","Customer added"],salary:["বেতন","salary"],
 searchPh:["আইডি, নাম, মাস বা নম্বর দিয়ে খুঁজুন","Search by ID, name, month or number"],depList:["জমার তালিকা","Deposit list"],noApprDep:["এখনো অনুমোদিত জমা নেই","No approved deposits yet"],custCount:["গ্রাহক","customers"],
+theme:["থিম (রঙ)","Theme (colors)"],themeNote:["লোগোর রং থেকে বানানো থিম। বেছে নিলে সবার অ্যাপে বদলে যাবে।","Themes made from the logo colors. Applies to everyone."],msgs:["মেসেজ পাঠান","Send messages"],msgWrite:["মেসেজ লিখুন","Write a message"],send:["পাঠান","Send"],msgSent:["মেসেজ পাঠানো হয়েছে","Message sent"],sentList:["পাঠানো মেসেজ","Sent messages"],seen:["দেখেছে","seen"],inbox:["ইনবক্স","Inbox"],fromAdmin:["অ্যাডমিন","Admin"],newT:["নতুন","new"],noMsg:["কোনো মেসেজ নেই","No messages"],lang:["ভাষা","Language"],vis:["গ্রাহক হিসাব দেখার অনুমতি","Customer accounts access"],
 cardTap:["ক্লিক করে বিস্তারিত দেখুন","Tap for details"],instNote:["কিস্তি জমা হয়েছে","Installment saved"],pdate:["জমার তারিখ","Payment date"],collectNote:["আপডেট হয়েছে","Updated"]
 };
 const t=k=>(D[k]||[k,k])[en()?1:0];
@@ -130,9 +141,31 @@ const isOpen=()=>S.mode==="open"||(S.mode==="timed"&&S.openUntil>Date.now());
 const nowM=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
 const list=async(c,...w)=>(await getDocs(w.length?query(collection(db,c),...w):collection(db,c))).docs.map(d=>({...d.data(),id:d.id}));
 const isM=u=>u.role==="member"||u.role==="admin";
+const dtm=x=>new Date(x).toLocaleString(loc(),{dateStyle:"short",timeStyle:"short"});
+const store=()=>localStorage.setItem("bss_b",JSON.stringify({name:S.name,nameEn:S.nameEn,logo:S.logo,theme:S.theme}));
+const setL=l=>{lang=l;localStorage.setItem("bss_lang",lang);if(me){me.lang=l;updateDoc(doc(db,"users",me.id),{lang}).catch(()=>{});shell()}else login()};
+async function sendMsg(ids,text){const U=await list("users");for(const id of ids){const u=U.find(x=>x.id===id);await addDoc(collection(db,"messages"),{to:id,toName:u?u.name:"",text,read:false,by:me.name,createdAt:Date.now()})}}
+/* লোগো থেকে রং নিয়ে থিম */
+const hsl=(h,s,l)=>`hsl(${Math.round(h)} ${Math.round(s*100)}% ${Math.round(l*100)}%)`;
+const LCc={};
+const logoColors=src=>LCc[src]||(LCc[src]=new Promise(res=>{const def=[{h:185,s:.75},{h:138,s:.55}],i=new Image;i.onerror=()=>res(def);i.onload=()=>{try{
+ const c=document.createElement("canvas");c.width=c.height=48;const x=c.getContext("2d");x.drawImage(i,0,0,48,48);const d=x.getImageData(0,0,48,48).data,bk=Array.from({length:24},()=>({w:0,h:0,s:0}));
+ for(let k=0;k<d.length;k+=4){const r=d[k]/255,g=d[k+1]/255,b=d[k+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,df=mx-mn;if(df<.12||l<.12||l>.92)continue;const sa=df/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/df)%6:mx===g?(b-r)/df+2:(r-g)/df+4;h=(h*60+360)%360;const w=sa*(1-Math.abs(2*l-1)),o=bk[Math.floor(h/15)%24];o.w+=w;o.h+=h*w;o.s+=sa*w}
+ const a=bk.filter(o=>o.w>0).map(o=>({h:o.h/o.w,s:o.s/o.w,w:o.w})).sort((p,q)=>q.w-p.w);if(!a.length)return res(def);
+ const dist=(p,q)=>{const z=Math.abs(p-q)%360;return Math.min(z,360-z)},A1=a[0],B1=a.find(o=>dist(o.h,A1.h)>=30)||{h:(A1.h+45)%360,s:A1.s};res([A1,B1])}catch(e){res(def)}};i.src=src}));
+const THEMES={
+ classic:{n:["ডিফল্ট","Default"],f:()=>({p:"#0e5f66",g:"#2e9e4f",a:"#0e5f66",bg:"#f2f6f5",t:"#17302f",m:"#6b7f7e",w:"#ffffff"})},
+ logo:{n:["লোগো","Logo"],f:(a,b)=>({p:hsl(a.h,Math.min(.75,Math.max(.4,a.s)),.28),g:hsl(b.h,.55,.4),a:hsl(a.h,.6,.28),bg:hsl(a.h,.2,.95),t:hsl(a.h,.35,.13),m:hsl(a.h,.1,.42),w:"#ffffff"})},
+ swap:{n:["রং অদলবদল","Swapped"],f:(a,b)=>({p:hsl(b.h,Math.min(.75,Math.max(.4,b.s)),.28),g:hsl(a.h,.55,.4),a:hsl(b.h,.6,.28),bg:hsl(b.h,.2,.95),t:hsl(b.h,.35,.13),m:hsl(b.h,.1,.42),w:"#ffffff"})},
+ deep:{n:["গভীর","Deep"],f:(a,b)=>({p:hsl(a.h,.6,.17),g:hsl(b.h,.5,.38),a:hsl(a.h,.6,.2),bg:hsl(a.h,.12,.94),t:hsl(a.h,.35,.1),m:hsl(a.h,.1,.4),w:"#ffffff"})},
+ bright:{n:["উজ্জ্বল","Bright"],f:(a,b)=>({p:hsl(a.h,.7,.36),g:hsl(b.h,.65,.45),a:hsl(a.h,.7,.33),bg:hsl(a.h,.4,.93),t:hsl(a.h,.35,.14),m:hsl(a.h,.12,.42),w:"#ffffff"})},
+ dark:{n:["ডার্ক","Dark"],f:(a,b)=>({p:hsl(a.h,.45,.2),g:hsl(b.h,.5,.5),a:hsl(a.h,.6,.68),bg:hsl(a.h,.25,.08),t:hsl(a.h,.15,.92),m:hsl(a.h,.1,.62),w:hsl(a.h,.2,.14)})}
+};
+async function applyTheme(){try{const[c1,c2]=await logoColors(LG()),v=(THEMES[S.theme]||THEMES.classic).f(c1,c2),r=document.documentElement.style;
+ for(const k of["p","g","a","bg","t","m","w"])r.setProperty("--"+k,v[k]);document.querySelector('meta[name=theme-color]')?.setAttribute("content",v.p)}catch(e){}}
 const img=(file,mx=700)=>new Promise(r=>{const f=new FileReader;f.onload=()=>{const i=new Image;i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};i.src=f.result};f.readAsDataURL(file)});
 const fimg=(id,mx)=>{const f=$("#"+id).files[0];return f?img(f,mx):""};
-const loadS=async()=>{try{const x=await getDoc(doc(db,"settings","main"));if(x.exists()){S={mode:"closed",openUntil:0,...x.data()};localStorage.setItem("bss_b",JSON.stringify({name:S.name,nameEn:S.nameEn,logo:S.logo}))}}catch(e){}};
+const loadS=async()=>{try{const x=await getDoc(doc(db,"settings","main"));if(x.exists()){S={mode:"closed",openUntil:0,...x.data()};store()}await applyTheme()}catch(e){}};
 const M=h=>{closeM();const d=document.createElement("div");d.className="ov";d.dataset.a="bg";d.innerHTML=`<div class=md><button class="sm ghost" data-a=cm style="margin:0 0 8px">${t("back")}</button>${h}</div>`;document.body.append(d)};
 const closeM=()=>document.querySelector(".ov")?.remove();
 const av=(p,n,c="")=>p?`<img class="av ${c}" src="${p}">`:`<i class="av ${c}">${esc((n||"?").trim()[0]||"?")}</i>`;
@@ -186,13 +219,14 @@ function shell(){
  document.documentElement.lang=lang;
  if(me.role==="pending"||me.role==="blocked")return A.innerHTML=`<div class=box><img class=logo src="${LG()}"><h2>${me.role==="pending"?t("waiting"):t("blocked")}</h2><p class=mut>${me.role==="pending"?t("waitMsg"):t("blockMsg")}</p><button data-a=rl>${t("again")}</button><button class=ghost data-a=lg>🌐 ${en()?"বাংলা":"English"}</button><button class=ghost data-a=lo>${t("out")}</button></div>`;
  const ad=me.role==="admin";
- const T=ad?[["home","🏠"],["appr","✅"],["cust","🛒"],["mem","👥"],["dash","📊"],["calc","🧮"],["note","📢"],["set","⚙️"]]:[["home","🏠"],["pay","💸"],["mem","👥"],["note","📢"],...(isOpen()?[["dash","📊"]]:[])];
- A.innerHTML=`<header><img src="${LG()}"><div class=hn><b>${esc(nm())}</b><small>${SL()}</small></div><span data-a=pf>${av(me.photo,me.name)}</span><button class="sm ghost" data-a=lg>${en()?"বাং":"EN"}</button><button class=sm data-a=lo>${t("out")}</button></header><main id=v></main><nav>${T.map(x=>`<a data-a=tab data-i=${x[0]} class="${x[0]===tab?"on":""}"><i>${x[1]}</i>${t(x[0])}</a>`).join("")}</nav>`;
+ const T=ad?[["home","🏠"],["cust","🛒"],["mem","👥"],["dash","📊"],["set","⚙️"]]:[["home","🏠"],["pay","💸"],["mem","👥"],["inbox","📥"],...(isOpen()?[["dash","📊"]]:[]),["set","⚙️"]];
+ A.innerHTML=`<header><img src="${LG()}"><div class=hn><b>${esc(nm())}</b><small>${SL()}</small></div><span data-a=pf>${av(me.photo,me.name)}</span><button class=sm data-a=lo>${t("out")}</button></header><main id=v></main><nav>${T.map(x=>`<a data-a=tab data-i=${x[0]} class="${x[0]===tab?"on":""}"><i>${x[1]}</i>${t(x[0])}${x[0]==="inbox"?"<b class=bd id=bd></b>":""}</a>`).join("")}</nav>`;
+ if(!ad)list("messages",where("to","==",me.id),where("read","==",false)).then(a=>{const b=$("#bd");if(b)b.textContent=a.length?nn(a.length):""}).catch(()=>{});
  $("#v").innerHTML=`<p class=mut>${t("load")}</p>`;V[tab]().catch(e=>$("#v").innerHTML=`<p class=err>${esc(e.message)}</p>`);
 }
 
 const payRow=(p,ad)=>`<div class=row data-s="${esc(((p.name||"")+" "+(p.mid||"")+" "+(p.ref||"")+" "+p.month+" "+t(p.method)).toLowerCase())}"><div><b>${fmt(p.amount)}</b>${+p.fine?` <small style="display:inline;color:var(--r)">+ ${t("fine")} ${fmt(p.fine)}</small>`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}</div><div style="text-align:right"><span class="tag ${p.status}">${t(p.status)}</span>${ad?`<br><button class="sm red" data-a=dp data-i=${p.id}>✕</button>`:""}</div></div>`;
-const kc=(tb,lb,v,s="")=>`<div class=card data-a=tab data-i=${tb}><small>${lb}</small><h3>${v}</h3>${s}</div>`;
+const kc=(tb,lb,v,s="")=>`<div class=card data-a=${tb==="appr"?"gs":"tab"} data-i=${tb}><small>${lb}</small><h3>${v}</h3>${s}</div>`;
 
 const V={
  async home(){
@@ -203,14 +237,14 @@ const V={
    const sc=PR.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),act=sc.filter(s=>!s.done),late=act.filter(s=>s.late).length;
    const buy=sum(PR,"buy"),sell=sum(PR,"sell"),col=sc.reduce((s,x)=>s+x.paid,0);
    $("#v").innerHTML=`<div class="card big" data-a=tab data-i=dash><small>${t("capital")}</small><h2>${fmt(sum(ap,"amount"))}</h2><small>${t("fineTot")}: ${fmt(sum(ap,"fine"))}</small></div>
-   <div class=grid>${kc("mem",t("members"),nn(U.filter(isM).length))}${kc("appr",t("pendingPay"),nn(pp))}${kc("cust",t("customers"),nn(C.length))}${kc("cust",t("activeProd"),nn(act.length),`<small>${t("paidProd")}: ${nn(sc.length-act.length)}</small>`)}${kc("cust",t("lateProd"),nn(late))}${kc("set",t("pendingMem"),nn(pu))}${kc("dash",t("invest"),fmt(buy))}${kc("dash",t("sellTot"),fmt(sell))}${kc("dash",t("collected"),fmt(col))}${kc("dash",t("receivable"),fmt(sell-col))}</div>
-   ${kc("dash",t("profit"),fmt(sell-buy))}<button data-a=nc>+ ${t("newCust")}</button><button class=ghost data-a=tab data-i=calc>🧮 ${t("calc")}</button>`;
+   <div class=grid>${kc("mem",t("members"),nn(U.filter(isM).length))}${kc("appr",t("pendingPay"),nn(pp))}${kc("cust",t("customers"),nn(C.length))}${kc("cust",t("activeProd"),nn(act.length),`<small>${t("paidProd")}: ${nn(sc.length-act.length)}</small>`)}${kc("cust",t("lateProd"),nn(late))}${kc("appr",t("pendingMem"),nn(pu))}${kc("dash",t("invest"),fmt(buy))}${kc("dash",t("sellTot"),fmt(sell))}${kc("dash",t("collected"),fmt(col))}${kc("dash",t("receivable"),fmt(sell-col))}</div>
+   ${kc("dash",t("profit"),fmt(sell-buy))}<button data-a=nc>+ ${t("newCust")}</button><button class=ghost data-a=gs data-i=calc>🧮 ${t("calc")}</button>`;
    return}
-  const[P0,N0]=await Promise.all([list("payments",where("uid","==",me.id)),list("notices",where("target","in",["all",me.id]))]);
+  const[P0,N0,MS]=await Promise.all([list("payments",where("uid","==",me.id)),list("notices",where("target","in",["all",me.id])),list("messages",where("to","==",me.id))]);
   const P=P0.sort((a,b)=>b.createdAt-a.createdAt),NT=N0.filter(n=>(!n.from||n.from<=now)&&(!n.to||n.to>=now)),ap=P.filter(p=>p.status==="approved"),pp=P.filter(p=>p.status==="pending").length;
   $("#v").innerHTML=`${NT.length?`<div class=mq><div>📢 ${NT.map(n=>esc(n.text)).join("   •   ")}</div></div>`:""}<div class="card big" data-a=mp data-i=${me.id}><small>${t("myDep")}${me.mid?" · "+me.mid:""}</small><h2>${fmt(sum(ap,"amount"))}</h2><small>${t("fineTot")}: ${fmt(sum(ap,"fine"))}</small></div>
   <div class=grid><div class=card><small>${t("thisMonth")}</small><h3>${ap.some(p=>p.month===nowM())?t("paidDone"):t("notPaid")}</h3></div>${kc("mem",t("members"),t("cardTap"))}<div class=card><small>${t("pending")}</small><h3>${nn(pp)}</h3></div><div class=card data-a=tab data-i=pay><small>${t("pay")}</small><h3>＋</h3></div></div>
-  <h3>${t("history")}</h3>${fb()}${P.map(p=>payRow(p,false)).join("")||`<p class=mut>${t("noDep")}</p>`}`;
+  ${kc("inbox",t("inbox"),nn(MS.filter(m=>!m.read).length)+" "+t("newT"))}<h3>${t("history")}</h3>${fb()}${P.map(p=>payRow(p,false)).join("")||`<p class=mut>${t("noDep")}</p>`}`;
  },
  async pay(){$("#v").innerHTML=`<div class=card><h3>${t("monthly")}</h3>${df()}<button data-a=sdp data-i=${me.id}>${t("submit")}</button></div>`},
  async note(){
@@ -231,15 +265,15 @@ const V={
   <h3>${t("depList")}</h3>${fb()}${ap.map(p=>`<div class=row data-s="${esc(((p.name||"")+" "+(p.mid||"")+" "+p.month+" "+(p.ref||"")).toLowerCase())}"><div><b>${esc(p.name)}</b> ${p.mid?`<span class="tag approved">${p.mid}</span>`:""}<small>${esc(p.month)} · ${t(p.method)} · ${dt8(p.createdAt)}</small></div><div style="text-align:right"><b>${fmt(p.amount)}</b>${+p.fine?`<small>+ ${t("fine")} ${fmt(p.fine)}</small>`:""}</div></div>`).join("")||`<p class=mut>${t("noApprDep")}</p>`}`;
  },
  async appr(){
-  const P=await list("payments",where("status","==","pending"));
-  $("#v").innerHTML=`<h3>${t("payAppr")}</h3>${P.map(p=>`<div class=card><b>${esc(p.name)}</b> ${p.mid?`<span class="tag approved">${p.mid}</span>`:""} — ${fmt(p.amount)}${+p.fine?` + ${t("fine")} ${fmt(p.fine)}`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}<div><button class=sm data-a=pa data-i=${p.id}>${t("approve")}</button><button class="sm red" data-a=pr data-i=${p.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noPending")}</p>`}`;
+  const[U,P]=await Promise.all([list("users",where("role","==","pending")),list("payments",where("status","==","pending"))]);
+  $("#v").innerHTML=`<h3>${t("pendingMem")}</h3>${U.map(u=>`<div class=row><div>${av(u.photo,u.name)}<b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><div><button class=sm data-a=um data-i=${u.id}>${t("approve")}</button><button class="sm red" data-a=ub data-i=${u.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noReq")}</p>`}<h3>${t("payAppr")}</h3>${P.map(p=>`<div class=card><b>${esc(p.name)}</b> ${p.mid?`<span class="tag approved">${p.mid}</span>`:""} — ${fmt(p.amount)}${+p.fine?` + ${t("fine")} ${fmt(p.fine)}`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}<div><button class=sm data-a=pa data-i=${p.id}>${t("approve")}</button><button class="sm red" data-a=pr data-i=${p.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noPending")}</p>`}`;
  },
  async mem(){
   const ad=me.role==="admin";
   const[U0,P]=await Promise.all([list("users"),list("payments",where("status","==","approved"))]);
   if(ad)await ensureMid(U0);
   const tt={},ff={};P.forEach(p=>{tt[p.uid]=(tt[p.uid]||0)+(+p.amount||0);ff[p.uid]=(ff[p.uid]||0)+(+p.fine||0)});
-  $("#v").innerHTML=fb()+(U0.filter(isM).sort((a,b)=>(a.mid||"").localeCompare(b.mid||"")).map(u=>`<div class=card data-s="${esc((u.name+" "+(u.mid||"")+" "+(ad?u.email+" "+(u.phone||""):"")).toLowerCase())}">${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span>${u.role==="admin"?` <span class="tag pending">${t("adminTag")}</span>`:""}<small>${ad?esc(u.email)+" "+esc(u.phone||""):""}</small><p>${t("totalDep")}: <b>${fmt(tt[u.id])}</b> · ${t("fine")}: ${fmt(ff[u.id])}</p><button class=sm data-a=mp data-i=${u.id}>${t("profile")}</button>${ad?`<button class="sm" data-a=ad data-i=${u.id}>+ ${t("addInst")}</button><button class="sm ghost" data-a=rg data-i=${u.id}>${u.role==="admin"?t("remAdmin"):t("makeAdmin")}</button>`:""}</div>`).join("")||`<p class=mut>${t("noMem")}</p>`);
+  $("#v").innerHTML=fb()+(U0.filter(isM).sort((a,b)=>(a.mid||"").localeCompare(b.mid||"")).map(u=>`<div class=card data-s="${esc((u.name+" "+(u.mid||"")+" "+(ad?u.email+" "+(u.phone||""):"")).toLowerCase())}">${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span>${u.role==="admin"?` <span class="tag pending">${t("adminTag")}</span>`:""}<small>${ad?esc(u.email)+" "+esc(u.phone||""):""}</small><p>${t("totalDep")}: <b>${fmt(tt[u.id])}</b> · ${t("fine")}: ${fmt(ff[u.id])}</p><button class=sm data-a=mp data-i=${u.id}>${t("profile")}</button>${ad?`<button class="sm" data-a=ad data-i=${u.id}>+ ${t("addInst")}</button><button class="sm ghost" data-a=mg data-i=${u.id}>✉️</button><button class="sm ghost" data-a=rg data-i=${u.id}>${u.role==="admin"?t("remAdmin"):t("makeAdmin")}</button>`:""}</div>`).join("")||`<p class=mut>${t("noMem")}</p>`);
  },
  async cust(){
   const{C,PR,CP}=await CD();
@@ -249,26 +283,50 @@ const V={
   $("#v").innerHTML=`<div class=card><h3>🧮 ${t("calcT")}</h3><label>${t("prodPrice")}</label><input id=kp type=number inputmode=numeric><label>${t("downType")}</label><select id=kt><option value=pct>${t("pct")}</option><option value=amt>${t("amt")}</option></select><input id=kd type=number inputmode=decimal placeholder="${t("downVal")}" value=20><label>${t("months")}</label><input id=km type=number value=4><label>${t("profitPct")}</label><input id=kr type=number inputmode=decimal value="${S.profit??10}"><select id=kb><option value=tot ${S.pbasis!=="yr"?"selected":""}>${t("pTot")}</option><option value=yr ${S.pbasis==="yr"?"selected":""}>${t("pYr")}</option></select><label>${t("firstMonth")}</label><input id=ks type=month value="${nowM()}"><button data-a=cc>${t("calcBtn")}</button><button class=ghost data-a=cs>${t("saveProfit")}</button></div><div id=cr></div>`;
  },
  async set(){
-  const U=await list("users",where("role","==","pending"));
+  if(sub&&V[sub]){await V[sub]();$("#v").insertAdjacentHTML("afterbegin",`<button class="sm ghost" data-a=gs data-i="" style="margin:0 0 8px">${t("back")}</button>`);return}
+  const ad=me.role==="admin",L=ad?[["brand","🏷️"],["theme","🎨"],["appr","✅"],["note","📢"],["msgs","✉️"],["calc","🧮"],["vis","👁️"]]:[["note","📢"]];
+  $("#v").innerHTML=`<div class=card><h3>🌐 ${t("lang")}</h3><button class="sm ${en()?"ghost":""}" data-a=sl data-i=bn>বাংলা</button><button class="sm ${en()?"":"ghost"}" data-a=sl data-i=en>English</button></div>`+L.map(x=>`<div class=row data-a=gs data-i=${x[0]}><b>${x[1]} ${t(x[0])}</b><span>›</span></div>`).join("");
+ },
+ async brand(){
+  $("#v").innerHTML=`<div class=card><h3>${t("brand")}</h3><div style="text-align:center"><img src="${LG()}" style="width:80px;height:80px;border-radius:50%;object-fit:cover"></div><label>${t("nameBn")}</label><input id=bn value="${esc(S.name||"বন্ধু সমবায় সমিতি")}"><label>${t("nameEn")}</label><input id=be value="${esc(S.nameEn||"Bondhu Samabay Samity")}"><label>${t("logo")}</label><input id=bl type=file accept="image/*"><button data-a=sb>${t("save")}</button></div>`;
+ },
+ async theme(){
+  const[c1,c2]=await logoColors(LG()),dot=c=>`<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:${c};margin-right:4px;border:1px solid #8884"></span>`;
+  $("#v").innerHTML=`<div class=card><h3>🎨 ${t("theme")}</h3><small>${t("themeNote")}</small></div>`+Object.entries(THEMES).map(([k,th])=>{const v=th.f(c1,c2);return`<div class=row data-a=th data-i=${k}><div>${dot(v.p)}${dot(v.g)}${dot(v.bg)} <b>${th.n[en()?1:0]}</b></div>${(S.theme||"classic")===k?'<span class="tag approved">✓</span>':""}</div>`}).join("");
+ },
+ async vis(){
   const st=S.mode==="open"?t("stOpen"):isOpen()?`${t("stTimed")} (${new Date(S.openUntil).toLocaleTimeString(loc())})`:t("stClosed"),m=isOpen()?S.mode:"closed";
-  $("#v").innerHTML=`<div class=card><h3>${t("brand")}</h3><label>${t("nameBn")}</label><input id=bn value="${esc(S.name||"বন্ধু সমবায় সমিতি")}"><label>${t("nameEn")}</label><input id=be value="${esc(S.nameEn||"Bondhu Samabay Samity")}"><label>${t("logo")}</label><input id=bl type=file accept="image/*"><button data-a=sb>${t("save")}</button></div>
-  <details ${U.length?"open":""}><summary>${t("pendingMem")} (${nn(U.length)})</summary>${U.map(u=>`<div class=row><div>${av(u.photo,u.name)}<b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><div><button class=sm data-a=um data-i=${u.id}>${t("approve")}</button><button class="sm red" data-a=ub data-i=${u.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noReq")}</p>`}</details>
-  <div class=card><h3>${t("visQ")}</h3><p>${t("now")}<b>${st}</b></p>
+  $("#v").innerHTML=`<div class=card><h3>${t("visQ")}</h3><p>${t("now")}<b>${st}</b></p>
   <label><input type=radio name=md value=closed ${m==="closed"?"checked":""}>${t("rClosed")}</label>
   <label><input type=radio name=md value=timed ${m==="timed"?"checked":""}>${t("rTimed")}</label>
   <input id=hr type=number value=2 placeholder="${t("hrs")}"><small class=mut>${t("hrNote")}</small>
   <label><input type=radio name=md value=open ${m==="open"?"checked":""}>${t("rOpen")}</label>
   <button data-a=sv>${t("save")}</button></div>`;
+ },
+ async msgs(){
+  const[U,Ms]=await Promise.all([list("users"),list("messages")]);
+  $("#v").innerHTML=`<div class=card><h3>✉️ ${t("msgs")}</h3><label>${t("nTarget")}</label><select id=mus><option value=all>${t("allMem")}</option>${U.filter(isM).map(u=>`<option value=${u.id}>${esc((u.mid||"")+" · "+u.name)}</option>`).join("")}</select><textarea id=mxs placeholder="${t("msgWrite")}"></textarea><button data-a=mg3>${t("send")}</button></div><h3>${t("sentList")}</h3>`+(Ms.sort((a,b)=>b.createdAt-a.createdAt).map(m=>`<div class=card><small>→ ${esc(m.toName)} · ${dtm(m.createdAt)} · ${m.read?"✓ "+t("seen"):"•"}</small><p>${esc(m.text).replace(/\n/g,"<br>")}</p><a class=del data-a=mgd data-i=${m.id}>${t("nDel")}</a></div>`).join("")||`<p class=mut>${t("noMsg")}</p>`);
+ },
+ async inbox(){
+  const L=(await list("messages",where("to","==",me.id))).sort((a,b)=>b.createdAt-a.createdAt);
+  $("#v").innerHTML=L.map(m=>`<div class=card><small>${t("fromAdmin")} · ${dtm(m.createdAt)} ${m.read?"":`<span class="tag pending">${t("newT")}</span>`}</small><p>${esc(m.text).replace(/\n/g,"<br>")}</p></div>`).join("")||`<p class=mut>${t("noMsg")}</p>`;
+  await Promise.all(L.filter(m=>!m.read).map(m=>updateDoc(doc(db,"messages",m.id),{read:true})));const b=$("#bd");if(b)b.textContent="";
  }
 };
 
 const acts={
  sw(){mode=mode==="in"?"up":"in";login()},
- lg(){lang=en()?"bn":"en";localStorage.setItem("bss_lang",lang);if(me){me.lang=lang;updateDoc(doc(db,"users",me.id),{lang}).catch(()=>{});shell()}else login()},
+ lg(){setL(en()?"bn":"en")},sl(i){setL(i)},
+ async gs(i){tab="set";sub=i;await loadS();shell()},
+ async th(k){await setDoc(doc(db,"settings","main"),{theme:k},{merge:true});S.theme=k;store();await applyTheme();toast(t("saved"));shell()},
+ async mg(id){const u=(await getDoc(doc(db,"users",id))).data();M(`<h3>✉️ ${esc(u.name)}</h3><textarea id=mxm placeholder="${t("msgWrite")}"></textarea><button data-a=mg2 data-i=${id}>${t("send")}</button>`)},
+ async mg2(id){const x=$("#mxm").value.trim();if(!x)return toast(t("msgWrite"));await sendMsg([id],x);closeM();toast(t("msgSent"))},
+ async mg3(){const x=$("#mxs").value.trim(),u=$("#mus").value;if(!x)return toast(t("msgWrite"));const ids=u==="all"?(await list("users")).filter(y=>isM(y)&&y.id!==me.id).map(y=>y.id):[u];await sendMsg(ids,x);toast(t("msgSent"));shell()},
+ async mgd(id){if(!confirm(t("confirmDel")))return;await deleteDoc(doc(db,"messages",id));shell()},
  async go(){const e=$("#e").value.trim(),p=$("#p").value;try{if(mode==="up"){regName=$("#n").value.trim();if(!regName)return $("#m").textContent=t("needName");await createUserWithEmailAndPassword(auth,e,p)}else await signInWithEmailAndPassword(auth,e,p)}catch(x){$("#m").textContent=EM[x.code]?t(EM[x.code]):x.message}},
  async rs(){const e=$("#e").value.trim();if(!e)return $("#m").textContent=t("needEmail");try{await sendPasswordResetEmail(auth,e);toast(t("resetSent"))}catch(x){$("#m").textContent=EM[x.code]?t(EM[x.code]):x.message}},
  lo(){signOut(auth)},rl(){location.reload()},
- async tab(i){tab=i;await loadS();shell()},
+ async tab(i){tab=i;sub="";await loadS();shell()},
  bg(i,el,e){if(e.target===el)closeM()},cm:closeM,
  zm(i,el){M(`<img class=big src="${el.src}">`)},
  mk(i,el){el.textContent=el.textContent.includes("👁")?el.dataset.v:"👁 "+t("show")},
@@ -292,7 +350,7 @@ const acts={
   let refs="";if(ad){const R=await list("products",where("refUid","==",id));refs=R.length?`<details><summary>${t("refd")} (${nn(R.length)})</summary>${R.map(p=>`<div class=row><div><b>${esc(p.custName||"")}</b><small>${esc(p.name)} · ${fmt(p.sell)}</small></div></div>`).join("")}</details>`:""}
   M(`<details><summary>${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span></summary><p>${ad||own?`📧 ${esc(u.email)}<br>📞 ${esc(u.phone||"—")}<br>🏠 ${esc(u.address||"—")}<br>`:""}📅 ${t("joined")}: ${dt8(u.createdAt)}</p></details>
   <div class=grid><div class=card><small>${t("totalDep")}</small><h3>${fmt(sum(ap,"amount"))}</h3></div><div class=card><small>${t("fineTot")}</small><h3>${fmt(sum(ap,"fine"))}</h3></div></div>
-  ${ad||own?`<button data-a=ad data-i=${id}>+ ${ad?t("addInst"):t("payInst")}</button>`:""}${refs}
+  ${ad||own?`<button data-a=ad data-i=${id}>+ ${ad?t("addInst"):t("payInst")}</button>`:""}${ad&&!own?`<button class=ghost data-a=mg data-i=${id}>✉️ ${t("msgs")}</button>`:""}${refs}
   <h3>${t("monthWise")}</h3><table><tr><th>${t("month")}</th><th>${t("inst")}</th><th>${t("fine")}</th></tr>${Object.keys(mo).sort().reverse().map(k=>`<tr><td>${k}</td><td>${fmt(mo[k].a)}</td><td>${fmt(mo[k].f)}</td></tr>`).join("")}</table>
   <h3>${t("history")}</h3>${P.map(p=>payRow(p,ad)).join("")||`<p class=mut>${t("noDep")}</p>`}`);
  },
@@ -306,7 +364,7 @@ const acts={
  pf(){M(`<h3>${t("myProfile")}</h3><div style="text-align:center">${av(me.photo,me.name,"lg")}</div><label>${t("chPhoto")}</label><input id=pp type=file accept="image/*"><label>${t("name")}</label><input id=pn2 value="${esc(me.name)}"><label>${t("phone")}</label><input id=pph type=tel value="${esc(me.phone||"")}"><label>${t("address")}</label><input id=pad value="${esc(me.address||"")}"><button data-a=ps2>${t("save")}</button>`)},
  async ps2(){const n=$("#pn2").value.trim();if(!n)return toast(t("needName"));const d={name:n,phone:$("#pph").value.trim(),address:$("#pad").value.trim()},f=await fimg("pp");if(f)d.photo=f;await updateDoc(doc(db,"users",me.id),d);Object.assign(me,d);closeM();toast(t("savedP"));shell()},
  /* সেটিং */
- async sb(){const d={name:$("#bn").value.trim(),nameEn:$("#be").value.trim()},f=await fimg("bl",300);if(f)d.logo=f;await setDoc(doc(db,"settings","main"),d,{merge:true});S={...S,...d};localStorage.setItem("bss_b",JSON.stringify({name:S.name,nameEn:S.nameEn,logo:S.logo}));toast(t("saved"));shell()},
+ async sb(){const d={name:$("#bn").value.trim(),nameEn:$("#be").value.trim()},f=await fimg("bl",300);if(f)d.logo=f;await setDoc(doc(db,"settings","main"),d,{merge:true});S={...S,...d};store();await applyTheme();toast(t("saved"));shell()},
  async sv(){const md=document.querySelector("input[name=md]:checked").value,h=+$("#hr").value||2,d={mode:md,openUntil:md==="timed"?Date.now()+h*36e5:0};await setDoc(doc(db,"settings","main"),d,{merge:true});S={...S,...d};toast(t("saved"));V.set()},
  /* ক্যালকুলেটর */
  cc(){
@@ -369,6 +427,7 @@ async function savP(c){
  const rs=$("#rf");
  await addDoc(collection(db,"products"),{custId:c.id,custName:c.name,cid:c.cid||"",name:g("pr"),buy:+g("by")||0,retail:+g("rt")||0,sell,down,months:mo,emi:+g("em")||Math.ceil((sell-down)/mo),start:g("st")||nowM(),refUid:rs.value,refName:rs.value?rs.selectedOptions[0].text:"",createdAt:Date.now()});
  return true}
+applyTheme();
 document.addEventListener("input",e=>{const i=e.target.id;
  if(i==="q"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll("[data-s]").forEach(el=>el.style.display=el.dataset.s.includes(q)?"":"none")}
  if(["sl","dn","mn"].includes(i)){const s=+$("#sl").value,d=+$("#dn").value||0,m=+$("#mn").value,h=$("#emh");if(h)h.textContent=s&&m?t("emi")+": "+fmt(Math.ceil((s-d)/m)):""}});
