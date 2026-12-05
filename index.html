@@ -2,7 +2,7 @@
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e5f66">
-<title>BSS</title>
+<title>বন্ধু সমবায় সমিতি</title>
 <link rel="icon" href="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +60,16 @@ header span{display:flex;align-items:center;justify-content:flex-end;cursor:poin
 @keyframes mq{to{transform:translateX(-100%)}}
 .mk{color:var(--p);cursor:pointer;font-weight:600}
 details summary{cursor:pointer;color:var(--p);font-weight:600;margin:8px 0}
+header img{object-fit:cover}
+header span{flex:0}header button.sm{margin:0}
+header .hn{flex:1;min-width:0;line-height:1.2}
+header .hn b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .hn small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box h1{font-size:26px;letter-spacing:0;line-height:1.3}
+.box .logo{object-fit:cover}
+.card[data-a]{cursor:pointer}
+.card.big[data-a] small{color:#cfe6e4}
+details summary .av{margin-right:8px}
 </style></head>
 <body><div id="app"></div><div id="toast"></div>
 <script type="module">
@@ -73,167 +83,294 @@ const cfg={apiKey:"AIzaSyAUsyTd5FWX7_bqL7ss89t6-Ppfi_CDoMw",authDomain:"bondhu-s
 const ADMIN_EMAIL="bondhusomobaysomiti2025@gmail.com";
 
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
-let me=null,S={mode:"closed",openUntil:0},tab="",regName="",mode="in";
+let lang=localStorage.getItem("bss_lang")||"bn",B={};try{B=JSON.parse(localStorage.getItem("bss_b")||"{}")}catch(e){}
+let me=null,S={mode:"closed",openUntil:0,...B},tab="",regName="",mode="in";
 const $=s=>document.querySelector(s),A=$("#app");
-const fmt=n=>"৳ "+Number(n||0).toLocaleString("bn-BD");
+const en=()=>lang==="en",loc=()=>en()?"en-US":"bn-BD";
+const D={
+home:["হোম","Home"],appr:["অনুমোদন","Approvals"],cust:["গ্রাহক","Customers"],mem:["সদস্য","Members"],dash:["হিসাব","Accounts"],calc:["ক্যালকুলেটর","Calculator"],note:["নোটিশ","Notice"],set:["সেটিং","Settings"],pay:["কিস্তি দিন","Pay"],
+out:["বের","Out"],load:["লোড হচ্ছে…","Loading…"],back:["← ফিরে যান","← Back"],
+login:["লগইন","Login"],signup:["নিবন্ধন করুন","Sign up"],yourName:["আপনার নাম","Your name"],email:["ইমেইল","Email"],pass:["পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)","Password (min 6 chars)"],haveAcc:["অ্যাকাউন্ট আছে? লগইন করুন","Have an account? Login"],newMem:["নতুন সদস্য? নিবন্ধন করুন","New member? Sign up"],forgot:["পাসওয়ার্ড ভুলে গেছি","Forgot password"],needEmail:["আগে ইমেইল লিখুন","Enter your email first"],resetSent:["ইমেইলে রিসেট লিংক পাঠানো হয়েছে","Reset link sent to your email"],needName:["নাম লিখুন","Enter name"],
+eCred:["ইমেইল বা পাসওয়ার্ড ভুল","Wrong email or password"],eUsed:["এই ইমেইলে অ্যাকাউন্ট আছে, লগইন করুন","Account exists, please login"],eWeak:["পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন","Password must be at least 6 chars"],eMail:["ইমেইল ঠিকানা সঠিক নয়","Invalid email"],eNet:["ইন্টারনেট সংযোগ নেই","No internet connection"],
+waiting:["অনুমোদনের অপেক্ষায়","Awaiting approval"],blocked:["আপনার অ্যাকাউন্ট বন্ধ","Your account is blocked"],waitMsg:["অ্যাডমিন অনুমোদন দিলে অ্যাপ চালু হবে।","The app will open once the admin approves you."],blockMsg:["অ্যাডমিনের সাথে যোগাযোগ করুন।","Contact the admin."],again:["আবার দেখুন","Check again"],err:["সমস্যা হয়েছে: ","Error: "],rulesHint:["নিরাপত্তা নিয়ম (Rules) বসানো হয়েছে কি না দেখুন।","Check that the security Rules are published."],
+pending:["অপেক্ষমাণ","Pending"],approved:["অনুমোদিত","Approved"],rejected:["বাতিল","Rejected"],
+cash:["নগদ টাকা (হাতে)","Cash"],bkash:["বিকাশ","bKash"],nagad:["নগদ","Nagad"],rocket:["রকেট","Rocket"],bank:["ব্যাঙ্ক","Bank"],receipt:["মানি রিসিট","Money receipt"],photo:["রিসিটের ছবি","Receipt photo"],admin:["অ্যাডমিন যোগ করেছেন","Added by admin"],
+fine:["জরিমানা","Fine"],amount:["টাকার পরিমাণ","Amount"],forMonth:["কোন মাসের কিস্তি","Installment month"],date:["তারিখ","Date"],how:["কীভাবে দিয়েছেন","Payment method"],trx:["ট্রানজেকশন আইডি (বিকাশ/নগদ/রকেট/ব্যাঙ্ক হলে)","Transaction ID (bKash/Nagad/Rocket/Bank)"],rcpt:["রিসিটের ছবি (থাকলে)","Receipt photo (if any)"],submit:["জমা দিন","Submit"],needAmt:["টাকার পরিমাণ দিন","Enter amount"],needTrx:["ট্রানজেকশন আইডি বা রিসিটের ছবি দিন","Enter transaction ID or receipt photo"],sentOk:["জমা পাঠানো হয়েছে, অ্যাডমিনের অনুমোদনের অপেক্ষায়","Submitted, awaiting admin approval"],added:["কিস্তি যোগ হয়েছে","Installment added"],monthly:["মাসিক কিস্তি জমা","Monthly installment"],
+capital:["মোট মূলধন (সদস্যদের জমা)","Total capital (member deposits)"],fineTot:["মোট জরিমানা","Total fines"],members:["সদস্য","Members"],pendingPay:["অনুমোদনের অপেক্ষায় জমা","Deposits awaiting approval"],customers:["গ্রাহক","Customers"],activeProd:["চলমান পণ্য","Active products"],paidProd:["পরিশোধিত পণ্য","Paid-off products"],lateProd:["বকেয়াসহ পণ্য","Overdue products"],pendingMem:["নতুন সদস্যের আবেদন","New member requests"],invest:["বিনিয়োগ (পাইকারি দাম)","Investment (wholesale)"],sellTot:["কিস্তিসহ বিক্রয়মূল্য","Total sale (with profit)"],collected:["গ্রাহকের কাছ থেকে আদায়","Collected from customers"],receivable:["গ্রাহকের কাছে বাকি","Receivable from customers"],profit:["সম্ভাব্য লাভ","Expected profit"],newCust:["নতুন গ্রাহক","New customer"],
+myDep:["আমার মোট জমা","My total deposit"],thisMonth:["এই মাসের কিস্তি","This month"],paidDone:["✅ জমা হয়েছে","✅ Paid"],notPaid:["⏳ বাকি","⏳ Due"],history:["জমার ইতিহাস","History"],noDep:["এখনো কোনো জমা নেই","No deposits yet"],allMem:["সব সদস্য","All members"],
+totalDep:["মোট জমা","Total deposit"],profile:["প্রোফাইল","Profile"],addInst:["কিস্তি যোগ করুন","Add installment"],payInst:["কিস্তি জমা/পরিশোধ","Pay installment"],intro:["পরিচিতি","Details"],joined:["যোগদান","Joined"],monthWise:["মাস অনুযায়ী জমা","Month-wise deposits"],month:["মাস","Month"],inst:["কিস্তি","Installment"],refd:["রেফার করা পণ্য","Referred products"],
+noMem:["কোনো সদস্য নেই","No members"],adminTag:["অ্যাডমিন","Admin"],makeAdmin:["অ্যাডমিন বানান","Make admin"],remAdmin:["অ্যাডমিন সরান","Remove admin"],selfAdmin:["নিজের অ্যাডমিন অনুমতি সরানো যাবে না","You cannot remove your own admin right"],
+payAppr:["জমার অনুমোদন","Deposit approvals"],noPending:["কিছু অপেক্ষায় নেই","Nothing pending"],approve:["অনুমোদন","Approve"],reject:["বাতিল","Reject"],approvedT:["অনুমোদিত","Approved"],noReq:["কোনো আবেদন নেই","No requests"],
+noCust:["এখনো কোনো গ্রাহক নেই","No customers yet"],products:["পণ্য","products"],active:["চলমান","Active"],due:["বাকি","Due"],paid:["পরিশোধ","Paid"],next:["চলতি কিস্তি","Next installment"],details:["বিস্তারিত","Details"],paidList:["পরিশোধিত তালিকা","Paid-off list"],ref:["রেফারেন্স","Reference"],none:["নেই","None"],delCust:["গ্রাহক মুছুন","Delete customer"],confirmDelCust:["এই গ্রাহক, তাঁর সব পণ্য ও কিস্তির হিসাব মুছে যাবে। নিশ্চিত?","This customer with all products and installments will be deleted. Sure?"],newProd:["নতুন পণ্য যোগ","Add new product"],selProd:["কোন পণ্যের কিস্তি","Which product"],mo:["মাস","mo"],
+wholesale:["পাইকারি কেনা দাম","Wholesale cost"],retailCost:["খুচরা কেনা দাম","Retail cost"],totalPrice:["মোট দাম (বিক্রয়মূল্য)","Total price"],down:["ডাউন পেমেন্ট (না থাকলে ০)","Down payment (0 if none)"],downS:["ডাউন","Down"],months:["কত মাসের কিস্তি (সর্বোচ্চ ১২০)","Number of months (max 120)"],firstMonth:["প্রথম কিস্তির মাস","First installment month"],emiAuto:["মাসিক কিস্তি (ফাঁকা রাখলে নিজে হিসাব হবে)","Monthly installment (auto if empty)"],emi:["মাসিক কিস্তি","Monthly installment"],refMember:["রেফারেন্স সদস্য (এই পণ্য কার রেফারে)","Referred by member"],prodName:["পণ্যের নাম (যেমন: টিভি, মোবাইল)","Product name (e.g. TV, mobile)"],needProd:["পণ্যের নাম, মোট দাম ও মাস দিন","Enter product name, total price and months"],monthRange:["মাস ১ থেকে ১২০ এর মধ্যে দিন","Months must be 1 to 120"],show:["দেখুন","show"],noInst:["এখনো কোনো কিস্তি জমা হয়নি","No installments yet"],allMonths:["সব মাসের তালিকা","All months"],custProfile:["গ্রাহকের প্রোফাইল","Customer profile"],delProd:["পণ্য মুছুন","Delete product"],confirmDelProd:["এই পণ্য ও তার সব কিস্তি মুছে যাবে। নিশ্চিত?","This product and all its installments will be deleted. Sure?"],editInst:["কিস্তি সংশোধন","Edit installment"],confirmDel:["এটি মুছবেন?","Delete this?"],deleted:["মুছে ফেলা হয়েছে","Deleted"],
+paidS:["পরিশোধ","Paid"],partial:["আংশিক","Partial"],overdue:["বকেয়া","Overdue"],upcoming:["আসছে","Upcoming"],
+calcT:["কিস্তি ক্যালকুলেটর","Installment calculator"],prodPrice:["পণ্যের দাম","Product price"],downType:["ডাউন পেমেন্ট কীভাবে","Down payment type"],pct:["দামের শতাংশ (%)","% of price"],amt:["নির্দিষ্ট টাকা","Fixed amount"],downVal:["ডাউন পেমেন্ট (% বা টাকা)","Down payment (% or amount)"],profitPct:["সমিতির লাভের হার (%)","Society profit rate (%)"],pTot:["পুরো মেয়াদের জন্য মোট","Total for whole period"],pYr:["বছরে (মেয়াদ অনুযায়ী)","Per year (pro-rated)"],calcBtn:["হিসাব করুন","Calculate"],saveProfit:["এই লাভের হার ডিফল্ট রাখুন","Save profit rate as default"],needPM:["পণ্যের দাম ও মাস (১-১২০) দিন","Enter price and months (1-120)"],totalGet:["মোট আসবে (ডাউনসহ)","Total receivable (with down)"],financed:["কিস্তিতে বাকি","Financed"],profitAmt:["সমিতির লাভ","Society profit"],
+brand:["সমিতির নাম ও লোগো","Society name & logo"],nameBn:["সমিতির নাম (বাংলা)","Name (Bangla)"],nameEn:["সমিতির নাম (ইংরেজি)","Name (English)"],logo:["লোগো বদলান","Change logo"],save:["সংরক্ষণ করুন","Save"],saved:["সংরক্ষিত হয়েছে","Saved"],visQ:["গ্রাহক ও পণ্যের হিসাব কে দেখবে?","Who can see customer & product accounts?"],now:["এখন: ","Now: "],stClosed:["বন্ধ (শুধু অ্যাডমিন)","Closed (admin only)"],stTimed:["সাময়িক খোলা","Temporarily open"],stOpen:["সবার জন্য খোলা","Open for all"],rClosed:["বন্ধ, শুধু অ্যাডমিন","Closed, admin only"],rTimed:["কিছুক্ষণের জন্য খোলা","Open for some time"],rOpen:["খোলা, আমি বন্ধ না করা পর্যন্ত","Open until I close it"],hrs:["কত ঘণ্টা","How many hours"],hrNote:["ঘণ্টা (সময় শেষে নিজে বন্ধ হবে)","hours (closes automatically)"],
+nWrite:["নোটিশ লিখুন","Write notice"],nFrom:["কখন থেকে দেখাবে (ফাঁকা = এখনই)","Show from (empty = now)"],nTo:["কখন পর্যন্ত (ফাঁকা = সীমাহীন)","Show until (empty = unlimited)"],nTarget:["কাকে পাঠাবেন","Send to"],nGive:["নোটিশ দিন","Post notice"],nDel:["মুছুন","Delete"],nConfirm:["নোটিশটি মুছবেন?","Delete this notice?"],nNone:["কোনো নোটিশ নেই","No notices"],nOn:["🟢 চলছে","🟢 Running"],nOff:["⚪ চলছে না","⚪ Not running"],nUnl:["সীমাহীন","unlimited"],nNow:["এখনই","now"],nDone:["নোটিশ দেওয়া হয়েছে","Notice posted"],everyone:["সবাই","Everyone"],
+needAD:["টাকা ও তারিখ দিন","Enter amount and date"],myProfile:["আমার প্রোফাইল","My profile"],chPhoto:["ছবি বদলান","Change photo"],name:["নাম","Name"],phone:["ফোন","Phone"],address:["ঠিকানা","Address"],savedP:["প্রোফাইল সংরক্ষিত","Profile saved"],
+cName:["নাম","Name"],cNid:["ভোটার আইডি নম্বর","National ID number"],cPhoto:["গ্রাহকের ছবি","Customer photo"],cNidImg:["ভোটার আইডি কার্ডের ছবি","ID card photo"],cJob:["কোথায় চাকরি করেন","Workplace"],cPost:["পদ","Position"],cSal:["মাসিক বেতন","Monthly salary"],guar:["জামিনদার","Guarantor"],gName:["জামিনদারের নাম","Guarantor name"],gPhone:["জামিনদারের ফোন","Guarantor phone"],gMem:["অথবা সদস্য জামিনদার বাছুন","Or choose a member guarantor"],custAdded:["গ্রাহক যোগ হয়েছে","Customer added"],salary:["বেতন","salary"],
+searchPh:["আইডি, নাম, মাস বা নম্বর দিয়ে খুঁজুন","Search by ID, name, month or number"],depList:["জমার তালিকা","Deposit list"],noApprDep:["এখনো অনুমোদিত জমা নেই","No approved deposits yet"],custCount:["গ্রাহক","customers"],
+cardTap:["ক্লিক করে বিস্তারিত দেখুন","Tap for details"],instNote:["কিস্তি জমা হয়েছে","Installment saved"],pdate:["জমার তারিখ","Payment date"],collectNote:["আপডেট হয়েছে","Updated"]
+};
+const t=k=>(D[k]||[k,k])[en()?1:0];
+const nn=n=>Number(n||0).toLocaleString(loc());
+const fmt=n=>"৳ "+nn(n);
+const dt8=x=>new Date(x).toLocaleDateString(loc());
+const nm=()=>en()?(S.nameEn||"Bondhu Samabay Samity"):(S.name||"বন্ধু সমবায় সমিতি");
+const SL=()=>en()?"Trust • Together • One Path":"বিশ্বাসে•একসাথে•একপথে";
+const LG=()=>S.logo||"logo.jpg";
+const EM={"auth/invalid-credential":"eCred","auth/email-already-in-use":"eUsed","auth/weak-password":"eWeak","auth/invalid-email":"eMail","auth/network-request-failed":"eNet"};
+const METH=["cash","bkash","nagad","rocket","bank"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
-const toast=m=>{const t=$("#toast");t.textContent=m;t.className="show";setTimeout(()=>t.className="",2800)};
+const pad=(p,n)=>p+"-"+String(n).padStart(3,"0");
+const maxN=(a,k)=>Math.max(0,...a.map(x=>+(x[k]||"").slice(2)||0));
+const toast=m=>{const x=$("#toast");x.textContent=m;x.className="show";setTimeout(()=>x.className="",2800)};
 const isOpen=()=>S.mode==="open"||(S.mode==="timed"&&S.openUntil>Date.now());
 const nowM=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
 const list=async(c,...w)=>(await getDocs(w.length?query(collection(db,c),...w):collection(db,c))).docs.map(d=>({...d.data(),id:d.id}));
-const MT={bkash:"বিকাশ",receipt:"মানি রিসিট",photo:"রিসিটের ছবি",admin:"অ্যাডমিন যোগ করেছেন"},ST={pending:"অপেক্ষমাণ",approved:"অনুমোদিত",rejected:"বাতিল"};
-const EM={"auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড ভুল","auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে, লগইন করুন","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন","auth/invalid-email":"ইমেইল ঠিকানা সঠিক নয়","auth/network-request-failed":"ইন্টারনেট সংযোগ নেই"};
-const img=file=>new Promise(r=>{const f=new FileReader;f.onload=()=>{const i=new Image;i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};i.src=f.result};f.readAsDataURL(file)});
-const fimg=id=>{const f=$("#"+id).files[0];return f?img(f):""};
-const loadS=async()=>{try{const x=await getDoc(doc(db,"settings","main"));if(x.exists())S=x.data()}catch(e){}};
-const M=h=>{closeM();const d=document.createElement("div");d.className="ov";d.dataset.a="bg";d.innerHTML=`<div class=md><button class="sm ghost" data-a=cm style="margin:0 0 8px">← ফিরে যান</button>${h}</div>`;document.body.append(d)};
+const isM=u=>u.role==="member"||u.role==="admin";
+const img=(file,mx=700)=>new Promise(r=>{const f=new FileReader;f.onload=()=>{const i=new Image;i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};i.src=f.result};f.readAsDataURL(file)});
+const fimg=(id,mx)=>{const f=$("#"+id).files[0];return f?img(f,mx):""};
+const loadS=async()=>{try{const x=await getDoc(doc(db,"settings","main"));if(x.exists()){S={mode:"closed",openUntil:0,...x.data()};localStorage.setItem("bss_b",JSON.stringify({name:S.name,nameEn:S.nameEn,logo:S.logo}))}}catch(e){}};
+const M=h=>{closeM();const d=document.createElement("div");d.className="ov";d.dataset.a="bg";d.innerHTML=`<div class=md><button class="sm ghost" data-a=cm style="margin:0 0 8px">${t("back")}</button>${h}</div>`;document.body.append(d)};
 const closeM=()=>document.querySelector(".ov")?.remove();
 const av=(p,n,c="")=>p?`<img class="av ${c}" src="${p}">`:`<i class="av ${c}">${esc((n||"?").trim()[0]||"?")}</i>`;
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const fb=m=>`<input id=q placeholder="🔍 নাম, মাস বা নম্বর দিয়ে খুঁজুন">${m?`<label>মাস অনুযায়ী ছাঁটাই</label><input id=fm type=month><p id=ft class=mut></p>`:""}`;
-const fbi=()=>$("#q")?.dispatchEvent(new Event("input",{bubbles:true}));
-const dm=(t,k,id)=>M(`<h3>${t}</h3><label>টাকার পরিমাণ</label><input id=da type=number inputmode=numeric><label>তারিখ (আজকের তারিখ বসানো আছে, চাইলে বদলান)</label><input id=dd type=date value="${today()}"><button data-a=${k} data-i=${id}>সংরক্ষণ করুন</button>`);
+const fb=()=>`<input id=q placeholder="🔍 ${t("searchPh")}">`;
+const dm=(ti,k,id)=>M(`<h3>${ti}</h3><label>${t("amount")}</label><input id=da type=number inputmode=numeric><label>${t("pdate")}</label><input id=dd type=date value="${today()}"><button data-a=${k} data-i=${id}>${t("save")}</button>`);
+const df=()=>`<label>${t("amount")}</label><input id=am type=number inputmode=numeric><label>${t("fine")}</label><input id=fn type=number inputmode=numeric placeholder=0><label>${t("forMonth")}</label><input id=mo type=month value="${nowM()}"><label>${t("date")}</label><input id=dt type=date value="${today()}"><label>${t("how")}</label><select id=md>${METH.map(k=>`<option value=${k}>${t(k)}</option>`).join("")}</select><label>${t("trx")}</label><input id=rn><label>${t("rcpt")}</label><input id=ph type=file accept="image/*">`;
+const prF=U=>`<input id=pr placeholder="${t("prodName")}"><input id=by type=number inputmode=numeric placeholder="${t("wholesale")}"><input id=rt type=number inputmode=numeric placeholder="${t("retailCost")}"><input id=sl type=number inputmode=numeric placeholder="${t("totalPrice")}"><input id=dn type=number inputmode=numeric placeholder="${t("down")}"><input id=mn type=number max=120 placeholder="${t("months")}"><label>${t("firstMonth")}</label><input id=st type=month value="${nowM()}"><input id=em type=number inputmode=numeric placeholder="${t("emiAuto")}"><small id=emh class=mut></small><label>${t("refMember")}</label><select id=rf><option value="">— ${t("none")} —</option>${U.map(u=>`<option value=${u.id}>${esc((u.mid||"")+" · "+u.name)}</option>`).join("")}</select>`;
+
+/* কিস্তির সময়সূচি */
+const sch=(p,cps)=>{let left=sum(cps,"amount");const[y,m]=(p.start||nowM()).split("-").map(Number),rows=[];let nx=null;
+ for(let i=0;i<p.months;i++){const mm=m-1+i,k=(y+Math.floor(mm/12))+"-"+String(mm%12+1).padStart(2,"0"),pay=Math.min(left,p.emi);left-=pay;if(!nx&&pay<p.emi)nx={k,pay};
+  rows.push({k,pay,st:pay>=p.emi?"paid":k<nowM()?"late":pay>0?"part":"soon"})}
+ const paid=(+p.down||0)+sum(cps,"amount");
+ return{rows,nx,paid,done:p.sell-paid<=0||rows.every(r=>r.st==="paid"),late:rows.some(r=>r.st==="late")}};
+const stTxt=r=>r.st==="paid"?"✅ "+t("paidS"):r.st==="part"?"🟡 "+t("partial")+" "+fmt(r.pay):r.st==="late"?"🔴 "+t("overdue"):"⏳ "+t("upcoming");
+
+/* গ্রাহক+পণ্য+কিস্তি লোড (পুরনো ডেটা নিজে নতুন কাঠামোতে আসবে) */
+async function CD(){
+ const[C,P0,CP]=await Promise.all([list("customers"),list("products"),list("customerPayments")]);
+ const PR=[...P0],ad=me.role==="admin";let n=maxN(C,"cid");
+ for(const c of C.sort((a,b)=>a.createdAt-b.createdAt)){
+  if(!c.cid&&ad){c.cid=pad("C",++n);await updateDoc(doc(db,"customers",c.id),{cid:c.cid})}
+  if(c.product&&!c.mig){const p={custId:c.id,custName:c.name,cid:c.cid||"",name:c.product,buy:c.buy||0,retail:0,sell:c.sell,down:c.down||0,months:c.months,emi:c.emi,start:c.start,refUid:"",refName:"",createdAt:c.createdAt};
+   PR.push({...p,id:c.id+"-1"});if(ad){await setDoc(doc(db,"products",c.id+"-1"),p);await updateDoc(doc(db,"customers",c.id),{mig:true})}}
+ }
+ CP.forEach(x=>x.pid=x.pid||x.custId+"-1");
+ return{C,PR,CP}}
+async function ensureMid(U){let n=maxN(U,"mid");for(const u of U.filter(x=>isM(x)&&!x.mid).sort((a,b)=>a.createdAt-b.createdAt)){u.mid=pad("M",++n);await updateDoc(doc(db,"users",u.id),{mid:u.mid})}}
 
 onAuthStateChanged(auth,async u=>{
  if(!u){me=null;return login()}
  try{
   const r=doc(db,"users",u.uid);let s=await getDoc(r);
-  if(!s.exists()){await setDoc(r,{name:regName||u.email,email:u.email,role:u.email===ADMIN_EMAIL?"admin":"pending",createdAt:Date.now()});s=await getDoc(r)}
+  if(!s.exists()){await setDoc(r,{name:regName||u.email,email:u.email,role:u.email===ADMIN_EMAIL?"admin":"pending",lang,createdAt:Date.now()});s=await getDoc(r)}
   me={...s.data(),id:u.uid};
-  if(me.role==="member"||me.role==="admin")await loadS();
-  tab=me.role==="admin"?"dash":"home";shell();
- }catch(e){A.innerHTML=`<div class=box><p class=err>সমস্যা হয়েছে: ${esc(e.message)}</p><p class=mut>নিরাপত্তা নিয়ম (Rules) বসানো হয়েছে কি না দেখুন।</p><button data-a=lo>বের হন</button></div>`}
+  if(me.lang){lang=me.lang;localStorage.setItem("bss_lang",lang)}
+  if(isM(me))await loadS();
+  tab="home";shell();
+ }catch(e){A.innerHTML=`<div class=box><p class=err>${t("err")}${esc(e.message)}</p><p class=mut>${t("rulesHint")}</p><button data-a=lo>${t("out")}</button></div>`}
 });
 
-function login(){A.innerHTML=`<div class=box><img class=logo src=logo.jpg><h1>BSS</h1><p class=sub>বন্ধু সমবায় সমিতি</p>
-${mode==="up"?'<input id=n placeholder="আপনার নাম">':""}
-<input id=e type=email placeholder="ইমেইল"><input id=p type=password placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
-<button data-a=go>${mode==="up"?"নিবন্ধন করুন":"লগইন"}</button>
-<a data-a=sw>${mode==="up"?"অ্যাকাউন্ট আছে? লগইন করুন":"নতুন সদস্য? নিবন্ধন করুন"}</a>
-<a data-a=rs>পাসওয়ার্ড ভুলে গেছি</a><p id=m class=err></p></div>`}
+function login(){document.documentElement.lang=lang;A.innerHTML=`<div class=box><img class=logo src="${LG()}"><h1>${esc(nm())}</h1><p class=sub>${SL()}</p>
+${mode==="up"?`<input id=n placeholder="${t("yourName")}">`:""}
+<input id=e type=email placeholder="${t("email")}"><input id=p type=password placeholder="${t("pass")}">
+<button data-a=go>${mode==="up"?t("signup"):t("login")}</button>
+<a data-a=sw>${mode==="up"?t("haveAcc"):t("newMem")}</a>
+<a data-a=rs>${t("forgot")}</a><a data-a=lg>🌐 ${en()?"বাংলা":"English"}</a><p id=m class=err></p></div>`}
 
 function shell(){
- const logo=`<img src=logo.jpg>`;
- if(me.role==="pending"||me.role==="blocked")return A.innerHTML=`<div class=box><img class=logo src=logo.jpg><h2>${me.role==="pending"?"অনুমোদনের অপেক্ষায়":"আপনার অ্যাকাউন্ট বন্ধ"}</h2><p class=mut>${me.role==="pending"?"অ্যাডমিন অনুমোদন দিলে অ্যাপ চালু হবে।":"অ্যাডমিনের সাথে যোগাযোগ করুন।"}</p><button data-a=rl>আবার দেখুন</button><button class=ghost data-a=lo>বের হন</button></div>`;
+ document.documentElement.lang=lang;
+ if(me.role==="pending"||me.role==="blocked")return A.innerHTML=`<div class=box><img class=logo src="${LG()}"><h2>${me.role==="pending"?t("waiting"):t("blocked")}</h2><p class=mut>${me.role==="pending"?t("waitMsg"):t("blockMsg")}</p><button data-a=rl>${t("again")}</button><button class=ghost data-a=lg>🌐 ${en()?"বাংলা":"English"}</button><button class=ghost data-a=lo>${t("out")}</button></div>`;
  const ad=me.role==="admin";
- const T=ad?[["dash","📊","হিসাব"],["appr","✅","অনুমোদন"],["cust","🛒","গ্রাহক"],["mem","👥","সদস্য"],["note","📢","নোটিশ"],["set","⚙️","সেটিং"]]:[["home","🏠","আমার জমা"],["pay","💸","কিস্তি দিন"],["note","📢","নোটিশ"],...(isOpen()?[["dash","📊","সমিতির হিসাব"]]:[])];
- A.innerHTML=`<header>${logo}<b>BSS</b><span data-a=pf>${av(me.photo,me.name)}${esc(me.name)}</span><button class=sm data-a=lo>বের</button></header><main id=v></main><nav>${T.map(t=>`<a data-a=tab data-i=${t[0]} class="${t[0]===tab?"on":""}"><i>${t[1]}</i>${t[2]}</a>`).join("")}</nav>`;
- $("#v").innerHTML="<p class=mut>লোড হচ্ছে…</p>";V[tab]().catch(e=>$("#v").innerHTML=`<p class=err>${esc(e.message)}</p>`);
+ const T=ad?[["home","🏠"],["appr","✅"],["cust","🛒"],["mem","👥"],["dash","📊"],["calc","🧮"],["note","📢"],["set","⚙️"]]:[["home","🏠"],["pay","💸"],["mem","👥"],["note","📢"],...(isOpen()?[["dash","📊"]]:[])];
+ A.innerHTML=`<header><img src="${LG()}"><div class=hn><b>${esc(nm())}</b><small>${SL()}</small></div><span data-a=pf>${av(me.photo,me.name)}</span><button class="sm ghost" data-a=lg>${en()?"বাং":"EN"}</button><button class=sm data-a=lo>${t("out")}</button></header><main id=v></main><nav>${T.map(x=>`<a data-a=tab data-i=${x[0]} class="${x[0]===tab?"on":""}"><i>${x[1]}</i>${t(x[0])}</a>`).join("")}</nav>`;
+ $("#v").innerHTML=`<p class=mut>${t("load")}</p>`;V[tab]().catch(e=>$("#v").innerHTML=`<p class=err>${esc(e.message)}</p>`);
 }
 
-const payRow=p=>`<div class=row data-s="${esc(((p.ref||"")+" "+p.month+" "+(MT[p.method]||"")).toLowerCase())}" data-m="${esc(p.month)}" data-amt="${p.status==="approved"?p.amount:0}"><div><b>${fmt(p.amount)}</b><small>${esc(p.month)} · ${MT[p.method]||""} ${esc(p.ref||"")}</small></div><span class="tag ${p.status}">${ST[p.status]}</span></div>`;
+const payRow=(p,ad)=>`<div class=row data-s="${esc(((p.name||"")+" "+(p.mid||"")+" "+(p.ref||"")+" "+p.month+" "+t(p.method)).toLowerCase())}"><div><b>${fmt(p.amount)}</b>${+p.fine?` <small style="display:inline;color:var(--r)">+ ${t("fine")} ${fmt(p.fine)}</small>`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}</div><div style="text-align:right"><span class="tag ${p.status}">${t(p.status)}</span>${ad?`<br><button class="sm red" data-a=dp data-i=${p.id}>✕</button>`:""}</div></div>`;
+const kc=(tb,lb,v,s="")=>`<div class=card data-a=tab data-i=${tb}><small>${lb}</small><h3>${v}</h3>${s}</div>`;
 
 const V={
  async home(){
-  const now=Date.now();
+  const ad=me.role==="admin",now=Date.now();
+  if(ad){
+   const[U,P,{C,PR,CP}]=await Promise.all([list("users"),list("payments"),CD()]);
+   const ap=P.filter(p=>p.status==="approved"),pp=P.filter(p=>p.status==="pending").length,pu=U.filter(u=>u.role==="pending").length;
+   const sc=PR.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),act=sc.filter(s=>!s.done),late=act.filter(s=>s.late).length;
+   const buy=sum(PR,"buy"),sell=sum(PR,"sell"),col=sc.reduce((s,x)=>s+x.paid,0);
+   $("#v").innerHTML=`<div class="card big" data-a=tab data-i=dash><small>${t("capital")}</small><h2>${fmt(sum(ap,"amount"))}</h2><small>${t("fineTot")}: ${fmt(sum(ap,"fine"))}</small></div>
+   <div class=grid>${kc("mem",t("members"),nn(U.filter(isM).length))}${kc("appr",t("pendingPay"),nn(pp))}${kc("cust",t("customers"),nn(C.length))}${kc("cust",t("activeProd"),nn(act.length),`<small>${t("paidProd")}: ${nn(sc.length-act.length)}</small>`)}${kc("cust",t("lateProd"),nn(late))}${kc("set",t("pendingMem"),nn(pu))}${kc("dash",t("invest"),fmt(buy))}${kc("dash",t("sellTot"),fmt(sell))}${kc("dash",t("collected"),fmt(col))}${kc("dash",t("receivable"),fmt(sell-col))}</div>
+   ${kc("dash",t("profit"),fmt(sell-buy))}<button data-a=nc>+ ${t("newCust")}</button><button class=ghost data-a=tab data-i=calc>🧮 ${t("calc")}</button>`;
+   return}
   const[P0,N0]=await Promise.all([list("payments",where("uid","==",me.id)),list("notices",where("target","in",["all",me.id]))]);
-  const P=P0.sort((a,b)=>b.createdAt-a.createdAt),NT=N0.filter(n=>(!n.from||n.from<=now)&&(!n.to||n.to>=now));
-  const tot=sum(P.filter(p=>p.status==="approved"),"amount");
-  $("#v").innerHTML=`${NT.length?`<div class=mq><div>📢 ${NT.map(n=>esc(n.text)).join("   •   ")}</div></div>`:""}<div class="card big"><small>আপনার মোট জমা</small><h2>${fmt(tot)}</h2></div><h3>জমার ইতিহাস</h3>${fb(1)}${P.map(payRow).join("")||"<p class=mut>এখনো কোনো জমা নেই। নিচের “কিস্তি দিন” থেকে জমা দিন।</p>"}`;fbi();
+  const P=P0.sort((a,b)=>b.createdAt-a.createdAt),NT=N0.filter(n=>(!n.from||n.from<=now)&&(!n.to||n.to>=now)),ap=P.filter(p=>p.status==="approved"),pp=P.filter(p=>p.status==="pending").length;
+  $("#v").innerHTML=`${NT.length?`<div class=mq><div>📢 ${NT.map(n=>esc(n.text)).join("   •   ")}</div></div>`:""}<div class="card big" data-a=mp data-i=${me.id}><small>${t("myDep")}${me.mid?" · "+me.mid:""}</small><h2>${fmt(sum(ap,"amount"))}</h2><small>${t("fineTot")}: ${fmt(sum(ap,"fine"))}</small></div>
+  <div class=grid><div class=card><small>${t("thisMonth")}</small><h3>${ap.some(p=>p.month===nowM())?t("paidDone"):t("notPaid")}</h3></div>${kc("mem",t("members"),t("cardTap"))}<div class=card><small>${t("pending")}</small><h3>${nn(pp)}</h3></div><div class=card data-a=tab data-i=pay><small>${t("pay")}</small><h3>＋</h3></div></div>
+  <h3>${t("history")}</h3>${fb()}${P.map(p=>payRow(p,false)).join("")||`<p class=mut>${t("noDep")}</p>`}`;
  },
- async pay(){
-  $("#v").innerHTML=`<div class=card><h3>মাসিক কিস্তি জমা</h3><label>কোন মাসের কিস্তি</label><input id=mo type=month value="${nowM()}"><label>টাকার পরিমাণ</label><input id=am type=number inputmode=numeric><label>তারিখ</label><input id=dt type=date value="${today()}"><label>কীভাবে দিয়েছেন</label><select id=md><option value=bkash>বিকাশ (TrxID)</option><option value=receipt>মানি রিসিট</option></select><label>TrxID বা রিসিট নম্বর</label><input id=rn><label>রিসিটের ছবি (ঐচ্ছিক)</label><input id=ph type=file accept="image/*"><button data-a=sp>জমা দিন</button></div>`;
- },
+ async pay(){$("#v").innerHTML=`<div class=card><h3>${t("monthly")}</h3>${df()}<button data-a=sdp data-i=${me.id}>${t("submit")}</button></div>`},
  async note(){
   const ad=me.role==="admin",now=Date.now();
   const N=(ad?await list("notices"):await list("notices",where("target","in",["all",me.id]))).sort((a,b)=>b.createdAt-a.createdAt);
-  const U=ad?(await list("users")).filter(u=>u.role==="member"||u.role==="admin"):[];
-  const on=n=>(!n.from||n.from<=now)&&(!n.to||n.to>=now),fd=t=>new Date(t).toLocaleString("bn-BD",{dateStyle:"short",timeStyle:"short"});
-  $("#v").innerHTML=(ad?`<div class=card><textarea id=nt placeholder="নোটিশ লিখুন"></textarea><label>কখন থেকে দেখাবে (ফাঁকা = এখনই)</label><input id=nf type=datetime-local><label>কখন পর্যন্ত (ফাঁকা = সীমাহীন)</label><input id=nu type=datetime-local><label>কাকে পাঠাবেন</label><select id=ntg><option value=all>সব সদস্য</option>${U.map(u=>`<option value=${u.id}>${esc(u.name)}</option>`).join("")}</select><button data-a=pn>নোটিশ দিন</button></div>`:"")+(N.filter(n=>ad||on(n)).map(n=>`<div class=card><p>${esc(n.text).replace(/\n/g,"<br>")}</p><small>${ad?`${esc(n.tname||"সবাই")} · ${n.from?fd(n.from):"এখনই"} → ${n.to?fd(n.to):"সীমাহীন"} · ${on(n)?"🟢 চলছে":"⚪ চলছে না"}`:new Date(n.createdAt).toLocaleDateString("bn-BD")}</small>${ad?`<a class=del data-a=dn data-i=${n.id}>মুছুন</a>`:""}</div>`).join("")||"<p class=mut>কোনো নোটিশ নেই</p>");
+  const U=ad?(await list("users")).filter(isM):[];
+  const on=n=>(!n.from||n.from<=now)&&(!n.to||n.to>=now),fd=x=>new Date(x).toLocaleString(loc(),{dateStyle:"short",timeStyle:"short"});
+  $("#v").innerHTML=(ad?`<div class=card><textarea id=nt placeholder="${t("nWrite")}"></textarea><label>${t("nFrom")}</label><input id=nf type=datetime-local><label>${t("nTo")}</label><input id=nu type=datetime-local><label>${t("nTarget")}</label><select id=ntg><option value=all>${t("allMem")}</option>${U.map(u=>`<option value=${u.id}>${esc(u.name)}</option>`).join("")}</select><button data-a=pn>${t("nGive")}</button></div>`:"")+(N.filter(n=>ad||on(n)).map(n=>`<div class=card><p>${esc(n.text).replace(/\n/g,"<br>")}</p><small>${ad?`${esc(n.tname||t("everyone"))} · ${n.from?fd(n.from):t("nNow")} → ${n.to?fd(n.to):t("nUnl")} · ${on(n)?t("nOn"):t("nOff")}`:dt8(n.createdAt)}</small>${ad?`<a class=del data-a=dn data-i=${n.id}>${t("nDel")}</a>`:""}</div>`).join("")||`<p class=mut>${t("nNone")}</p>`);
  },
  async dash(){
-  const[P,C,CP]=await Promise.all([list("payments"),list("customers"),list("customerPayments")]);
-  const ap=P.filter(p=>p.status==="approved").sort((a,b)=>b.createdAt-a.createdAt),cap=sum(ap,"amount");
-  const buy=sum(C,"buy"),sell=sum(C,"sell"),col=sum(C,"down")+sum(CP,"amount");
-  $("#v").innerHTML=`<div class="card big"><small>মোট মূলধন (সদস্যদের জমা)</small><h2>${fmt(cap)}</h2></div>
-  <div class=grid><div class=card><small>বিনিয়োগ (ডিলার প্রাইস)</small><h3>${fmt(buy)}</h3></div><div class=card><small>কিস্তিসহ বিক্রয়মূল্য</small><h3>${fmt(sell)}</h3></div><div class=card><small>গ্রাহকের কাছ থেকে আদায়</small><h3>${fmt(col)}</h3></div><div class=card><small>গ্রাহকের কাছে বাকি</small><h3>${fmt(sell-col)}</h3></div></div>
-  <div class=card><small>সম্ভাব্য লাভ (বিক্রয় − ক্রয়)</small><h3>${fmt(sell-buy)}</h3><small>গ্রাহক ${C.length} জন</small></div>
-  <h3>জমার তালিকা</h3>${fb(1)}${ap.map(p=>`<div class=row data-s="${esc((p.name+" "+p.month+" "+(p.ref||"")).toLowerCase())}" data-m="${esc(p.month)}" data-amt="${p.amount}"><div><b>${esc(p.name)}</b><small>${esc(p.month)} · ${MT[p.method]||""} · ${new Date(p.createdAt).toLocaleDateString("bn-BD")}</small></div><b>${fmt(p.amount)}</b></div>`).join("")||"<p class=mut>এখনো অনুমোদিত জমা নেই</p>"}`;fbi();
+  const ad=me.role==="admin";
+  const[P,{PR,CP}]=await Promise.all([list("payments"),CD()]);
+  const ap=P.filter(p=>p.status==="approved").sort((a,b)=>b.createdAt-a.createdAt);
+  const buy=sum(PR,"buy"),sell=sum(PR,"sell"),col=PR.reduce((s,p)=>s+sch(p,CP.filter(x=>x.pid===p.id)).paid,0);
+  $("#v").innerHTML=`<div class="card big"><small>${t("capital")}</small><h2>${fmt(sum(ap,"amount"))}</h2><small>${t("fineTot")}: ${fmt(sum(ap,"fine"))}</small></div>
+  <div class=grid><div class=card><small>${t("invest")}</small><h3>${fmt(buy)}</h3></div><div class=card><small>${t("sellTot")}</small><h3>${fmt(sell)}</h3></div><div class=card><small>${t("collected")}</small><h3>${fmt(col)}</h3></div><div class=card><small>${t("receivable")}</small><h3>${fmt(sell-col)}</h3></div></div>
+  <div class=card><small>${t("profit")}</small><h3>${fmt(sell-buy)}</h3></div>
+  <h3>${t("depList")}</h3>${fb()}${ap.map(p=>`<div class=row data-s="${esc(((p.name||"")+" "+(p.mid||"")+" "+p.month+" "+(p.ref||"")).toLowerCase())}"><div><b>${esc(p.name)}</b> ${p.mid?`<span class="tag approved">${p.mid}</span>`:""}<small>${esc(p.month)} · ${t(p.method)} · ${dt8(p.createdAt)}</small></div><div style="text-align:right"><b>${fmt(p.amount)}</b>${+p.fine?`<small>+ ${t("fine")} ${fmt(p.fine)}</small>`:""}</div></div>`).join("")||`<p class=mut>${t("noApprDep")}</p>`}`;
  },
  async appr(){
-  const[U,P]=await Promise.all([list("users",where("role","==","pending")),list("payments",where("status","==","pending"))]);
-  $("#v").innerHTML=`<h3>নতুন সদস্যের আবেদন</h3>${U.map(u=>`<div class=row><div>${av(u.photo,u.name)}<b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><div><button class=sm data-a=um data-i=${u.id}>অনুমোদন</button><button class="sm red" data-a=ub data-i=${u.id}>বাতিল</button></div></div>`).join("")||"<p class=mut>কোনো আবেদন নেই</p>"}
-  <h3>জমার অনুমোদন</h3>${P.map(p=>`<div class=card><b>${esc(p.name)}</b> — ${fmt(p.amount)}<small>${esc(p.month)} · ${MT[p.method]} ${esc(p.ref||"")}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}<div><button class=sm data-a=pa data-i=${p.id}>অনুমোদন</button><button class="sm red" data-a=pr data-i=${p.id}>বাতিল</button></div></div>`).join("")||"<p class=mut>কোনো জমা অপেক্ষায় নেই</p>"}`;
+  const P=await list("payments",where("status","==","pending"));
+  $("#v").innerHTML=`<h3>${t("payAppr")}</h3>${P.map(p=>`<div class=card><b>${esc(p.name)}</b> ${p.mid?`<span class="tag approved">${p.mid}</span>`:""} — ${fmt(p.amount)}${+p.fine?` + ${t("fine")} ${fmt(p.fine)}`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}<div><button class=sm data-a=pa data-i=${p.id}>${t("approve")}</button><button class="sm red" data-a=pr data-i=${p.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noPending")}</p>`}`;
  },
  async mem(){
-  const[U,P]=await Promise.all([list("users"),list("payments",where("status","==","approved"))]);
-  const t={};P.forEach(p=>t[p.uid]=(t[p.uid]||0)+p.amount);
-  $("#v").innerHTML=fb()+(U.filter(u=>u.role==="member"||u.role==="admin").map(u=>`<div class=card data-s="${esc((u.name+" "+u.email+" "+(u.phone||"")).toLowerCase())}">${av(u.photo,u.name)}<b>${esc(u.name)}</b> ${u.role==="admin"?'<span class="tag approved">অ্যাডমিন</span>':""}<small>${esc(u.email)} ${esc(u.phone||"")}</small><p>মোট জমা: <b>${fmt(t[u.id])}</b></p><button class=sm data-a=ad data-i=${u.id}>+ কিস্তি যোগ করুন</button><button class="sm ghost" data-a=rg data-i=${u.id}>${u.role==="admin"?"অ্যাডমিন সরান":"অ্যাডমিন বানান"}</button></div>`).join("")||"<p class=mut>কোনো সদস্য নেই</p>");
+  const ad=me.role==="admin";
+  const[U0,P]=await Promise.all([list("users"),list("payments",where("status","==","approved"))]);
+  if(ad)await ensureMid(U0);
+  const tt={},ff={};P.forEach(p=>{tt[p.uid]=(tt[p.uid]||0)+(+p.amount||0);ff[p.uid]=(ff[p.uid]||0)+(+p.fine||0)});
+  $("#v").innerHTML=fb()+(U0.filter(isM).sort((a,b)=>(a.mid||"").localeCompare(b.mid||"")).map(u=>`<div class=card data-s="${esc((u.name+" "+(u.mid||"")+" "+(ad?u.email+" "+(u.phone||""):"")).toLowerCase())}">${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span>${u.role==="admin"?` <span class="tag pending">${t("adminTag")}</span>`:""}<small>${ad?esc(u.email)+" "+esc(u.phone||""):""}</small><p>${t("totalDep")}: <b>${fmt(tt[u.id])}</b> · ${t("fine")}: ${fmt(ff[u.id])}</p><button class=sm data-a=mp data-i=${u.id}>${t("profile")}</button>${ad?`<button class="sm" data-a=ad data-i=${u.id}>+ ${t("addInst")}</button><button class="sm ghost" data-a=rg data-i=${u.id}>${u.role==="admin"?t("remAdmin"):t("makeAdmin")}</button>`:""}</div>`).join("")||`<p class=mut>${t("noMem")}</p>`);
  },
  async cust(){
-  const[C,CP]=await Promise.all([list("customers"),list("customerPayments")]);
-  $("#v").innerHTML=`<button data-a=nc>+ নতুন গ্রাহক ও পণ্য</button>`+fb()+(C.map(c=>{const paid=(+c.down||0)+sum(CP.filter(x=>x.custId===c.id),"amount");return`<div class=card data-a=cd data-i=${c.id} data-s="${esc((c.name+" "+c.product+" "+(c.phone||"")).toLowerCase())}"><b>${esc(c.name)}</b><small>${esc(c.product)} · ${fmt(c.sell)}</small><div class=bar><i style="width:${Math.min(100,paid/c.sell*100)}%"></i></div><small>পরিশোধ ${fmt(paid)} · বাকি ${fmt(c.sell-paid)}</small></div>`}).join("")||"<p class=mut>এখনো কোনো গ্রাহক নেই</p>");
+  const{C,PR,CP}=await CD();
+  $("#v").innerHTML=`<button data-a=nc>+ ${t("newCust")}</button>`+fb()+(C.map(c=>{const ps=PR.filter(p=>p.custId===c.id),ss=ps.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),due=ps.reduce((s,p,i)=>s+p.sell-ss[i].paid,0),ac=ss.filter(s=>!s.done).length;return`<div class=card data-a=cd data-i=${c.id} data-s="${esc((c.name+" "+(c.cid||"")+" "+(c.phone||"")+" "+ps.map(p=>p.name).join(" ")).toLowerCase())}"><b>${esc(c.name)}</b> <span class="tag approved">${c.cid||"—"}</span><small>${esc(c.phone||"")} · ${nn(ps.length)} ${t("products")} (${nn(ac)} ${t("active")})</small><small>${t("due")}: ${fmt(due)}</small></div>`}).join("")||`<p class=mut>${t("noCust")}</p>`);
+ },
+ async calc(){
+  $("#v").innerHTML=`<div class=card><h3>🧮 ${t("calcT")}</h3><label>${t("prodPrice")}</label><input id=kp type=number inputmode=numeric><label>${t("downType")}</label><select id=kt><option value=pct>${t("pct")}</option><option value=amt>${t("amt")}</option></select><input id=kd type=number inputmode=decimal placeholder="${t("downVal")}" value=20><label>${t("months")}</label><input id=km type=number value=4><label>${t("profitPct")}</label><input id=kr type=number inputmode=decimal value="${S.profit??10}"><select id=kb><option value=tot ${S.pbasis!=="yr"?"selected":""}>${t("pTot")}</option><option value=yr ${S.pbasis==="yr"?"selected":""}>${t("pYr")}</option></select><label>${t("firstMonth")}</label><input id=ks type=month value="${nowM()}"><button data-a=cc>${t("calcBtn")}</button><button class=ghost data-a=cs>${t("saveProfit")}</button></div><div id=cr></div>`;
  },
  async set(){
-  const st=S.mode==="open"?"সবার জন্য খোলা":isOpen()?`সাময়িক খোলা (${new Date(S.openUntil).toLocaleTimeString("bn-BD")} পর্যন্ত)`:"বন্ধ (শুধু অ্যাডমিন)";
-  const m=isOpen()?S.mode:"closed";
-  $("#v").innerHTML=`<div class=card><h3>গ্রাহক ও পণ্যের হিসাব কে দেখবে?</h3><p>এখন: <b>${st}</b></p>
-  <label><input type=radio name=md value=closed ${m==="closed"?"checked":""}>বন্ধ, শুধু অ্যাডমিন</label>
-  <label><input type=radio name=md value=timed ${m==="timed"?"checked":""}>কিছুক্ষণের জন্য খোলা</label>
-  <input id=hr type=number value=2 placeholder="কত ঘণ্টা"><small class=mut>ঘণ্টা (সময় শেষে নিজে বন্ধ হবে)</small>
-  <label><input type=radio name=md value=open ${m==="open"?"checked":""}>খোলা, আমি বন্ধ না করা পর্যন্ত</label>
-  <button data-a=sv>সংরক্ষণ করুন</button></div>`;
+  const U=await list("users",where("role","==","pending"));
+  const st=S.mode==="open"?t("stOpen"):isOpen()?`${t("stTimed")} (${new Date(S.openUntil).toLocaleTimeString(loc())})`:t("stClosed"),m=isOpen()?S.mode:"closed";
+  $("#v").innerHTML=`<div class=card><h3>${t("brand")}</h3><label>${t("nameBn")}</label><input id=bn value="${esc(S.name||"বন্ধু সমবায় সমিতি")}"><label>${t("nameEn")}</label><input id=be value="${esc(S.nameEn||"Bondhu Samabay Samity")}"><label>${t("logo")}</label><input id=bl type=file accept="image/*"><button data-a=sb>${t("save")}</button></div>
+  <details ${U.length?"open":""}><summary>${t("pendingMem")} (${nn(U.length)})</summary>${U.map(u=>`<div class=row><div>${av(u.photo,u.name)}<b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><div><button class=sm data-a=um data-i=${u.id}>${t("approve")}</button><button class="sm red" data-a=ub data-i=${u.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noReq")}</p>`}</details>
+  <div class=card><h3>${t("visQ")}</h3><p>${t("now")}<b>${st}</b></p>
+  <label><input type=radio name=md value=closed ${m==="closed"?"checked":""}>${t("rClosed")}</label>
+  <label><input type=radio name=md value=timed ${m==="timed"?"checked":""}>${t("rTimed")}</label>
+  <input id=hr type=number value=2 placeholder="${t("hrs")}"><small class=mut>${t("hrNote")}</small>
+  <label><input type=radio name=md value=open ${m==="open"?"checked":""}>${t("rOpen")}</label>
+  <button data-a=sv>${t("save")}</button></div>`;
  }
 };
 
 const acts={
  sw(){mode=mode==="in"?"up":"in";login()},
- async go(){const e=$("#e").value.trim(),p=$("#p").value;try{if(mode==="up"){regName=$("#n").value.trim();if(!regName)return $("#m").textContent="নাম লিখুন";await createUserWithEmailAndPassword(auth,e,p)}else await signInWithEmailAndPassword(auth,e,p)}catch(x){$("#m").textContent=EM[x.code]||x.message}},
- async rs(){const e=$("#e").value.trim();if(!e)return $("#m").textContent="আগে ইমেইল লিখুন";try{await sendPasswordResetEmail(auth,e);toast("ইমেইলে রিসেট লিংক পাঠানো হয়েছে")}catch(x){$("#m").textContent=EM[x.code]||x.message}},
+ lg(){lang=en()?"bn":"en";localStorage.setItem("bss_lang",lang);if(me){me.lang=lang;updateDoc(doc(db,"users",me.id),{lang}).catch(()=>{});shell()}else login()},
+ async go(){const e=$("#e").value.trim(),p=$("#p").value;try{if(mode==="up"){regName=$("#n").value.trim();if(!regName)return $("#m").textContent=t("needName");await createUserWithEmailAndPassword(auth,e,p)}else await signInWithEmailAndPassword(auth,e,p)}catch(x){$("#m").textContent=EM[x.code]?t(EM[x.code]):x.message}},
+ async rs(){const e=$("#e").value.trim();if(!e)return $("#m").textContent=t("needEmail");try{await sendPasswordResetEmail(auth,e);toast(t("resetSent"))}catch(x){$("#m").textContent=EM[x.code]?t(EM[x.code]):x.message}},
  lo(){signOut(auth)},rl(){location.reload()},
  async tab(i){tab=i;await loadS();shell()},
  bg(i,el,e){if(e.target===el)closeM()},cm:closeM,
- zm(i,el){M(`<img class=big src="${el.src}"><button data-a=cm>বন্ধ করুন</button>`)},
- async sp(){
-  const am=+$("#am").value,rn=$("#rn").value.trim(),f=$("#ph").files[0];
-  if(!am)return toast("টাকার পরিমাণ দিন");if(!rn&&!f)return toast("TrxID, রিসিট নম্বর বা ছবি দিন");
-  await addDoc(collection(db,"payments"),{uid:me.id,name:me.name,amount:am,month:$("#mo").value,method:rn?$("#md").value:"photo",ref:rn,photo:f?await img(f):"",status:"pending",createdAt:$("#dt").value?new Date($("#dt").value+"T12:00:00").getTime():Date.now()});
-  toast("জমা পাঠানো হয়েছে, অ্যাডমিনের অনুমোদনের অপেক্ষায়");tab="home";shell();
+ zm(i,el){M(`<img class=big src="${el.src}">`)},
+ mk(i,el){el.textContent=el.textContent.includes("👁")?el.dataset.v:"👁 "+t("show")},
+ /* সদস্যের কিস্তি */
+ async ad(id){const u=(await getDoc(doc(db,"users",id))).data();M(`<h3>${esc(u.name)} — ${t("addInst")}</h3>${df()}<button data-a=sdp data-i=${id}>${t("submit")}</button>`)},
+ async sdp(uid){
+  const ad=me.role==="admin",am=+$("#am").value,rn=$("#rn").value.trim(),f=$("#ph").files[0],md=$("#md").value;
+  if(!am)return toast(t("needAmt"));if(md!=="cash"&&!rn&&!f)return toast(t("needTrx"));
+  const u=uid===me.id?me:(await getDoc(doc(db,"users",uid))).data(),d=$("#dt").value;
+  await addDoc(collection(db,"payments"),{uid,name:u.name,mid:u.mid||"",amount:am,fine:+$("#fn").value||0,month:$("#mo").value,method:md,ref:rn,photo:f?await img(f):"",status:ad?"approved":"pending",...(ad?{by:me.name}:{}),createdAt:d?new Date(d+"T12:00:00").getTime():Date.now()});
+  closeM();toast(ad?t("added"):t("sentOk"));if(!ad)tab="home";shell();
  },
- async pn(){const t=$("#nt").value.trim();if(!t)return toast("নোটিশ লিখুন");const sel=$("#ntg"),tg=sel.value,f=$("#nf").value,u=$("#nu").value;await addDoc(collection(db,"notices"),{text:t,from:f?new Date(f).getTime():0,to:u?new Date(u).getTime():0,target:tg,tname:tg==="all"?"সব সদস্য":sel.selectedOptions[0].text,createdAt:Date.now()});toast("নোটিশ দেওয়া হয়েছে");shell()},
- async dn(id){if(confirm("নোটিশটি মুছবেন?")){await deleteDoc(doc(db,"notices",id));shell()}},
- async um(id){await updateDoc(doc(db,"users",id),{role:"member"});toast("অনুমোদিত");shell()},
- async ub(id){await updateDoc(doc(db,"users",id),{role:"blocked"});shell()},
- async pa(id){await updateDoc(doc(db,"payments",id),{status:"approved",by:me.name});toast("অনুমোদিত");shell()},
+ async dp(id){if(!confirm(t("confirmDel")))return;await deleteDoc(doc(db,"payments",id));closeM();toast(t("deleted"));shell()},
+ async pa(id){await updateDoc(doc(db,"payments",id),{status:"approved",by:me.name});toast(t("approvedT"));shell()},
  async pr(id){await updateDoc(doc(db,"payments",id),{status:"rejected",by:me.name});shell()},
- async rg(id){if(id===me.id)return toast("নিজের অ্যাডমিন অনুমতি সরানো যাবে না");const u=(await getDoc(doc(db,"users",id))).data();await updateDoc(doc(db,"users",id),{role:u.role==="admin"?"member":"admin"});shell()},
- async ad(id){const u=(await getDoc(doc(db,"users",id))).data();dm(u.name+"-এর কিস্তি","ad2",id)},
- async ad2(id){const u=(await getDoc(doc(db,"users",id))).data(),a=+$("#da").value,d=$("#dd").value;if(!a||!d)return toast("টাকা ও তারিখ দিন");await addDoc(collection(db,"payments"),{uid:id,name:u.name,amount:a,month:d.slice(0,7),method:"admin",ref:"",photo:"",status:"approved",by:me.name,createdAt:new Date(d+"T12:00:00").getTime()});closeM();toast("কিস্তি যোগ হয়েছে");shell()},
- pf(){M(`<h3>আমার প্রোফাইল</h3><div style="text-align:center">${av(me.photo,me.name,"lg")}</div><label>ছবি বদলান</label><input id=pp type=file accept="image/*"><label>নাম</label><input id=pn2 value="${esc(me.name)}"><label>ফোন</label><input id=pph type=tel value="${esc(me.phone||"")}"><button data-a=ps2>সংরক্ষণ করুন</button>`)},
- async ps2(){const n=$("#pn2").value.trim();if(!n)return toast("নাম দিন");const d={name:n,phone:$("#pph").value.trim()},f=await fimg("pp");if(f)d.photo=f;await updateDoc(doc(db,"users",me.id),d);Object.assign(me,d);closeM();toast("প্রোফাইল সংরক্ষিত");shell()},
- mk(i,el){el.textContent=el.textContent.includes("👁")?el.dataset.v:"👁 দেখুন"},
- async nc(){const U=(await list("users")).filter(u=>u.role==="member"||u.role==="admin");M(`<h3>নতুন গ্রাহক</h3><input id=cn placeholder="নাম"><input id=cf type=tel placeholder="ফোন"><input id=ad2 placeholder="ঠিকানা"><input id=ni placeholder="ভোটার আইডি নম্বর"><label>গ্রাহকের ছবি</label><input id=cph type=file accept="image/*"><label>ভোটার আইডি কার্ডের ছবি</label><input id=cni type=file accept="image/*"><input id=jb placeholder="কোথায় চাকরি করেন"><input id=ps placeholder="পদ"><input id=sa type=number placeholder="মাসিক বেতন"><h3>জামিনদার</h3><input id=gn placeholder="জামিনদারের নাম"><input id=gf type=tel placeholder="জামিনদারের ফোন"><label>অথবা সদস্য জামিনদার বাছুন</label><select id=gm><option value="">— নেই —</option>${U.map(u=>`<option>${esc(u.name)}</option>`).join("")}</select><h3>পণ্য ও কিস্তি</h3><input id=pr placeholder="পণ্যের নাম (যেমন: টিভি)"><input id=by type=number placeholder="ডিলার প্রাইস (আমরা কত টাকায় কিনেছি)"><input id=sl type=number placeholder="রিটেইলার প্রাইস (কিস্তিসহ মোট বিক্রয়মূল্য)"><input id=dn type=number placeholder="ডাউন পেমেন্ট (না থাকলে ০)"><input id=mn type=number max=120 placeholder="কত মাসের কিস্তি (সর্বোচ্চ ১২০)"><label>প্রথম কিস্তির মাস</label><input id=st type=month value="${nowM()}"><button data-a=sc>সংরক্ষণ করুন</button>`)},
+ async mp(id){
+  const ad=me.role==="admin",own=id===me.id;
+  const[us,P]=await Promise.all([getDoc(doc(db,"users",id)),list("payments",where("uid","==",id),...(ad||own?[]:[where("status","==","approved")]))]);
+  const u=us.data();if(!ad&&!own)P.forEach(x=>{x.photo="";x.ref=""});P.sort((a,b)=>b.createdAt-a.createdAt);
+  const ap=P.filter(p=>p.status==="approved"),mo={};ap.forEach(p=>{const x=mo[p.month]||(mo[p.month]={a:0,f:0});x.a+=+p.amount||0;x.f+=+p.fine||0});
+  let refs="";if(ad){const R=await list("products",where("refUid","==",id));refs=R.length?`<details><summary>${t("refd")} (${nn(R.length)})</summary>${R.map(p=>`<div class=row><div><b>${esc(p.custName||"")}</b><small>${esc(p.name)} · ${fmt(p.sell)}</small></div></div>`).join("")}</details>`:""}
+  M(`<details><summary>${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span></summary><p>${ad||own?`📧 ${esc(u.email)}<br>📞 ${esc(u.phone||"—")}<br>🏠 ${esc(u.address||"—")}<br>`:""}📅 ${t("joined")}: ${dt8(u.createdAt)}</p></details>
+  <div class=grid><div class=card><small>${t("totalDep")}</small><h3>${fmt(sum(ap,"amount"))}</h3></div><div class=card><small>${t("fineTot")}</small><h3>${fmt(sum(ap,"fine"))}</h3></div></div>
+  ${ad||own?`<button data-a=ad data-i=${id}>+ ${ad?t("addInst"):t("payInst")}</button>`:""}${refs}
+  <h3>${t("monthWise")}</h3><table><tr><th>${t("month")}</th><th>${t("inst")}</th><th>${t("fine")}</th></tr>${Object.keys(mo).sort().reverse().map(k=>`<tr><td>${k}</td><td>${fmt(mo[k].a)}</td><td>${fmt(mo[k].f)}</td></tr>`).join("")}</table>
+  <h3>${t("history")}</h3>${P.map(p=>payRow(p,ad)).join("")||`<p class=mut>${t("noDep")}</p>`}`);
+ },
+ async rg(id){if(id===me.id)return toast(t("selfAdmin"));const u=(await getDoc(doc(db,"users",id))).data();await updateDoc(doc(db,"users",id),{role:u.role==="admin"?"member":"admin"});shell()},
+ async um(id){const U=await list("users");await updateDoc(doc(db,"users",id),{role:"member",mid:pad("M",maxN(U,"mid")+1)});toast(t("approvedT"));shell()},
+ async ub(id){await updateDoc(doc(db,"users",id),{role:"blocked"});shell()},
+ /* নোটিশ */
+ async pn(){const x=$("#nt").value.trim();if(!x)return toast(t("nWrite"));const sel=$("#ntg"),tg=sel.value,f=$("#nf").value,u=$("#nu").value;await addDoc(collection(db,"notices"),{text:x,from:f?new Date(f).getTime():0,to:u?new Date(u).getTime():0,target:tg,tname:tg==="all"?t("allMem"):sel.selectedOptions[0].text,createdAt:Date.now()});toast(t("nDone"));shell()},
+ async dn(id){if(confirm(t("nConfirm"))){await deleteDoc(doc(db,"notices",id));shell()}},
+ /* প্রোফাইল */
+ pf(){M(`<h3>${t("myProfile")}</h3><div style="text-align:center">${av(me.photo,me.name,"lg")}</div><label>${t("chPhoto")}</label><input id=pp type=file accept="image/*"><label>${t("name")}</label><input id=pn2 value="${esc(me.name)}"><label>${t("phone")}</label><input id=pph type=tel value="${esc(me.phone||"")}"><label>${t("address")}</label><input id=pad value="${esc(me.address||"")}"><button data-a=ps2>${t("save")}</button>`)},
+ async ps2(){const n=$("#pn2").value.trim();if(!n)return toast(t("needName"));const d={name:n,phone:$("#pph").value.trim(),address:$("#pad").value.trim()},f=await fimg("pp");if(f)d.photo=f;await updateDoc(doc(db,"users",me.id),d);Object.assign(me,d);closeM();toast(t("savedP"));shell()},
+ /* সেটিং */
+ async sb(){const d={name:$("#bn").value.trim(),nameEn:$("#be").value.trim()},f=await fimg("bl",300);if(f)d.logo=f;await setDoc(doc(db,"settings","main"),d,{merge:true});S={...S,...d};localStorage.setItem("bss_b",JSON.stringify({name:S.name,nameEn:S.nameEn,logo:S.logo}));toast(t("saved"));shell()},
+ async sv(){const md=document.querySelector("input[name=md]:checked").value,h=+$("#hr").value||2,d={mode:md,openUntil:md==="timed"?Date.now()+h*36e5:0};await setDoc(doc(db,"settings","main"),d,{merge:true});S={...S,...d};toast(t("saved"));V.set()},
+ /* ক্যালকুলেটর */
+ cc(){
+  const P=+$("#kp").value,m=+$("#km").value,r=+$("#kr").value||0,dv=+$("#kd").value||0,yr=$("#kb").value==="yr",[y,mo]=($("#ks").value||nowM()).split("-").map(Number);
+  if(!P||!m||m<1||m>120)return toast(t("needPM"));
+  const Dn=Math.round($("#kt").value==="pct"?P*dv/100:dv),F=Math.max(0,P-Dn),pr=Math.round(F*r/100*(yr?m/12:1)),T=F+pr,e=Math.ceil(T/m);
+  let rows="",left=T;for(let i=0;i<m;i++){const a=i===m-1?left:Math.min(e,left),mm=mo-1+i,k=(y+Math.floor(mm/12))+"-"+String(mm%12+1).padStart(2,"0");left-=a;rows+=`<tr><td>${nn(i+1)}</td><td>${k}</td><td>${fmt(a)}</td></tr>`}
+  $("#cr").innerHTML=`<div class="card big"><small>${t("totalGet")}</small><h2>${fmt(Dn+T)}</h2><small>${t("emi")}: ${fmt(e)} × ${nn(m)}</small></div><div class=grid><div class=card><small>${t("downS")}</small><h3>${fmt(Dn)}</h3></div><div class=card><small>${t("financed")}</small><h3>${fmt(F)}</h3></div><div class=card><small>${t("profitAmt")}</small><h3>${fmt(pr)}</h3></div><div class=card><small>${t("emi")}</small><h3>${fmt(e)}</h3></div></div><div class=card><table><tr><th>#</th><th>${t("month")}</th><th>${t("inst")}</th></tr>${rows}</table></div>`;
+ },
+ async cs(){const d={profit:+$("#kr").value||0,pbasis:$("#kb").value};await setDoc(doc(db,"settings","main"),d,{merge:true});S={...S,...d};toast(t("saved"))},
+ /* গ্রাহক ও পণ্য */
+ async nc(){const U=(await list("users")).filter(isM);await ensureMid(U);M(`<h3>${t("newCust")}</h3><input id=cn placeholder="${t("cName")}"><input id=cf type=tel placeholder="${t("phone")}"><input id=ad2 placeholder="${t("address")}"><input id=ni placeholder="${t("cNid")}"><label>${t("cPhoto")}</label><input id=cph type=file accept="image/*"><label>${t("cNidImg")}</label><input id=cni type=file accept="image/*"><input id=jb placeholder="${t("cJob")}"><input id=ps placeholder="${t("cPost")}"><input id=sa type=number placeholder="${t("cSal")}"><h3>${t("guar")}</h3><input id=gn placeholder="${t("gName")}"><input id=gf type=tel placeholder="${t("gPhone")}"><label>${t("gMem")}</label><select id=gm><option value="">— ${t("none")} —</option>${U.map(u=>`<option>${esc(u.name)}</option>`).join("")}</select><h3>${t("newProd")}</h3>${prF(U)}<button data-a=sc>${t("save")}</button>`)},
  async sc(){
-  const g=i=>$("#"+i).value.trim(),sell=+g("sl"),down=+g("dn")||0,mo=+g("mn");
-  if(!g("cn")||!sell||!mo)return toast("নাম, রিটেইলার প্রাইস ও মাস দিন");
-  if(mo>120||mo<1)return toast("মাস ১ থেকে ১২০ এর মধ্যে দিন");
-  const r=doc(collection(db,"customers")),[ph,nid]=await Promise.all([fimg("cph"),fimg("cni")]);
-  await setDoc(r,{name:g("cn"),phone:g("cf"),product:g("pr"),buy:+g("by")||0,sell,down,months:mo,emi:Math.ceil((sell-down)/mo),start:g("st"),createdAt:Date.now()});
+  const g=i=>$("#"+i).value.trim();if(!g("cn"))return toast(t("needName"));
+  if(g("pr")){const sl=+g("sl"),mo=+g("mn");if(!sl||mo<1||mo>120)return toast(t("needProd"))}
+  const C=await list("customers"),cid=pad("C",maxN(C,"cid")+1),r=doc(collection(db,"customers")),[ph,nid]=await Promise.all([fimg("cph"),fimg("cni")]);
+  await setDoc(r,{name:g("cn"),phone:g("cf"),cid,mig:true,createdAt:Date.now()});
   await setDoc(doc(db,"customerPrivate",r.id),{address:g("ad2"),nid:g("ni"),job:g("jb"),post:g("ps"),salary:+g("sa")||0,photo:ph,nidImg:nid,gname:g("gn"),gphone:g("gf"),gmem:$("#gm").value});
-  closeM();toast("গ্রাহক যোগ হয়েছে");shell();
+  if(g("pr"))await savP({id:r.id,name:g("cn"),cid});
+  closeM();toast(t("custAdded"));shell();
  },
+ async np(id){const U=(await list("users")).filter(isM);await ensureMid(U);M(`<h3>${t("newProd")}</h3>${prF(U)}<button data-a=np2 data-i=${id}>${t("save")}</button>`)},
+ async np2(id){const c=(await getDoc(doc(db,"customers",id))).data();if(await savP({id,name:c.name,cid:c.cid})){toast(t("saved"));acts.cd(id)}},
  async cd(id){
-  const[cs,pv,CP]=await Promise.all([getDoc(doc(db,"customers",id)),getDoc(doc(db,"customerPrivate",id)),list("customerPayments",where("custId","==",id))]);
-  const c=cs.data(),p=pv.data()||{};let left=sum(CP,"amount");
-  const[y,m]=c.start.split("-").map(Number),rows=[];let nx=null;
-  for(let i=0;i<c.months;i++){const mm=m-1+i,k=(y+Math.floor(mm/12))+"-"+String(mm%12+1).padStart(2,"0"),pay=Math.min(left,c.emi);left-=pay;if(!nx&&pay<c.emi)nx={k,pay};
-   rows.push(`<tr><td>${k}</td><td>${fmt(c.emi)}</td><td>${pay>=c.emi?"✅ পরিশোধ":pay>0?"🟡 আংশিক "+fmt(pay):k<nowM()?"🔴 বকেয়া":"⏳ আসছে"}</td></tr>`)}
-  const paid=(+c.down||0)+sum(CP,"amount");
-  M(`<h3>${esc(c.name)}</h3>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}${p.nidImg?`<img class=th src="${p.nidImg}" data-a=zm>`:""}
-  <p>📞 ${esc(c.phone)}<br>🏠 ${esc(p.address)}<br>🪪 ${esc(p.nid)}<br>💼 ${esc(p.job)} — ${esc(p.post)}, বেতন ${fmt(p.salary)}<br>🤝 জামিনদার: ${esc([p.gname,p.gmem].filter(Boolean).join(" / ")||"—")} ${esc(p.gphone||"")}</p>
-  <div class=card><b>${esc(c.product)}</b><small>ডিলার <span class=mk data-v="${fmt(c.buy)}" data-a=mk>👁 দেখুন</span> · রিটেইলার ${fmt(c.sell)} · ডাউন ${fmt(c.down)}</small><small>${(+c.months).toLocaleString("bn-BD")} মাস × ${fmt(c.emi)}</small><b>পরিশোধ ${fmt(paid)} · বাকি ${fmt(c.sell-paid)}</b></div>
-  <div class=card>${nx?`<small>চলতি কিস্তি</small><b>${nx.k} — ${fmt(c.emi)}</b><small>${nx.pay>0?"জমা হয়েছে "+fmt(nx.pay):"এখনো জমা হয়নি"}</small>`:"✅ সব কিস্তি পরিশোধ"}</div>
-  <button data-a=ci data-i=${id}>+ কিস্তি জমা নিন</button>
-  <details><summary>জমার তারিখসহ তালিকা (${CP.length})</summary>${CP.sort((a,b)=>b.date-a.date).map(x=>`<div class=row><span>${new Date(x.date).toLocaleDateString("bn-BD")}</span><b>${fmt(x.amount)}</b></div>`).join("")||"<p class=mut>এখনো কোনো কিস্তি জমা হয়নি</p>"}</details>
-  <details><summary>সব মাসের তালিকা (${rows.length})</summary><table><tr><th>মাস</th><th>কিস্তি</th><th>অবস্থা</th></tr>${rows.join("")}</table></details>
-  <button class=red data-a=dc data-i=${id}>গ্রাহক মুছুন</button>`);
+  const[cs,pv,{PR,CP}]=await Promise.all([getDoc(doc(db,"customers",id)),getDoc(doc(db,"customerPrivate",id)),CD()]);
+  const c={...cs.data(),id},p=pv.data()||{},ps=PR.filter(x=>x.custId===id).map(x=>({x,s:sch(x,CP.filter(y=>y.pid===x.id))}));
+  const ac=ps.filter(o=>!o.s.done),dn=ps.filter(o=>o.s.done);
+  const card=o=>`<div class=card><b>${esc(o.x.name)}</b><small>${t("ref")}: ${esc(o.x.refName||"—")} · ${fmt(o.x.sell)}</small><div class=bar><i style="width:${Math.min(100,o.s.paid/(o.x.sell||1)*100)}%"></i></div><small>${t("paid")} ${fmt(o.s.paid)} · ${t("due")} ${fmt(o.x.sell-o.s.paid)}</small>${!o.s.done&&o.s.nx?`<small>${t("next")}: ${o.s.nx.k} — ${fmt(o.x.emi)}</small>`:""}<button class=sm data-a=pd data-i=${o.x.id}>${t("details")}</button>${o.s.done?"":`<button class=sm data-a=ci data-i=${o.x.id}>${t("payInst")}</button>`}</div>`;
+  M(`<h3>${esc(c.name)} <span class="tag approved">${c.cid||"—"}</span></h3>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}${p.nidImg?`<img class=th src="${p.nidImg}" data-a=zm>`:""}
+  <p>📞 ${esc(c.phone)}<br>🏠 ${esc(p.address)}<br>🪪 ${esc(p.nid)}<br>💼 ${esc(p.job)} — ${esc(p.post)}, ${t("salary")} ${fmt(p.salary)}<br>🤝 ${t("guar")}: ${esc([p.gname,p.gmem].filter(Boolean).join(" / ")||"—")} ${esc(p.gphone||"")}</p>
+  <button data-a=np data-i=${id}>+ ${t("newProd")}</button>${ac.length?`<button class=ghost data-a=cp data-i=${id}>💸 ${t("payInst")}</button>`:""}
+  <h3>${t("active")} (${nn(ac.length)})</h3>${ac.map(card).join("")||`<p class=mut>—</p>`}
+  <h3>${t("paidList")} (${nn(dn.length)})</h3>${dn.map(card).join("")||`<p class=mut>—</p>`}
+  <button class=red data-a=dc data-i=${id}>${t("delCust")}</button>`);
  },
- ci(id){dm("কিস্তি জমা নিন","ci2",id)},
- async ci2(id){const a=+$("#da").value,d=$("#dd").value;if(!a||!d)return toast("টাকা ও তারিখ দিন");await addDoc(collection(db,"customerPayments"),{custId:id,amount:a,date:new Date(d+"T12:00:00").getTime(),by:me.name});toast("কিস্তি জমা হয়েছে");acts.cd(id)},
- async dc(id){if(!confirm("এই গ্রাহক ও তাঁর সব কিস্তির হিসাব মুছে যাবে। নিশ্চিত?"))return;const CP=await list("customerPayments",where("custId","==",id));await Promise.all(CP.map(x=>deleteDoc(doc(db,"customerPayments",x.id))));await deleteDoc(doc(db,"customerPrivate",id));await deleteDoc(doc(db,"customers",id));closeM();toast("মুছে ফেলা হয়েছে");shell()},
- async sv(){const md=document.querySelector("input[name=md]:checked").value,h=+$("#hr").value||2;S={mode:md,openUntil:md==="timed"?Date.now()+h*36e5:0};await setDoc(doc(db,"settings","main"),S);toast("সংরক্ষিত হয়েছে");V.set()}
+ async cp(id){const{PR,CP}=await CD();const a=PR.filter(x=>x.custId===id&&!sch(x,CP.filter(y=>y.pid===x.id)).done);M(`<h3>${t("payInst")}</h3><label>${t("selProd")}</label><select id=sp>${a.map(x=>`<option value=${x.id}>${esc(x.name)} — ${fmt(x.emi)}/${t("mo")}</option>`).join("")}</select><label>${t("amount")}</label><input id=da type=number inputmode=numeric><label>${t("pdate")}</label><input id=dd type=date value="${today()}"><button data-a=cp2>${t("save")}</button>`)},
+ cp2(){return acts.ci2($("#sp").value)},
+ ci(id){dm(t("payInst"),"ci2",id)},
+ async ci2(pid){const a=+$("#da").value,d=$("#dd").value;if(!a||!d)return toast(t("needAD"));const s=await getDoc(doc(db,"products",pid));await addDoc(collection(db,"customerPayments"),{custId:s.exists()?s.data().custId:pid.slice(0,-2),pid,amount:a,date:new Date(d+"T12:00:00").getTime(),by:me.name});toast(t("instNote"));acts.pd(pid)},
+ async pd(pid){
+  const{PR,CP}=await CD(),x=PR.find(y=>y.id===pid);if(!x)return closeM();
+  const cps=CP.filter(y=>y.pid===pid).sort((a,b)=>b.date-a.date),s=sch(x,cps);
+  M(`<h3>${esc(x.name)}</h3><p>${esc(x.custName||"")} ${x.cid?`<span class="tag approved">${x.cid}</span>`:""}<br>${t("ref")}: ${esc(x.refName||"—")}</p>
+  <div class=card><small>${t("wholesale")} <span class=mk data-v="${fmt(x.buy)}" data-a=mk>👁 ${t("show")}</span> · ${t("retailCost")} <span class=mk data-v="${fmt(x.retail)}" data-a=mk>👁 ${t("show")}</span></small><small>${t("totalPrice")} ${fmt(x.sell)} · ${t("downS")} ${fmt(x.down)}</small><small>${nn(x.months)} ${t("mo")} × ${fmt(x.emi)}</small><b>${t("paid")} ${fmt(s.paid)} · ${t("due")} ${fmt(x.sell-s.paid)}</b></div>
+  ${s.done?"":`<button data-a=ci data-i=${pid}>+ ${t("payInst")}</button>`}
+  <h3>${t("history")} (${nn(cps.length)})</h3>${cps.map(y=>`<div class=row><div><b>${fmt(y.amount)}</b><small>${dt8(y.date)}${y.hist?" · ✏️":""}</small></div><div><button class="sm ghost" data-a=ep data-i=${y.id}>✏️</button><button class="sm red" data-a=dcp data-i=${y.id}>✕</button></div></div>`).join("")||`<p class=mut>${t("noInst")}</p>`}
+  <details><summary>${t("allMonths")} (${nn(s.rows.length)})</summary><table><tr><th>${t("month")}</th><th>${t("inst")}</th><th></th></tr>${s.rows.map(r=>`<tr><td>${r.k}</td><td>${fmt(x.emi)}</td><td>${stTxt(r)}</td></tr>`).join("")}</table></details>
+  <button class=ghost data-a=cd data-i=${x.custId}>${t("custProfile")}</button><button class=red data-a=dpr data-i=${pid}>${t("delProd")}</button>`);
+ },
+ async ep(id){const y=(await getDoc(doc(db,"customerPayments",id))).data();M(`<h3>${t("editInst")}</h3><label>${t("amount")}</label><input id=da type=number inputmode=numeric value="${y.amount}"><label>${t("pdate")}</label><input id=dd type=date value="${new Date(y.date-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}"><button data-a=ep2 data-i=${id}>${t("save")}</button>`)},
+ async ep2(id){const r=doc(db,"customerPayments",id),y=(await getDoc(r)).data(),a=+$("#da").value,d=$("#dd").value;if(!a||!d)return toast(t("needAD"));await updateDoc(r,{amount:a,date:new Date(d+"T12:00:00").getTime(),hist:[...(y.hist||[]),{a:y.amount,d:y.date,at:Date.now(),by:me.name}]});toast(t("collectNote"));acts.pd(y.pid||y.custId+"-1")},
+ async dcp(id){if(!confirm(t("confirmDel")))return;const r=doc(db,"customerPayments",id),y=(await getDoc(r)).data();await deleteDoc(r);acts.pd(y.pid||y.custId+"-1")},
+ async dpr(pid){if(!confirm(t("confirmDelProd")))return;const CP=await list("customerPayments",where("pid","==",pid)),leg=await list("customerPayments",where("custId","==",pid.slice(0,-2)));await Promise.all([...CP,...leg.filter(x=>!x.pid&&pid.endsWith("-1"))].map(x=>deleteDoc(doc(db,"customerPayments",x.id))));await deleteDoc(doc(db,"products",pid));closeM();toast(t("deleted"));shell()},
+ async dc(id){if(!confirm(t("confirmDelCust")))return;const[CP,PR]=await Promise.all([list("customerPayments",where("custId","==",id)),list("products",where("custId","==",id))]);await Promise.all([...CP.map(x=>deleteDoc(doc(db,"customerPayments",x.id))),...PR.map(x=>deleteDoc(doc(db,"products",x.id)))]);await deleteDoc(doc(db,"customerPrivate",id));await deleteDoc(doc(db,"customers",id));closeM();toast(t("deleted"));shell()}
 };
-document.addEventListener("input",e=>{if(e.target.id!=="q"&&e.target.id!=="fm")return;const q=($("#q")?.value||"").trim().toLowerCase(),m=$("#fm")?.value||"";let n=0,t=0;document.querySelectorAll("[data-s]").forEach(el=>{const ok=el.dataset.s.includes(q)&&(!m||!el.dataset.m||el.dataset.m===m);el.style.display=ok?"":"none";if(ok&&+el.dataset.amt>0){n++;t+=+el.dataset.amt}});const f=$("#ft");if(f)f.textContent=`${n.toLocaleString("bn-BD")} টি কিস্তি · মোট ${fmt(t)}`});
-document.addEventListener("click",async e=>{const a=e.target.closest("[data-a]");if(!a)return;try{await acts[a.dataset.a]?.(a.dataset.i,a,e)}catch(x){toast("সমস্যা: "+x.message)}});
+async function savP(c){
+ const g=i=>$("#"+i).value.trim(),sell=+g("sl"),down=+g("dn")||0,mo=+g("mn");
+ if(!g("pr")||!sell||!mo){toast(t("needProd"));return false}
+ if(mo>120||mo<1){toast(t("monthRange"));return false}
+ const rs=$("#rf");
+ await addDoc(collection(db,"products"),{custId:c.id,custName:c.name,cid:c.cid||"",name:g("pr"),buy:+g("by")||0,retail:+g("rt")||0,sell,down,months:mo,emi:+g("em")||Math.ceil((sell-down)/mo),start:g("st")||nowM(),refUid:rs.value,refName:rs.value?rs.selectedOptions[0].text:"",createdAt:Date.now()});
+ return true}
+document.addEventListener("input",e=>{const i=e.target.id;
+ if(i==="q"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll("[data-s]").forEach(el=>el.style.display=el.dataset.s.includes(q)?"":"none")}
+ if(["sl","dn","mn"].includes(i)){const s=+$("#sl").value,d=+$("#dn").value||0,m=+$("#mn").value,h=$("#emh");if(h)h.textContent=s&&m?t("emi")+": "+fmt(Math.ceil((s-d)/m)):""}});
+document.addEventListener("click",async e=>{const a=e.target.closest("[data-a]");if(!a)return;try{await acts[a.dataset.a]?.(a.dataset.i,a,e)}catch(x){toast(t("err")+x.message)}});
 </script></body></html>
