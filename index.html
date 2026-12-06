@@ -6,85 +6,98 @@
 <link rel="icon" href="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--p:#0e5f66;--g:#2e9e4f;--bg:#f2f6f5;--t:#17302f;--m:#6b7f7e;--r:#c0392b;--w:#fff}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--t);font-size:16px}
-header{position:sticky;top:0;z-index:5;background:var(--p);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px}
-header img{width:34px;height:34px;border-radius:50%;background:#fff}
-header span{flex:1;font-size:13px;opacity:.85;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-main{padding:12px 12px 84px;max-width:640px;margin:auto}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d5e0df;display:flex;overflow-x:auto;z-index:5}
-nav a{flex:1;min-width:64px;text-align:center;padding:6px 4px;font-size:12px;color:var(--m);cursor:pointer}
-nav a i{display:block;font-style:normal;font-size:20px}
-nav a.on{color:var(--p);font-weight:700;border-top:3px solid var(--g);padding-top:3px}
-.box{max-width:380px;margin:30px auto;padding:20px;text-align:center}
-.box .logo{width:130px;height:130px;border-radius:50%}
-.box h1{margin:6px 0 0;font-size:34px;color:var(--p);letter-spacing:2px}
-.sub{margin:0 0 14px;color:var(--m)}
-input,select,textarea{width:100%;padding:11px;margin:5px 0;border:1px solid #c5d3d2;border-radius:8px;font:inherit;background:#fff}
-textarea{min-height:90px}
-input[type=radio]{width:auto;margin-right:8px}
-label{display:block;font-size:14px;color:var(--m);margin-top:8px;text-align:left}
-button{width:100%;padding:12px;margin:8px 0;border:0;border-radius:8px;background:var(--p);color:#fff;font:inherit;font-weight:600;cursor:pointer}
-button.sm{width:auto;padding:6px 12px;margin:2px;font-size:14px}
-button.ghost{background:#e3eceb;color:var(--p)}
-button.red{background:var(--r)}
+:root{--p:#0e5f66;--g:#2e9e4f;--a:#0e5f66;--bg:#f2f6f5;--t:#17302f;--m:#6b7f7e;--r:#c0392b;--w:#ffffff;--bd:#8884;--sh:0 1px 2px rgba(15,40,40,.06),0 6px 16px rgba(15,40,40,.05)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:15px;line-height:1.45}
+svg{flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--p);background:linear-gradient(135deg,var(--p),color-mix(in srgb,var(--p) 75%,#000));color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+header>img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid rgba(255,255,255,.75)}
+header .hn{flex:1;min-width:0;line-height:1.2}
+header .hn b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .hn small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header>span{display:flex;align-items:center;cursor:pointer}
+header>span .av{margin:0;width:34px;height:34px;border:2px solid rgba(255,255,255,.6)}
+header button.sm{margin:0;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.who{display:flex;align-items:center;gap:6px;padding:7px 14px;font-size:12.5px;color:var(--m);background:var(--w);border-bottom:1px solid var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.who svg{color:var(--a)}.who b{color:var(--t);font-weight:600}
+main{padding:14px 14px 92px;max-width:680px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--w);border-top:1px solid var(--bd);display:flex;overflow-x:auto;z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{flex:1;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 7px;font-size:11.5px;font-weight:500;color:var(--m);cursor:pointer;position:relative}
+nav a.on{color:var(--a);font-weight:600;box-shadow:inset 0 2px 0 var(--g)}
+.bd{position:absolute;top:3px;right:calc(50% - 20px);background:var(--r);color:#fff;border-radius:99px;font-size:10.5px;font-weight:600;padding:0 5px;min-width:16px;text-align:center}.bd:empty{display:none}
+.box{max-width:390px;margin:28px auto;padding:26px 22px;text-align:center;background:var(--w);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}
+.box .logo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--bd)}
+.box h1{margin:8px 0 2px;font-size:22px;line-height:1.3;color:var(--a);letter-spacing:0}
+.sub{margin:0 0 16px;color:var(--m);font-size:13.5px}
+.box>button{width:100%}
+.box a{display:block;margin:10px;color:var(--a);font-size:13.5px}
 a[data-a]{cursor:pointer}
-.box a{display:block;margin:10px;color:var(--p);font-size:14px}
-.card{background:#fff;border-radius:10px;padding:12px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);position:relative}
-.card.big{background:var(--p);color:#fff}
-.card.big h2{margin:2px 0;font-size:32px}
-.card small,.row small{display:block;color:var(--m);font-size:13px}
-.card.big small{color:#cfe6e4}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid .card{margin:0}.grid h3{margin:2px 0;font-size:19px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0}
-.tag{font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.tag.pending{background:#fff1cc;color:#8a6200}.tag.approved{background:#d9f2e0;color:#17702f}.tag.rejected{background:#fadbd8;color:var(--r)}
+input,select,textarea{width:100%;padding:10px 12px;margin:5px 0;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:15px;background:var(--w);color:var(--t);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)}
+input[type=file]{padding:8px}
+textarea{min-height:90px;resize:vertical}
+input[type=radio],input[type=checkbox]{width:auto;margin:0 8px 0 0}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--m);margin-top:12px;text-align:left}
+label.chk{display:flex;align-items:flex-start;font-size:14px;font-weight:600;color:var(--t);margin:14px 0 2px}label.chk input{margin-top:4px}
+.note{display:block;color:var(--m);font-size:12.5px;margin:2px 0 8px}
+.hint{display:block;min-height:18px;font-size:12.5px;font-weight:600;color:var(--g);margin:2px 0}.hint.bad{color:var(--r)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:40px;padding:0 18px;margin:6px 6px 6px 0;border:1px solid transparent;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;transition:filter .15s,transform .06s}
+button:hover{filter:brightness(1.1)}button:active{transform:scale(.97)}button:disabled{opacity:.5}
+button.sm{min-height:32px;padding:0 12px;margin:2px 4px 2px 0;font-size:13px;border-radius:8px}
+button.ghost{background:transparent;color:var(--a);border-color:var(--bd)}
+button.red{background:var(--r)}
+button.red.sm{background:transparent;color:var(--r);border-color:#c0392b66}
+button[data-a=go],button[data-a=sc],button[data-a=np2],button[data-a=ci2],button[data-a=cp2],button[data-a=sdp],button[data-a=ps2],button[data-a=sb],button[data-a=sv],button[data-a=cc],button[data-a=cs],button[data-a=pn],button[data-a=mg2],button[data-a=mg3],button[data-a=chp],button[data-a=che],button[data-a=ep2],button[data-a=rl]{width:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.chips button{margin:0}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--sh);position:relative}
+.card[data-a]{cursor:pointer;transition:transform .08s}.card[data-a]:active{transform:scale(.99)}
+.card h3{margin:0 0 6px}
+.card.big{background:var(--p);background:linear-gradient(135deg,var(--p),color-mix(in srgb,var(--p) 70%,#000));color:#fff;border:0}
+.card.big h2{margin:2px 0;font-size:30px;font-weight:700}
+.card small,.row small{display:block;color:var(--m);font-size:12.5px}
+.card.big small{color:rgba(255,255,255,.78)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{margin:0;padding:12px 14px}.grid .card h3{margin:3px 0 0;font-size:19px;font-weight:700}
+main>h3,.md>h3{font-size:13px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.05em;margin:20px 2px 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--w);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin:8px 0}
+.row[data-a]{cursor:pointer}.row[data-a]:active{background:var(--bg)}
+.row>b{display:flex;align-items:center;gap:12px;font-weight:600}.row>b svg{color:var(--a)}
+.chev{color:var(--m);font-size:20px;line-height:1}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;line-height:1.5}
+.tag.pending{background:#fff1cc;color:#8a6200}.tag.approved{background:#d9f2e0;color:#17702f}.tag.rejected{background:#fadbd8;color:#b03a2e}.tag.soon{background:var(--bd);color:var(--m)}
 .mut{color:var(--m);text-align:center}.err{color:var(--r);font-size:14px}
-.bar{height:8px;background:#dfe9e8;border-radius:9px;margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
-.del{color:var(--r);font-size:13px;position:absolute;right:12px;top:10px}
-.th{width:64px;height:64px;object-fit:cover;border-radius:6px;margin-top:6px}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;display:flex;align-items:flex-end;justify-content:center}
-.md{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:14px;border-radius:16px 16px 0 0}
-.md img.big{max-width:100%;border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #e1ebea;text-align:left}
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#17302f;color:#fff;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}
+.bar{height:8px;background:var(--bd);border-radius:9px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),color-mix(in srgb,var(--g) 70%,#fff));border-radius:9px}
+.del{color:var(--r);font-size:12.5px;font-weight:600;position:absolute;right:14px;top:12px}
+.th{width:64px;height:64px;object-fit:cover;border-radius:8px;margin:6px 6px 0 0;border:1px solid var(--bd)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px;margin:8px 0}.kv span{color:var(--m)}.kv b{font-weight:600;word-break:break-word}
+.ov{position:fixed;inset:0;background:rgba(10,25,25,.55);backdrop-filter:blur(2px);z-index:9;display:flex;align-items:flex-end;justify-content:center}
+.md{background:var(--bg);width:100%;max-width:680px;max-height:92vh;overflow:auto;padding:14px 16px 22px;border-radius:20px 20px 0 0;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.4}}
+.md img.big{max-width:100%;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--m);font-weight:600}
+td,th{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:left}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#17302f;color:#fff;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #toast.show{opacity:1}
-.av{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px}
 i.av{display:inline-flex;align-items:center;justify-content:center;background:var(--g);color:#fff;font-style:normal;font-weight:700;font-size:15px}
-header span{display:flex;align-items:center;justify-content:flex-end;cursor:pointer}
 .av.lg{width:90px;height:90px;font-size:36px;margin:0}
-.mq{overflow:hidden;background:#fff3cd;border-radius:8px;padding:8px 0;white-space:nowrap;margin:8px 0}
+.mq{overflow:hidden;background:#fff3cd;color:#5a4500;border:1px solid #f0dd9a;border-radius:10px;padding:9px 0;white-space:nowrap;margin:0 0 10px;font-size:14px}
 .mq div{display:inline-block;padding-left:100%;animation:mq 20s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
-.mk{color:var(--p);cursor:pointer;font-weight:600}
-details summary{cursor:pointer;color:var(--p);font-weight:600;margin:8px 0}
-header img{object-fit:cover}
-header span{flex:0}header button.sm{margin:0}
-header .hn{flex:1;min-width:0;line-height:1.2}
-header .hn b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .hn small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.box h1{font-size:26px;letter-spacing:0;line-height:1.3}
-.box .logo{object-fit:cover}
-.card[data-a]{cursor:pointer}
-.card.big[data-a] small{color:#cfe6e4}
+.mk{color:var(--a);cursor:pointer;font-weight:600}
+details{background:var(--w);border:1px solid var(--bd);border-radius:12px;padding:2px 14px;margin:10px 0}
+details[open]{padding-bottom:12px}
+details summary{cursor:pointer;color:var(--a);font-weight:600;margin:10px 0;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"▾";float:right;color:var(--m)}
 details summary .av{margin-right:8px}
-
-:root{--a:var(--p)}
-body{background:var(--bg);color:var(--t)}
-.card,.row,nav,input,select,textarea{background:var(--w);color:var(--t)}
-.card.big{background:var(--p);color:#fff}
-.mq{color:#5a4500}
-details summary,.mk,.box a,.box h1,nav a.on{color:var(--a)}
-.row[data-a]{cursor:pointer}
-nav a{position:relative}
-.bd{position:absolute;top:2px;right:12px;background:var(--r);color:#fff;border-radius:99px;font-size:11px;padding:0 6px}.bd:empty{display:none}
+hr{border:0;border-top:1px solid var(--bd);margin:14px 0}
 </style></head>
 <body><div id="app"></div><div id="toast"></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider,verifyBeforeUpdateEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,collection,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===== Firebase চাবি ===== */
@@ -107,7 +120,7 @@ pending:["অপেক্ষমাণ","Pending"],approved:["অনুমোদ�
 cash:["নগদ টাকা (হাতে)","Cash"],bkash:["বিকাশ","bKash"],nagad:["নগদ","Nagad"],rocket:["রকেট","Rocket"],bank:["ব্যাঙ্ক","Bank"],receipt:["মানি রিসিট","Money receipt"],photo:["রিসিটের ছবি","Receipt photo"],admin:["অ্যাডমিন যোগ করেছেন","Added by admin"],
 fine:["জরিমানা","Fine"],amount:["টাকার পরিমাণ","Amount"],forMonth:["কোন মাসের কিস্তি","Installment month"],date:["তারিখ","Date"],how:["কীভাবে দিয়েছেন","Payment method"],trx:["ট্রানজেকশন আইডি (বিকাশ/নগদ/রকেট/ব্যাঙ্ক হলে)","Transaction ID (bKash/Nagad/Rocket/Bank)"],rcpt:["রিসিটের ছবি (থাকলে)","Receipt photo (if any)"],submit:["জমা দিন","Submit"],needAmt:["টাকার পরিমাণ দিন","Enter amount"],needTrx:["ট্রানজেকশন আইডি বা রিসিটের ছবি দিন","Enter transaction ID or receipt photo"],sentOk:["জমা পাঠানো হয়েছে, অ্যাডমিনের অনুমোদনের অপেক্ষায়","Submitted, awaiting admin approval"],added:["কিস্তি যোগ হয়েছে","Installment added"],monthly:["মাসিক কিস্তি জমা","Monthly installment"],
 capital:["মোট মূলধন (সদস্যদের জমা)","Total capital (member deposits)"],fineTot:["মোট জরিমানা","Total fines"],members:["সদস্য","Members"],pendingPay:["অনুমোদনের অপেক্ষায় জমা","Deposits awaiting approval"],customers:["গ্রাহক","Customers"],activeProd:["চলমান পণ্য","Active products"],paidProd:["পরিশোধিত পণ্য","Paid-off products"],lateProd:["বকেয়াসহ পণ্য","Overdue products"],pendingMem:["নতুন সদস্যের আবেদন","New member requests"],invest:["বিনিয়োগ (পাইকারি দাম)","Investment (wholesale)"],sellTot:["কিস্তিসহ বিক্রয়মূল্য","Total sale (with profit)"],collected:["গ্রাহকের কাছ থেকে আদায়","Collected from customers"],receivable:["গ্রাহকের কাছে বাকি","Receivable from customers"],profit:["সম্ভাব্য লাভ","Expected profit"],newCust:["নতুন গ্রাহক","New customer"],
-myDep:["আমার মোট জমা","My total deposit"],thisMonth:["এই মাসের কিস্তি","This month"],paidDone:["✅ জমা হয়েছে","✅ Paid"],notPaid:["⏳ বাকি","⏳ Due"],history:["জমার ইতিহাস","History"],noDep:["এখনো কোনো জমা নেই","No deposits yet"],allMem:["সব সদস্য","All members"],
+myDep:["আমার মোট জমা","My total deposit"],thisMonth:["এই মাসের কিস্তি","This month"],paidDone:["জমা হয়েছে","Paid"],notPaid:["বাকি","Due"],history:["জমার ইতিহাস","History"],noDep:["এখনো কোনো জমা নেই","No deposits yet"],allMem:["সব সদস্য","All members"],
 totalDep:["মোট জমা","Total deposit"],profile:["প্রোফাইল","Profile"],addInst:["কিস্তি যোগ করুন","Add installment"],payInst:["কিস্তি জমা/পরিশোধ","Pay installment"],intro:["পরিচিতি","Details"],joined:["যোগদান","Joined"],monthWise:["মাস অনুযায়ী জমা","Month-wise deposits"],month:["মাস","Month"],inst:["কিস্তি","Installment"],refd:["রেফার করা পণ্য","Referred products"],
 noMem:["কোনো সদস্য নেই","No members"],adminTag:["অ্যাডমিন","Admin"],makeAdmin:["অ্যাডমিন বানান","Make admin"],remAdmin:["অ্যাডমিন সরান","Remove admin"],selfAdmin:["নিজের অ্যাডমিন অনুমতি সরানো যাবে না","You cannot remove your own admin right"],
 payAppr:["জমার অনুমোদন","Deposit approvals"],noPending:["কিছু অপেক্ষায় নেই","Nothing pending"],approve:["অনুমোদন","Approve"],reject:["বাতিল","Reject"],approvedT:["অনুমোদিত","Approved"],noReq:["কোনো আবেদন নেই","No requests"],
@@ -116,11 +129,14 @@ wholesale:["পাইকারি কেনা দাম","Wholesale cost"],reta
 paidS:["পরিশোধ","Paid"],partial:["আংশিক","Partial"],overdue:["বকেয়া","Overdue"],upcoming:["আসছে","Upcoming"],
 calcT:["কিস্তি ক্যালকুলেটর","Installment calculator"],prodPrice:["পণ্যের দাম","Product price"],downType:["ডাউন পেমেন্ট কীভাবে","Down payment type"],pct:["দামের শতাংশ (%)","% of price"],amt:["নির্দিষ্ট টাকা","Fixed amount"],downVal:["ডাউন পেমেন্ট (% বা টাকা)","Down payment (% or amount)"],profitPct:["সমিতির লাভের হার (%)","Society profit rate (%)"],pTot:["পুরো মেয়াদের জন্য মোট","Total for whole period"],pYr:["বছরে (মেয়াদ অনুযায়ী)","Per year (pro-rated)"],calcBtn:["হিসাব করুন","Calculate"],saveProfit:["এই লাভের হার ডিফল্ট রাখুন","Save profit rate as default"],needPM:["পণ্যের দাম ও মাস (১-১২০) দিন","Enter price and months (1-120)"],totalGet:["মোট আসবে (ডাউনসহ)","Total receivable (with down)"],financed:["কিস্তিতে বাকি","Financed"],profitAmt:["সমিতির লাভ","Society profit"],
 brand:["সমিতির নাম ও লোগো","Society name & logo"],nameBn:["সমিতির নাম (বাংলা)","Name (Bangla)"],nameEn:["সমিতির নাম (ইংরেজি)","Name (English)"],logo:["লোগো বদলান","Change logo"],save:["সংরক্ষণ করুন","Save"],saved:["সংরক্ষিত হয়েছে","Saved"],visQ:["গ্রাহক ও পণ্যের হিসাব কে দেখবে?","Who can see customer & product accounts?"],now:["এখন: ","Now: "],stClosed:["বন্ধ (শুধু অ্যাডমিন)","Closed (admin only)"],stTimed:["সাময়িক খোলা","Temporarily open"],stOpen:["সবার জন্য খোলা","Open for all"],rClosed:["বন্ধ, শুধু অ্যাডমিন","Closed, admin only"],rTimed:["কিছুক্ষণের জন্য খোলা","Open for some time"],rOpen:["খোলা, আমি বন্ধ না করা পর্যন্ত","Open until I close it"],hrs:["কত ঘণ্টা","How many hours"],hrNote:["ঘণ্টা (সময় শেষে নিজে বন্ধ হবে)","hours (closes automatically)"],
-nWrite:["নোটিশ লিখুন","Write notice"],nFrom:["কখন থেকে দেখাবে (ফাঁকা = এখনই)","Show from (empty = now)"],nTo:["কখন পর্যন্ত (ফাঁকা = সীমাহীন)","Show until (empty = unlimited)"],nTarget:["কাকে পাঠাবেন","Send to"],nGive:["নোটিশ দিন","Post notice"],nDel:["মুছুন","Delete"],nConfirm:["নোটিশটি মুছবেন?","Delete this notice?"],nNone:["কোনো নোটিশ নেই","No notices"],nOn:["🟢 চলছে","🟢 Running"],nOff:["⚪ চলছে না","⚪ Not running"],nUnl:["সীমাহীন","unlimited"],nNow:["এখনই","now"],nDone:["নোটিশ দেওয়া হয়েছে","Notice posted"],everyone:["সবাই","Everyone"],
+nWrite:["নোটিশ লিখুন","Write notice"],nFrom:["কখন থেকে দেখাবে (ফাঁকা = এখনই)","Show from (empty = now)"],nTo:["কখন পর্যন্ত (ফাঁকা = সীমাহীন)","Show until (empty = unlimited)"],nTarget:["কাকে পাঠাবেন","Send to"],nGive:["নোটিশ দিন","Post notice"],nDel:["মুছুন","Delete"],nConfirm:["নোটিশটি মুছবেন?","Delete this notice?"],nNone:["কোনো নোটিশ নেই","No notices"],nOn:["চলছে","Running"],nOff:["চলছে না","Not running"],nUnl:["সীমাহীন","unlimited"],nNow:["এখনই","now"],nDone:["নোটিশ দেওয়া হয়েছে","Notice posted"],everyone:["সবাই","Everyone"],
 needAD:["টাকা ও তারিখ দিন","Enter amount and date"],myProfile:["আমার প্রোফাইল","My profile"],chPhoto:["ছবি বদলান","Change photo"],name:["নাম","Name"],phone:["ফোন","Phone"],address:["ঠিকানা","Address"],savedP:["প্রোফাইল সংরক্ষিত","Profile saved"],
 cName:["নাম","Name"],cNid:["ভোটার আইডি নম্বর","National ID number"],cPhoto:["গ্রাহকের ছবি","Customer photo"],cNidImg:["ভোটার আইডি কার্ডের ছবি","ID card photo"],cJob:["কোথায় চাকরি করেন","Workplace"],cPost:["পদ","Position"],cSal:["মাসিক বেতন","Monthly salary"],guar:["জামিনদার","Guarantor"],gName:["জামিনদারের নাম","Guarantor name"],gPhone:["জামিনদারের ফোন","Guarantor phone"],gMem:["অথবা সদস্য জামিনদার বাছুন","Or choose a member guarantor"],custAdded:["গ্রাহক যোগ হয়েছে","Customer added"],salary:["বেতন","salary"],
 searchPh:["আইডি, নাম, মাস বা নম্বর দিয়ে খুঁজুন","Search by ID, name, month or number"],depList:["জমার তালিকা","Deposit list"],noApprDep:["এখনো অনুমোদিত জমা নেই","No approved deposits yet"],custCount:["গ্রাহক","customers"],
 theme:["থিম (রঙ)","Theme (colors)"],themeNote:["লোগোর রং থেকে বানানো থিম। বেছে নিলে সবার অ্যাপে বদলে যাবে।","Themes made from the logo colors. Applies to everyone."],msgs:["মেসেজ পাঠান","Send messages"],msgWrite:["মেসেজ লিখুন","Write a message"],send:["পাঠান","Send"],msgSent:["মেসেজ পাঠানো হয়েছে","Message sent"],sentList:["পাঠানো মেসেজ","Sent messages"],seen:["দেখেছে","seen"],inbox:["ইনবক্স","Inbox"],fromAdmin:["অ্যাডমিন","Admin"],newT:["নতুন","new"],noMsg:["কোনো মেসেজ নেই","No messages"],lang:["ভাষা","Language"],vis:["গ্রাহক হিসাব দেখার অনুমতি","Customer accounts access"],
+security:["ইমেইল ও পাসওয়ার্ড","Email & password"],curPw:["বর্তমান পাসওয়ার্ড","Current password"],newPw:["নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)","New password (min 6 chars)"],newEm:["নতুন ইমেইল","New email"],chPw:["পাসওয়ার্ড বদলান","Change password"],chEm:["ইমেইল বদলান","Change email"],pwRule:["বর্তমান পাসওয়ার্ড দিন এবং নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন","Enter current password and a new one of 6+ chars"],pwDone:["পাসওয়ার্ড বদলানো হয়েছে","Password changed"],emDone:["নতুন ইমেইলে ভেরিফিকেশন লিংক গেছে। লিংকে ক্লিক করলে ইমেইল বদলাবে, তারপর নতুন ইমেইল দিয়ে লগইন করুন","A verification link was sent to the new email. Click it to finish, then login with the new email"],fillAll:["সব ঘর পূরণ করুন","Fill all fields"],eRecent:["নিরাপত্তার জন্য বের হয়ে আবার লগইন করে চেষ্টা করুন","For security, logout, login again and retry"],memT:["সদস্য","Member"],resetLink:["পাসওয়ার্ড ভুলে গেলে রিসেট লিংক পাঠান","Forgot? Send reset link"],loggedAs:["লগইন করা আছে","Logged in as"],
+settleChk:["সম্পূর্ণ পরিশোধ হিসেবে পণ্য বন্ধ করুন","Close product as fully paid"],settleNote:["টাকা কম হলে বাকিটা ছাড় (ডিসকাউন্ট) হিসেবে ধরা হবে","If the amount is less than due, the remainder is recorded as discount"],overDue:["বাকির চেয়ে বেশি হতে পারে না। সর্বোচ্চ","Cannot exceed the due amount. Max"],eqDue:["সম্পূর্ণ বাকি পরিশোধ","Full due amount"],moInst:["মাসের কিস্তি","month(s) of installment"],chkAmt:["মাসিক কিস্তির সাথে মেলে না, পরিমাণ যাচাই করুন","Does not match the monthly installment, please verify"],oneMo:["১ মাসের কিস্তি","1 installment"],fullDue:["সম্পূর্ণ বাকি","Full due"],
+cfDisc:["{a} নিয়ে {d} ছাড় দিয়ে পণ্যটি পরিশোধিত হিসেবে বন্ধ হবে। নিশ্চিত?","Accept {a} and give {d} discount; the product will be closed as paid. Confirm?"],cfFull:["সম্পূর্ণ বাকি {a} নিয়ে পণ্যটি পরিশোধিত হিসেবে বন্ধ হবে। নিশ্চিত?","Accept the full due {a} and close the product as paid. Confirm?"],warnAmt:["মাসিক কিস্তি {e}, কিন্তু আপনি {a} দিচ্ছেন। পরিমাণ যাচাই করুন। তবুও সংরক্ষণ করবেন?","Monthly installment is {e} but you entered {a}. Please verify the amount. Save anyway?"],discT:["ছাড়","Discount"],settleT:["সম্পূর্ণ পরিশোধ","Settled"],edited:["সংশোধিত","edited"],editT:["সংশোধন","Edit"],
 cardTap:["ক্লিক করে বিস্তারিত দেখুন","Tap for details"],instNote:["কিস্তি জমা হয়েছে","Installment saved"],pdate:["জমার তারিখ","Payment date"],collectNote:["আপডেট হয়েছে","Updated"]
 };
 const t=k=>(D[k]||[k,k])[en()?1:0];
@@ -130,7 +146,25 @@ const dt8=x=>new Date(x).toLocaleDateString(loc());
 const nm=()=>en()?(S.nameEn||"Bondhu Samabay Samity"):(S.name||"বন্ধু সমবায় সমিতি");
 const SL=()=>en()?"Trust • Together • One Path":"বিশ্বাসে•একসাথে•একপথে";
 const LG=()=>S.logo||"logo.jpg";
-const EM={"auth/invalid-credential":"eCred","auth/email-already-in-use":"eUsed","auth/weak-password":"eWeak","auth/invalid-email":"eMail","auth/network-request-failed":"eNet"};
+const IC={
+home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+cust:'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+mem:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+dash:'<path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>',
+set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+pay:'<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>',
+inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+brand:'<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/>',
+theme:'<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+appr:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/>',
+note:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+msgs:'<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',
+calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+vis:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+lang:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'};
+const ic=(k,z=22)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||""}</svg>`;
+const EM={"auth/invalid-credential":"eCred","auth/email-already-in-use":"eUsed","auth/weak-password":"eWeak","auth/invalid-email":"eMail","auth/network-request-failed":"eNet","auth/wrong-password":"eCred","auth/requires-recent-login":"eRecent"};
 const METH=["cash","bkash","nagad","rocket","bank"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
@@ -170,18 +204,20 @@ const M=h=>{closeM();const d=document.createElement("div");d.className="ov";d.da
 const closeM=()=>document.querySelector(".ov")?.remove();
 const av=(p,n,c="")=>p?`<img class="av ${c}" src="${p}">`:`<i class="av ${c}">${esc((n||"?").trim()[0]||"?")}</i>`;
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const fb=()=>`<input id=q placeholder="🔍 ${t("searchPh")}">`;
+const fb=()=>`<input id=q placeholder="${t("searchPh")}">`;
 const dm=(ti,k,id)=>M(`<h3>${ti}</h3><label>${t("amount")}</label><input id=da type=number inputmode=numeric><label>${t("pdate")}</label><input id=dd type=date value="${today()}"><button data-a=${k} data-i=${id}>${t("save")}</button>`);
 const df=()=>`<label>${t("amount")}</label><input id=am type=number inputmode=numeric><label>${t("fine")}</label><input id=fn type=number inputmode=numeric placeholder=0><label>${t("forMonth")}</label><input id=mo type=month value="${nowM()}"><label>${t("date")}</label><input id=dt type=date value="${today()}"><label>${t("how")}</label><select id=md>${METH.map(k=>`<option value=${k}>${t(k)}</option>`).join("")}</select><label>${t("trx")}</label><input id=rn><label>${t("rcpt")}</label><input id=ph type=file accept="image/*">`;
+const payFields=(e,d)=>`<label>${t("amount")}</label><input id=da type=number inputmode=numeric><small id=amh class=hint data-e="${e}" data-d="${d}"></small><label>${t("pdate")}</label><input id=dd type=date value="${today()}"><label class=chk><input type=checkbox id=stl>${t("settleChk")}</label><small class=note>${t("settleNote")}</small>`;
 const prF=U=>`<input id=pr placeholder="${t("prodName")}"><input id=by type=number inputmode=numeric placeholder="${t("wholesale")}"><input id=rt type=number inputmode=numeric placeholder="${t("retailCost")}"><input id=sl type=number inputmode=numeric placeholder="${t("totalPrice")}"><input id=dn type=number inputmode=numeric placeholder="${t("down")}"><input id=mn type=number max=120 placeholder="${t("months")}"><label>${t("firstMonth")}</label><input id=st type=month value="${nowM()}"><input id=em type=number inputmode=numeric placeholder="${t("emiAuto")}"><small id=emh class=mut></small><label>${t("refMember")}</label><select id=rf><option value="">— ${t("none")} —</option>${U.map(u=>`<option value=${u.id}>${esc((u.mid||"")+" · "+u.name)}</option>`).join("")}</select>`;
 
 /* কিস্তির সময়সূচি */
-const sch=(p,cps)=>{let left=sum(cps,"amount");const[y,m]=(p.start||nowM()).split("-").map(Number),rows=[];let nx=null;
+const sch=(p,cps)=>{const disc=+p.discount||0;let left=sum(cps,"amount")+disc;const[y,m]=(p.start||nowM()).split("-").map(Number),rows=[];let nx=null;
  for(let i=0;i<p.months;i++){const mm=m-1+i,k=(y+Math.floor(mm/12))+"-"+String(mm%12+1).padStart(2,"0"),pay=Math.min(left,p.emi);left-=pay;if(!nx&&pay<p.emi)nx={k,pay};
   rows.push({k,pay,st:pay>=p.emi?"paid":k<nowM()?"late":pay>0?"part":"soon"})}
- const paid=(+p.down||0)+sum(cps,"amount");
- return{rows,nx,paid,done:p.sell-paid<=0||rows.every(r=>r.st==="paid"),late:rows.some(r=>r.st==="late")}};
-const stTxt=r=>r.st==="paid"?"✅ "+t("paidS"):r.st==="part"?"🟡 "+t("partial")+" "+fmt(r.pay):r.st==="late"?"🔴 "+t("overdue"):"⏳ "+t("upcoming");
+ const paid=(+p.down||0)+sum(cps,"amount"),due=Math.max(0,p.sell-paid-disc),dn=!!p.settled||due<=0;
+ if(dn)rows.forEach(r=>r.st="paid");
+ return{rows,nx,paid,disc,due,done:dn||rows.every(r=>r.st==="paid"),late:rows.some(r=>r.st==="late")}};
+const stTxt=r=>r.st==="paid"?`<span class="tag approved">${t("paidS")}</span>`:r.st==="part"?`<span class="tag pending">${t("partial")} ${fmt(r.pay)}</span>`:r.st==="late"?`<span class="tag rejected">${t("overdue")}</span>`:`<span class="tag soon">${t("upcoming")}</span>`;
 
 /* গ্রাহক+পণ্য+কিস্তি লোড (পুরনো ডেটা নিজে নতুন কাঠামোতে আসবে) */
 async function CD(){
@@ -202,6 +238,8 @@ onAuthStateChanged(auth,async u=>{
   const r=doc(db,"users",u.uid);let s=await getDoc(r);
   if(!s.exists()){await setDoc(r,{name:regName||u.email,email:u.email,role:u.email===ADMIN_EMAIL?"admin":"pending",lang,createdAt:Date.now()});s=await getDoc(r)}
   me={...s.data(),id:u.uid};
+  if(u.email&&u.email!==me.email){try{await updateDoc(r,{email:u.email});me.email=u.email}catch(e){}}
+  if(me.role==="admin"&&!me.mid){try{const U=await list("users");me.mid=pad("M",maxN(U,"mid")+1);await updateDoc(r,{mid:me.mid})}catch(e){}}
   if(me.lang){lang=me.lang;localStorage.setItem("bss_lang",lang)}
   if(isM(me))await loadS();
   tab="home";shell();
@@ -220,12 +258,12 @@ function shell(){
  if(me.role==="pending"||me.role==="blocked")return A.innerHTML=`<div class=box><img class=logo src="${LG()}"><h2>${me.role==="pending"?t("waiting"):t("blocked")}</h2><p class=mut>${me.role==="pending"?t("waitMsg"):t("blockMsg")}</p><button data-a=rl>${t("again")}</button><button class=ghost data-a=lg>🌐 ${en()?"বাংলা":"English"}</button><button class=ghost data-a=lo>${t("out")}</button></div>`;
  const ad=me.role==="admin";
  const T=ad?[["home","🏠"],["cust","🛒"],["mem","👥"],["dash","📊"],["set","⚙️"]]:[["home","🏠"],["pay","💸"],["mem","👥"],["inbox","📥"],...(isOpen()?[["dash","📊"]]:[]),["set","⚙️"]];
- A.innerHTML=`<header><img src="${LG()}"><div class=hn><b>${esc(nm())}</b><small>${SL()}</small></div><span data-a=pf>${av(me.photo,me.name)}</span><button class=sm data-a=lo>${t("out")}</button></header><main id=v></main><nav>${T.map(x=>`<a data-a=tab data-i=${x[0]} class="${x[0]===tab?"on":""}"><i>${x[1]}</i>${t(x[0])}${x[0]==="inbox"?"<b class=bd id=bd></b>":""}</a>`).join("")}</nav>`;
+ A.innerHTML=`<header><img src="${LG()}"><div class=hn><b>${esc(nm())}</b><small>${SL()}</small></div><span data-a=pf>${av(me.photo,me.name)}</span><button class=sm data-a=lo>${t("out")}</button></header><div class=who data-a=pf>${ic("user",14)} <b>${esc(me.name)}</b> · ${me.mid?`<span class="tag approved">${me.mid}</span> · `:""}${me.role==="admin"?t("adminTag"):t("memT")} · ${esc(auth.currentUser?.email||me.email)}</div><main id=v></main><nav>${T.map(x=>`<a data-a=tab data-i=${x[0]} class="${x[0]===tab?"on":""}">${ic(x[0])}<span>${t(x[0])}</span>${x[0]==="inbox"?"<b class=bd id=bd></b>":""}</a>`).join("")}</nav>`;
  if(!ad)list("messages",where("to","==",me.id),where("read","==",false)).then(a=>{const b=$("#bd");if(b)b.textContent=a.length?nn(a.length):""}).catch(()=>{});
  $("#v").innerHTML=`<p class=mut>${t("load")}</p>`;V[tab]().catch(e=>$("#v").innerHTML=`<p class=err>${esc(e.message)}</p>`);
 }
 
-const payRow=(p,ad)=>`<div class=row data-s="${esc(((p.name||"")+" "+(p.mid||"")+" "+(p.ref||"")+" "+p.month+" "+t(p.method)).toLowerCase())}"><div><b>${fmt(p.amount)}</b>${+p.fine?` <small style="display:inline;color:var(--r)">+ ${t("fine")} ${fmt(p.fine)}</small>`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}</div><div style="text-align:right"><span class="tag ${p.status}">${t(p.status)}</span>${ad?`<br><button class="sm red" data-a=dp data-i=${p.id}>✕</button>`:""}</div></div>`;
+const payRow=(p,ad)=>`<div class=row data-s="${esc(((p.name||"")+" "+(p.mid||"")+" "+(p.ref||"")+" "+p.month+" "+t(p.method)).toLowerCase())}"><div><b>${fmt(p.amount)}</b>${+p.fine?` <small style="display:inline;color:var(--r)">+ ${t("fine")} ${fmt(p.fine)}</small>`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}</div><div style="text-align:right"><span class="tag ${p.status}">${t(p.status)}</span>${ad?`<br><button class="sm red" data-a=dp data-i=${p.id}>${t("nDel")}</button>`:""}</div></div>`;
 const kc=(tb,lb,v,s="")=>`<div class=card data-a=${tb==="appr"?"gs":"tab"} data-i=${tb}><small>${lb}</small><h3>${v}</h3>${s}</div>`;
 
 const V={
@@ -235,10 +273,10 @@ const V={
    const[U,P,{C,PR,CP}]=await Promise.all([list("users"),list("payments"),CD()]);
    const ap=P.filter(p=>p.status==="approved"),pp=P.filter(p=>p.status==="pending").length,pu=U.filter(u=>u.role==="pending").length;
    const sc=PR.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),act=sc.filter(s=>!s.done),late=act.filter(s=>s.late).length;
-   const buy=sum(PR,"buy"),sell=sum(PR,"sell"),col=sc.reduce((s,x)=>s+x.paid,0);
+   const buy=sum(PR,"buy"),sell=sum(PR,"sell"),col=sc.reduce((s,x)=>s+x.paid,0),rec=sc.reduce((s,x)=>s+x.due,0),dsc=sc.reduce((s,x)=>s+x.disc,0);
    $("#v").innerHTML=`<div class="card big" data-a=tab data-i=dash><small>${t("capital")}</small><h2>${fmt(sum(ap,"amount"))}</h2><small>${t("fineTot")}: ${fmt(sum(ap,"fine"))}</small></div>
-   <div class=grid>${kc("mem",t("members"),nn(U.filter(isM).length))}${kc("appr",t("pendingPay"),nn(pp))}${kc("cust",t("customers"),nn(C.length))}${kc("cust",t("activeProd"),nn(act.length),`<small>${t("paidProd")}: ${nn(sc.length-act.length)}</small>`)}${kc("cust",t("lateProd"),nn(late))}${kc("appr",t("pendingMem"),nn(pu))}${kc("dash",t("invest"),fmt(buy))}${kc("dash",t("sellTot"),fmt(sell))}${kc("dash",t("collected"),fmt(col))}${kc("dash",t("receivable"),fmt(sell-col))}</div>
-   ${kc("dash",t("profit"),fmt(sell-buy))}<button data-a=nc>+ ${t("newCust")}</button><button class=ghost data-a=gs data-i=calc>🧮 ${t("calc")}</button>`;
+   <div class=grid>${kc("mem",t("members"),nn(U.filter(isM).length))}${kc("appr",t("pendingPay"),nn(pp))}${kc("cust",t("customers"),nn(C.length))}${kc("cust",t("activeProd"),nn(act.length),`<small>${t("paidProd")}: ${nn(sc.length-act.length)}</small>`)}${kc("cust",t("lateProd"),nn(late))}${kc("appr",t("pendingMem"),nn(pu))}${kc("dash",t("invest"),fmt(buy))}${kc("dash",t("sellTot"),fmt(sell))}${kc("dash",t("collected"),fmt(col))}${kc("dash",t("receivable"),fmt(rec))}</div>
+   ${kc("dash",t("profit"),fmt(sell-buy-dsc),dsc?`<small>${t("discT")}: ${fmt(dsc)}</small>`:"")}<button data-a=nc>+ ${t("newCust")}</button><button class=ghost data-a=gs data-i=calc>${ic("calc",16)}${t("calc")}</button>`;
    return}
   const[P0,N0,MS]=await Promise.all([list("payments",where("uid","==",me.id)),list("notices",where("target","in",["all",me.id])),list("messages",where("to","==",me.id))]);
   const P=P0.sort((a,b)=>b.createdAt-a.createdAt),NT=N0.filter(n=>(!n.from||n.from<=now)&&(!n.to||n.to>=now)),ap=P.filter(p=>p.status==="approved"),pp=P.filter(p=>p.status==="pending").length;
@@ -258,10 +296,10 @@ const V={
   const ad=me.role==="admin";
   const[P,{PR,CP}]=await Promise.all([list("payments"),CD()]);
   const ap=P.filter(p=>p.status==="approved").sort((a,b)=>b.createdAt-a.createdAt);
-  const buy=sum(PR,"buy"),sell=sum(PR,"sell"),col=PR.reduce((s,p)=>s+sch(p,CP.filter(x=>x.pid===p.id)).paid,0);
+  const buy=sum(PR,"buy"),sell=sum(PR,"sell"),SC=PR.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),col=SC.reduce((s,x)=>s+x.paid,0),rec=SC.reduce((s,x)=>s+x.due,0),dsc=SC.reduce((s,x)=>s+x.disc,0);
   $("#v").innerHTML=`<div class="card big"><small>${t("capital")}</small><h2>${fmt(sum(ap,"amount"))}</h2><small>${t("fineTot")}: ${fmt(sum(ap,"fine"))}</small></div>
-  <div class=grid><div class=card><small>${t("invest")}</small><h3>${fmt(buy)}</h3></div><div class=card><small>${t("sellTot")}</small><h3>${fmt(sell)}</h3></div><div class=card><small>${t("collected")}</small><h3>${fmt(col)}</h3></div><div class=card><small>${t("receivable")}</small><h3>${fmt(sell-col)}</h3></div></div>
-  <div class=card><small>${t("profit")}</small><h3>${fmt(sell-buy)}</h3></div>
+  <div class=grid><div class=card><small>${t("invest")}</small><h3>${fmt(buy)}</h3></div><div class=card><small>${t("sellTot")}</small><h3>${fmt(sell)}</h3></div><div class=card><small>${t("collected")}</small><h3>${fmt(col)}</h3></div><div class=card><small>${t("receivable")}</small><h3>${fmt(rec)}</h3></div></div>
+  <div class=card><small>${t("profit")}</small><h3>${fmt(sell-buy-dsc)}</h3></div>
   <h3>${t("depList")}</h3>${fb()}${ap.map(p=>`<div class=row data-s="${esc(((p.name||"")+" "+(p.mid||"")+" "+p.month+" "+(p.ref||"")).toLowerCase())}"><div><b>${esc(p.name)}</b> ${p.mid?`<span class="tag approved">${p.mid}</span>`:""}<small>${esc(p.month)} · ${t(p.method)} · ${dt8(p.createdAt)}</small></div><div style="text-align:right"><b>${fmt(p.amount)}</b>${+p.fine?`<small>+ ${t("fine")} ${fmt(p.fine)}</small>`:""}</div></div>`).join("")||`<p class=mut>${t("noApprDep")}</p>`}`;
  },
  async appr(){
@@ -273,26 +311,26 @@ const V={
   const[U0,P]=await Promise.all([list("users"),list("payments",where("status","==","approved"))]);
   if(ad)await ensureMid(U0);
   const tt={},ff={};P.forEach(p=>{tt[p.uid]=(tt[p.uid]||0)+(+p.amount||0);ff[p.uid]=(ff[p.uid]||0)+(+p.fine||0)});
-  $("#v").innerHTML=fb()+(U0.filter(isM).sort((a,b)=>(a.mid||"").localeCompare(b.mid||"")).map(u=>`<div class=card data-s="${esc((u.name+" "+(u.mid||"")+" "+(ad?u.email+" "+(u.phone||""):"")).toLowerCase())}">${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span>${u.role==="admin"?` <span class="tag pending">${t("adminTag")}</span>`:""}<small>${ad?esc(u.email)+" "+esc(u.phone||""):""}</small><p>${t("totalDep")}: <b>${fmt(tt[u.id])}</b> · ${t("fine")}: ${fmt(ff[u.id])}</p><button class=sm data-a=mp data-i=${u.id}>${t("profile")}</button>${ad?`<button class="sm" data-a=ad data-i=${u.id}>+ ${t("addInst")}</button><button class="sm ghost" data-a=mg data-i=${u.id}>✉️</button><button class="sm ghost" data-a=rg data-i=${u.id}>${u.role==="admin"?t("remAdmin"):t("makeAdmin")}</button>`:""}</div>`).join("")||`<p class=mut>${t("noMem")}</p>`);
+  $("#v").innerHTML=fb()+(U0.filter(isM).sort((a,b)=>(a.mid||"").localeCompare(b.mid||"")).map(u=>`<div class=card data-s="${esc((u.name+" "+(u.mid||"")+" "+(ad?u.email+" "+(u.phone||""):"")).toLowerCase())}">${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span>${u.role==="admin"?` <span class="tag pending">${t("adminTag")}</span>`:""}<small>${ad?esc(u.email)+" "+esc(u.phone||""):""}</small><p>${t("totalDep")}: <b>${fmt(tt[u.id])}</b> · ${t("fine")}: ${fmt(ff[u.id])}</p><button class=sm data-a=mp data-i=${u.id}>${t("profile")}</button>${ad?`<button class="sm" data-a=ad data-i=${u.id}>+ ${t("addInst")}</button><button class="sm ghost" data-a=mg data-i=${u.id}>${ic("msgs",15)}</button><button class="sm ghost" data-a=rg data-i=${u.id}>${u.role==="admin"?t("remAdmin"):t("makeAdmin")}</button>`:""}</div>`).join("")||`<p class=mut>${t("noMem")}</p>`);
  },
  async cust(){
   const{C,PR,CP}=await CD();
-  $("#v").innerHTML=`<button data-a=nc>+ ${t("newCust")}</button>`+fb()+(C.map(c=>{const ps=PR.filter(p=>p.custId===c.id),ss=ps.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),due=ps.reduce((s,p,i)=>s+p.sell-ss[i].paid,0),ac=ss.filter(s=>!s.done).length;return`<div class=card data-a=cd data-i=${c.id} data-s="${esc((c.name+" "+(c.cid||"")+" "+(c.phone||"")+" "+ps.map(p=>p.name).join(" ")).toLowerCase())}"><b>${esc(c.name)}</b> <span class="tag approved">${c.cid||"—"}</span><small>${esc(c.phone||"")} · ${nn(ps.length)} ${t("products")} (${nn(ac)} ${t("active")})</small><small>${t("due")}: ${fmt(due)}</small></div>`}).join("")||`<p class=mut>${t("noCust")}</p>`);
+  $("#v").innerHTML=`<button data-a=nc>+ ${t("newCust")}</button>`+fb()+(C.map(c=>{const ps=PR.filter(p=>p.custId===c.id),ss=ps.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),due=ss.reduce((s,x)=>s+x.due,0),ac=ss.filter(s=>!s.done).length;return`<div class=card data-a=cd data-i=${c.id} data-s="${esc((c.name+" "+(c.cid||"")+" "+(c.phone||"")+" "+ps.map(p=>p.name).join(" ")).toLowerCase())}"><b>${esc(c.name)}</b> <span class="tag approved">${c.cid||"—"}</span><small>${esc(c.phone||"")} · ${nn(ps.length)} ${t("products")} (${nn(ac)} ${t("active")})</small><small>${t("due")}: ${fmt(due)}</small></div>`}).join("")||`<p class=mut>${t("noCust")}</p>`);
  },
  async calc(){
-  $("#v").innerHTML=`<div class=card><h3>🧮 ${t("calcT")}</h3><label>${t("prodPrice")}</label><input id=kp type=number inputmode=numeric><label>${t("downType")}</label><select id=kt><option value=pct>${t("pct")}</option><option value=amt>${t("amt")}</option></select><input id=kd type=number inputmode=decimal placeholder="${t("downVal")}" value=20><label>${t("months")}</label><input id=km type=number value=4><label>${t("profitPct")}</label><input id=kr type=number inputmode=decimal value="${S.profit??10}"><select id=kb><option value=tot ${S.pbasis!=="yr"?"selected":""}>${t("pTot")}</option><option value=yr ${S.pbasis==="yr"?"selected":""}>${t("pYr")}</option></select><label>${t("firstMonth")}</label><input id=ks type=month value="${nowM()}"><button data-a=cc>${t("calcBtn")}</button><button class=ghost data-a=cs>${t("saveProfit")}</button></div><div id=cr></div>`;
+  $("#v").innerHTML=`<div class=card><h3>${t("calcT")}</h3><label>${t("prodPrice")}</label><input id=kp type=number inputmode=numeric><label>${t("downType")}</label><select id=kt><option value=pct>${t("pct")}</option><option value=amt>${t("amt")}</option></select><input id=kd type=number inputmode=decimal placeholder="${t("downVal")}" value=20><label>${t("months")}</label><input id=km type=number value=4><label>${t("profitPct")}</label><input id=kr type=number inputmode=decimal value="${S.profit??10}"><select id=kb><option value=tot ${S.pbasis!=="yr"?"selected":""}>${t("pTot")}</option><option value=yr ${S.pbasis==="yr"?"selected":""}>${t("pYr")}</option></select><label>${t("firstMonth")}</label><input id=ks type=month value="${nowM()}"><button data-a=cc>${t("calcBtn")}</button><button class=ghost data-a=cs>${t("saveProfit")}</button></div><div id=cr></div>`;
  },
  async set(){
   if(sub&&V[sub]){await V[sub]();$("#v").insertAdjacentHTML("afterbegin",`<button class="sm ghost" data-a=gs data-i="" style="margin:0 0 8px">${t("back")}</button>`);return}
   const ad=me.role==="admin",L=ad?[["brand","🏷️"],["theme","🎨"],["appr","✅"],["note","📢"],["msgs","✉️"],["calc","🧮"],["vis","👁️"]]:[["note","📢"]];
-  $("#v").innerHTML=`<div class=card><h3>🌐 ${t("lang")}</h3><button class="sm ${en()?"ghost":""}" data-a=sl data-i=bn>বাংলা</button><button class="sm ${en()?"":"ghost"}" data-a=sl data-i=en>English</button></div>`+L.map(x=>`<div class=row data-a=gs data-i=${x[0]}><b>${x[1]} ${t(x[0])}</b><span>›</span></div>`).join("");
+  $("#v").innerHTML=`<div class=row data-a=pf><b>${ic("user",20)}${t("myProfile")}</b><span class=chev>›</span></div><div class=card><h3>${t("lang")}</h3><button class="sm ${en()?"ghost":""}" data-a=sl data-i=bn>বাংলা</button><button class="sm ${en()?"":"ghost"}" data-a=sl data-i=en>English</button></div>`+L.map(x=>`<div class=row data-a=gs data-i=${x[0]}><b>${ic(x[0],20)}${t(x[0])}</b><span class=chev>›</span></div>`).join("");
  },
  async brand(){
   $("#v").innerHTML=`<div class=card><h3>${t("brand")}</h3><div style="text-align:center"><img src="${LG()}" style="width:80px;height:80px;border-radius:50%;object-fit:cover"></div><label>${t("nameBn")}</label><input id=bn value="${esc(S.name||"বন্ধু সমবায় সমিতি")}"><label>${t("nameEn")}</label><input id=be value="${esc(S.nameEn||"Bondhu Samabay Samity")}"><label>${t("logo")}</label><input id=bl type=file accept="image/*"><button data-a=sb>${t("save")}</button></div>`;
  },
  async theme(){
   const[c1,c2]=await logoColors(LG()),dot=c=>`<span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:${c};margin-right:4px;border:1px solid #8884"></span>`;
-  $("#v").innerHTML=`<div class=card><h3>🎨 ${t("theme")}</h3><small>${t("themeNote")}</small></div>`+Object.entries(THEMES).map(([k,th])=>{const v=th.f(c1,c2);return`<div class=row data-a=th data-i=${k}><div>${dot(v.p)}${dot(v.g)}${dot(v.bg)} <b>${th.n[en()?1:0]}</b></div>${(S.theme||"classic")===k?'<span class="tag approved">✓</span>':""}</div>`}).join("");
+  $("#v").innerHTML=`<div class=card><h3>${t("theme")}</h3><small>${t("themeNote")}</small></div>`+Object.entries(THEMES).map(([k,th])=>{const v=th.f(c1,c2);return`<div class=row data-a=th data-i=${k}><div>${dot(v.p)}${dot(v.g)}${dot(v.bg)} <b>${th.n[en()?1:0]}</b></div>${(S.theme||"classic")===k?'<span class="tag approved">✓</span>':""}</div>`}).join("");
  },
  async vis(){
   const st=S.mode==="open"?t("stOpen"):isOpen()?`${t("stTimed")} (${new Date(S.openUntil).toLocaleTimeString(loc())})`:t("stClosed"),m=isOpen()?S.mode:"closed";
@@ -305,7 +343,7 @@ const V={
  },
  async msgs(){
   const[U,Ms]=await Promise.all([list("users"),list("messages")]);
-  $("#v").innerHTML=`<div class=card><h3>✉️ ${t("msgs")}</h3><label>${t("nTarget")}</label><select id=mus><option value=all>${t("allMem")}</option>${U.filter(isM).map(u=>`<option value=${u.id}>${esc((u.mid||"")+" · "+u.name)}</option>`).join("")}</select><textarea id=mxs placeholder="${t("msgWrite")}"></textarea><button data-a=mg3>${t("send")}</button></div><h3>${t("sentList")}</h3>`+(Ms.sort((a,b)=>b.createdAt-a.createdAt).map(m=>`<div class=card><small>→ ${esc(m.toName)} · ${dtm(m.createdAt)} · ${m.read?"✓ "+t("seen"):"•"}</small><p>${esc(m.text).replace(/\n/g,"<br>")}</p><a class=del data-a=mgd data-i=${m.id}>${t("nDel")}</a></div>`).join("")||`<p class=mut>${t("noMsg")}</p>`);
+  $("#v").innerHTML=`<div class=card><h3>${t("msgs")}</h3><label>${t("nTarget")}</label><select id=mus><option value=all>${t("allMem")}</option>${U.filter(isM).map(u=>`<option value=${u.id}>${esc((u.mid||"")+" · "+u.name)}</option>`).join("")}</select><textarea id=mxs placeholder="${t("msgWrite")}"></textarea><button data-a=mg3>${t("send")}</button></div><h3>${t("sentList")}</h3>`+(Ms.sort((a,b)=>b.createdAt-a.createdAt).map(m=>`<div class=card><small>→ ${esc(m.toName)} · ${dtm(m.createdAt)} · ${m.read?"✓ "+t("seen"):"•"}</small><p>${esc(m.text).replace(/\n/g,"<br>")}</p><a class=del data-a=mgd data-i=${m.id}>${t("nDel")}</a></div>`).join("")||`<p class=mut>${t("noMsg")}</p>`);
  },
  async inbox(){
   const L=(await list("messages",where("to","==",me.id))).sort((a,b)=>b.createdAt-a.createdAt);
@@ -319,7 +357,7 @@ const acts={
  lg(){setL(en()?"bn":"en")},sl(i){setL(i)},
  async gs(i){tab="set";sub=i;await loadS();shell()},
  async th(k){await setDoc(doc(db,"settings","main"),{theme:k},{merge:true});S.theme=k;store();await applyTheme();toast(t("saved"));shell()},
- async mg(id){const u=(await getDoc(doc(db,"users",id))).data();M(`<h3>✉️ ${esc(u.name)}</h3><textarea id=mxm placeholder="${t("msgWrite")}"></textarea><button data-a=mg2 data-i=${id}>${t("send")}</button>`)},
+ async mg(id){const u=(await getDoc(doc(db,"users",id))).data();M(`<h3>${esc(u.name)}</h3><textarea id=mxm placeholder="${t("msgWrite")}"></textarea><button data-a=mg2 data-i=${id}>${t("send")}</button>`)},
  async mg2(id){const x=$("#mxm").value.trim();if(!x)return toast(t("msgWrite"));await sendMsg([id],x);closeM();toast(t("msgSent"))},
  async mg3(){const x=$("#mxs").value.trim(),u=$("#mus").value;if(!x)return toast(t("msgWrite"));const ids=u==="all"?(await list("users")).filter(y=>isM(y)&&y.id!==me.id).map(y=>y.id):[u];await sendMsg(ids,x);toast(t("msgSent"));shell()},
  async mgd(id){if(!confirm(t("confirmDel")))return;await deleteDoc(doc(db,"messages",id));shell()},
@@ -329,7 +367,7 @@ const acts={
  async tab(i){tab=i;sub="";await loadS();shell()},
  bg(i,el,e){if(e.target===el)closeM()},cm:closeM,
  zm(i,el){M(`<img class=big src="${el.src}">`)},
- mk(i,el){el.textContent=el.textContent.includes("👁")?el.dataset.v:"👁 "+t("show")},
+ mk(i,el){el.textContent=el.textContent===t("show")?el.dataset.v:t("show")},
  /* সদস্যের কিস্তি */
  async ad(id){const u=(await getDoc(doc(db,"users",id))).data();M(`<h3>${esc(u.name)} — ${t("addInst")}</h3>${df()}<button data-a=sdp data-i=${id}>${t("submit")}</button>`)},
  async sdp(uid){
@@ -348,9 +386,9 @@ const acts={
   const u=us.data();if(!ad&&!own)P.forEach(x=>{x.photo="";x.ref=""});P.sort((a,b)=>b.createdAt-a.createdAt);
   const ap=P.filter(p=>p.status==="approved"),mo={};ap.forEach(p=>{const x=mo[p.month]||(mo[p.month]={a:0,f:0});x.a+=+p.amount||0;x.f+=+p.fine||0});
   let refs="";if(ad){const R=await list("products",where("refUid","==",id));refs=R.length?`<details><summary>${t("refd")} (${nn(R.length)})</summary>${R.map(p=>`<div class=row><div><b>${esc(p.custName||"")}</b><small>${esc(p.name)} · ${fmt(p.sell)}</small></div></div>`).join("")}</details>`:""}
-  M(`<details><summary>${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span></summary><p>${ad||own?`📧 ${esc(u.email)}<br>📞 ${esc(u.phone||"—")}<br>🏠 ${esc(u.address||"—")}<br>`:""}📅 ${t("joined")}: ${dt8(u.createdAt)}</p></details>
+  M(`<details><summary>${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${u.mid||"—"}</span></summary><div class=kv>${ad||own?`<span>${t("email")}</span><b>${esc(u.email)}</b><span>${t("phone")}</span><b>${esc(u.phone||"—")}</b><span>${t("address")}</span><b>${esc(u.address||"—")}</b>`:""}<span>${t("joined")}</span><b>${dt8(u.createdAt)}</b></div></details>
   <div class=grid><div class=card><small>${t("totalDep")}</small><h3>${fmt(sum(ap,"amount"))}</h3></div><div class=card><small>${t("fineTot")}</small><h3>${fmt(sum(ap,"fine"))}</h3></div></div>
-  ${ad||own?`<button data-a=ad data-i=${id}>+ ${ad?t("addInst"):t("payInst")}</button>`:""}${ad&&!own?`<button class=ghost data-a=mg data-i=${id}>✉️ ${t("msgs")}</button>`:""}${refs}
+  ${ad||own?`<button data-a=ad data-i=${id}>+ ${ad?t("addInst"):t("payInst")}</button>`:""}${ad&&!own?`<button class=ghost data-a=mg data-i=${id}>${ic("msgs",16)}${t("msgs")}</button>`:""}${refs}
   <h3>${t("monthWise")}</h3><table><tr><th>${t("month")}</th><th>${t("inst")}</th><th>${t("fine")}</th></tr>${Object.keys(mo).sort().reverse().map(k=>`<tr><td>${k}</td><td>${fmt(mo[k].a)}</td><td>${fmt(mo[k].f)}</td></tr>`).join("")}</table>
   <h3>${t("history")}</h3>${P.map(p=>payRow(p,ad)).join("")||`<p class=mut>${t("noDep")}</p>`}`);
  },
@@ -361,7 +399,10 @@ const acts={
  async pn(){const x=$("#nt").value.trim();if(!x)return toast(t("nWrite"));const sel=$("#ntg"),tg=sel.value,f=$("#nf").value,u=$("#nu").value;await addDoc(collection(db,"notices"),{text:x,from:f?new Date(f).getTime():0,to:u?new Date(u).getTime():0,target:tg,tname:tg==="all"?t("allMem"):sel.selectedOptions[0].text,createdAt:Date.now()});toast(t("nDone"));shell()},
  async dn(id){if(confirm(t("nConfirm"))){await deleteDoc(doc(db,"notices",id));shell()}},
  /* প্রোফাইল */
- pf(){M(`<h3>${t("myProfile")}</h3><div style="text-align:center">${av(me.photo,me.name,"lg")}</div><label>${t("chPhoto")}</label><input id=pp type=file accept="image/*"><label>${t("name")}</label><input id=pn2 value="${esc(me.name)}"><label>${t("phone")}</label><input id=pph type=tel value="${esc(me.phone||"")}"><label>${t("address")}</label><input id=pad value="${esc(me.address||"")}"><button data-a=ps2>${t("save")}</button>`)},
+ pf(){M(`<h3>${t("myProfile")}</h3><div style="text-align:center">${av(me.photo,me.name,"lg")}<p><b>${esc(me.name)}</b> ${me.mid?`<span class="tag approved">${me.mid}</span>`:""}<small>${t("loggedAs")}: ${esc(auth.currentUser?.email||me.email)}</small></p></div><label>${t("chPhoto")}</label><input id=pp type=file accept="image/*"><label>${t("name")}</label><input id=pn2 value="${esc(me.name)}"><label>${t("phone")}</label><input id=pph type=tel value="${esc(me.phone||"")}"><label>${t("address")}</label><input id=pad value="${esc(me.address||"")}"><button data-a=ps2>${t("save")}</button><details><summary>${t("security")}</summary><label>${t("curPw")}</label><input id=cpw type=password><label>${t("newPw")}</label><input id=npw type=password><button data-a=chp>${t("chPw")}</button><hr><label>${t("curPw")}</label><input id=cpw2 type=password><label>${t("newEm")}</label><input id=nem type=email><button data-a=che>${t("chEm")}</button><hr><button class=ghost data-a=rpw>${t("resetLink")}</button></details>`)},
+ async chp(){const c=$("#cpw").value,n=$("#npw").value;if(!c||n.length<6)return toast(t("pwRule"));try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,c));await updatePassword(u,n);closeM();toast(t("pwDone"))}catch(x){toast(EM[x.code]?t(EM[x.code]):x.message)}},
+ async che(){const c=$("#cpw2").value,e=$("#nem").value.trim();if(!c||!e)return toast(t("fillAll"));try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,c));await verifyBeforeUpdateEmail(u,e);closeM();toast(t("emDone"))}catch(x){toast(EM[x.code]?t(EM[x.code]):x.message)}},
+ async rpw(){try{await sendPasswordResetEmail(auth,auth.currentUser.email);toast(t("resetSent"))}catch(x){toast(EM[x.code]?t(EM[x.code]):x.message)}},
  async ps2(){const n=$("#pn2").value.trim();if(!n)return toast(t("needName"));const d={name:n,phone:$("#pph").value.trim(),address:$("#pad").value.trim()},f=await fimg("pp");if(f)d.photo=f;await updateDoc(doc(db,"users",me.id),d);Object.assign(me,d);closeM();toast(t("savedP"));shell()},
  /* সেটিং */
  async sb(){const d={name:$("#bn").value.trim(),nameEn:$("#be").value.trim()},f=await fimg("bl",300);if(f)d.logo=f;await setDoc(doc(db,"settings","main"),d,{merge:true});S={...S,...d};store();await applyTheme();toast(t("saved"));shell()},
@@ -392,31 +433,39 @@ const acts={
   const[cs,pv,{PR,CP}]=await Promise.all([getDoc(doc(db,"customers",id)),getDoc(doc(db,"customerPrivate",id)),CD()]);
   const c={...cs.data(),id},p=pv.data()||{},ps=PR.filter(x=>x.custId===id).map(x=>({x,s:sch(x,CP.filter(y=>y.pid===x.id))}));
   const ac=ps.filter(o=>!o.s.done),dn=ps.filter(o=>o.s.done);
-  const card=o=>`<div class=card><b>${esc(o.x.name)}</b><small>${t("ref")}: ${esc(o.x.refName||"—")} · ${fmt(o.x.sell)}</small><div class=bar><i style="width:${Math.min(100,o.s.paid/(o.x.sell||1)*100)}%"></i></div><small>${t("paid")} ${fmt(o.s.paid)} · ${t("due")} ${fmt(o.x.sell-o.s.paid)}</small>${!o.s.done&&o.s.nx?`<small>${t("next")}: ${o.s.nx.k} — ${fmt(o.x.emi)}</small>`:""}<button class=sm data-a=pd data-i=${o.x.id}>${t("details")}</button>${o.s.done?"":`<button class=sm data-a=ci data-i=${o.x.id}>${t("payInst")}</button>`}</div>`;
+  const card=o=>`<div class=card><b>${esc(o.x.name)}</b><small>${t("ref")}: ${esc(o.x.refName||"—")} · ${fmt(o.x.sell)}</small><div class=bar><i style="width:${Math.min(100,(o.s.paid+o.s.disc)/(o.x.sell||1)*100)}%"></i></div><small>${t("paid")} ${fmt(o.s.paid)} · ${t("due")} ${fmt(o.s.due)}</small>${!o.s.done&&o.s.nx?`<small>${t("next")}: ${o.s.nx.k} — ${fmt(o.x.emi)}</small>`:""}<button class=sm data-a=pd data-i=${o.x.id}>${t("details")}</button>${o.s.done?"":`<button class=sm data-a=ci data-i=${o.x.id}>${t("payInst")}</button>`}</div>`;
   M(`<h3>${esc(c.name)} <span class="tag approved">${c.cid||"—"}</span></h3>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}${p.nidImg?`<img class=th src="${p.nidImg}" data-a=zm>`:""}
-  <p>📞 ${esc(c.phone)}<br>🏠 ${esc(p.address)}<br>🪪 ${esc(p.nid)}<br>💼 ${esc(p.job)} — ${esc(p.post)}, ${t("salary")} ${fmt(p.salary)}<br>🤝 ${t("guar")}: ${esc([p.gname,p.gmem].filter(Boolean).join(" / ")||"—")} ${esc(p.gphone||"")}</p>
-  <button data-a=np data-i=${id}>+ ${t("newProd")}</button>${ac.length?`<button class=ghost data-a=cp data-i=${id}>💸 ${t("payInst")}</button>`:""}
+  <div class=kv><span>${t("phone")}</span><b>${esc(c.phone||"—")}</b><span>${t("address")}</span><b>${esc(p.address||"—")}</b><span>${t("cNid")}</span><b>${esc(p.nid||"—")}</b><span>${t("cJob")}</span><b>${esc(p.job||"—")}${p.post?" — "+esc(p.post):""}</b><span>${t("cSal")}</span><b>${fmt(p.salary)}</b><span>${t("guar")}</span><b>${esc([p.gname,p.gmem].filter(Boolean).join(" / ")||"—")} ${esc(p.gphone||"")}</b></div>
+  <button data-a=np data-i=${id}>+ ${t("newProd")}</button>${ac.length?`<button class=ghost data-a=cp data-i=${id}>${ic("pay",16)}${t("payInst")}</button>`:""}
   <h3>${t("active")} (${nn(ac.length)})</h3>${ac.map(card).join("")||`<p class=mut>—</p>`}
   <h3>${t("paidList")} (${nn(dn.length)})</h3>${dn.map(card).join("")||`<p class=mut>—</p>`}
   <button class=red data-a=dc data-i=${id}>${t("delCust")}</button>`);
  },
- async cp(id){const{PR,CP}=await CD();const a=PR.filter(x=>x.custId===id&&!sch(x,CP.filter(y=>y.pid===x.id)).done);M(`<h3>${t("payInst")}</h3><label>${t("selProd")}</label><select id=sp>${a.map(x=>`<option value=${x.id}>${esc(x.name)} — ${fmt(x.emi)}/${t("mo")}</option>`).join("")}</select><label>${t("amount")}</label><input id=da type=number inputmode=numeric><label>${t("pdate")}</label><input id=dd type=date value="${today()}"><button data-a=cp2>${t("save")}</button>`)},
+ async cp(id){const{PR,CP}=await CD(),a=PR.filter(x=>x.custId===id).map(x=>({x,s:sch(x,CP.filter(y=>y.pid===x.id))})).filter(o=>!o.s.done);M(`<h3>${t("payInst")}</h3><label>${t("selProd")}</label><select id=sp>${a.map(o=>`<option value=${o.x.id}>${esc(o.x.name)} — ${t("due")} ${fmt(o.s.due)} · ${fmt(o.x.emi)}/${t("mo")}</option>`).join("")}</select>${payFields(0,0)}<button data-a=cp2>${t("save")}</button>`)},
  cp2(){return acts.ci2($("#sp").value)},
- ci(id){dm(t("payInst"),"ci2",id)},
- async ci2(pid){const a=+$("#da").value,d=$("#dd").value;if(!a||!d)return toast(t("needAD"));const s=await getDoc(doc(db,"products",pid));await addDoc(collection(db,"customerPayments"),{custId:s.exists()?s.data().custId:pid.slice(0,-2),pid,amount:a,date:new Date(d+"T12:00:00").getTime(),by:me.name});toast(t("instNote"));acts.pd(pid)},
- async pd(pid){
-  const{PR,CP}=await CD(),x=PR.find(y=>y.id===pid);if(!x)return closeM();
-  const cps=CP.filter(y=>y.pid===pid).sort((a,b)=>b.date-a.date),s=sch(x,cps);
-  M(`<h3>${esc(x.name)}</h3><p>${esc(x.custName||"")} ${x.cid?`<span class="tag approved">${x.cid}</span>`:""}<br>${t("ref")}: ${esc(x.refName||"—")}</p>
-  <div class=card><small>${t("wholesale")} <span class=mk data-v="${fmt(x.buy)}" data-a=mk>👁 ${t("show")}</span> · ${t("retailCost")} <span class=mk data-v="${fmt(x.retail)}" data-a=mk>👁 ${t("show")}</span></small><small>${t("totalPrice")} ${fmt(x.sell)} · ${t("downS")} ${fmt(x.down)}</small><small>${nn(x.months)} ${t("mo")} × ${fmt(x.emi)}</small><b>${t("paid")} ${fmt(s.paid)} · ${t("due")} ${fmt(x.sell-s.paid)}</b></div>
-  ${s.done?"":`<button data-a=ci data-i=${pid}>+ ${t("payInst")}</button>`}
-  <h3>${t("history")} (${nn(cps.length)})</h3>${cps.map(y=>`<div class=row><div><b>${fmt(y.amount)}</b><small>${dt8(y.date)}${y.hist?" · ✏️":""}</small></div><div><button class="sm ghost" data-a=ep data-i=${y.id}>✏️</button><button class="sm red" data-a=dcp data-i=${y.id}>✕</button></div></div>`).join("")||`<p class=mut>${t("noInst")}</p>`}
-  <details><summary>${t("allMonths")} (${nn(s.rows.length)})</summary><table><tr><th>${t("month")}</th><th>${t("inst")}</th><th></th></tr>${s.rows.map(r=>`<tr><td>${r.k}</td><td>${fmt(x.emi)}</td><td>${stTxt(r)}</td></tr>`).join("")}</table></details>
-  <button class=ghost data-a=cd data-i=${x.custId}>${t("custProfile")}</button><button class=red data-a=dpr data-i=${pid}>${t("delProd")}</button>`);
- },
+ async ci(id){const{PR,CP}=await CD(),x=PR.find(y=>y.id===id);if(!x)return;const s=sch(x,CP.filter(y=>y.pid===id));M(`<h3>${t("payInst")} — ${esc(x.name)}</h3><div class=card><div class=kv><span>${t("due")}</span><b>${fmt(s.due)}</b><span>${t("emi")}</span><b>${fmt(x.emi)}</b></div></div><div class=chips><button class="sm ghost" data-a=fill data-i=${x.emi}>${t("oneMo")}</button><button class="sm ghost" data-a=fill data-i=${s.due}>${t("fullDue")}</button></div>${payFields(x.emi,s.due)}<button data-a=ci2 data-i=${id}>${t("save")}</button>`)},
+ fill(i){const el=$("#da");el.value=i;el.dispatchEvent(new Event("input",{bubbles:true}))},
+ async ci2(pid){
+  const a=+$("#da").value,d=$("#dd").value,stl=$("#stl").checked;
+  if(!a||!d)return toast(t("needAD"));
+  const{PR,CP}=await CD(),x=PR.find(y=>y.id===pid);if(!x)return;
+  const due=sch(x,CP.filter(y=>y.pid===pid)).due;
+  if(a>due)return toast(t("overDue")+" "+fmt(due));
+  const disc=stl?due-a:0;
+  if(stl){if(!confirm(disc>0?t("cfDisc").replace("{a}",fmt(a)).replace("{d}",fmt(disc)):t("cfFull").replace("{a}",fmt(a))))return}
+  else if(a!==due&&a%x.emi!==0&&!confirm(t("warnAmt").replace("{e}",fmt(x.emi)).replace("{a}",fmt(a))))return;
+  await addDoc(collection(db,"customerPayments"),{custId:x.custId,pid,amount:a,date:new Date(d+"T12:00:00").getTime(),by:me.name,...(stl?{settle:true,discount:disc}:{})});
+  if(stl)await updateDoc(doc(db,"products",pid),{settled:true,discount:(+x.discount||0)+disc});
+  toast(t("instNote"));acts.pd(pid)},
  async ep(id){const y=(await getDoc(doc(db,"customerPayments",id))).data();M(`<h3>${t("editInst")}</h3><label>${t("amount")}</label><input id=da type=number inputmode=numeric value="${y.amount}"><label>${t("pdate")}</label><input id=dd type=date value="${new Date(y.date-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}"><button data-a=ep2 data-i=${id}>${t("save")}</button>`)},
- async ep2(id){const r=doc(db,"customerPayments",id),y=(await getDoc(r)).data(),a=+$("#da").value,d=$("#dd").value;if(!a||!d)return toast(t("needAD"));await updateDoc(r,{amount:a,date:new Date(d+"T12:00:00").getTime(),hist:[...(y.hist||[]),{a:y.amount,d:y.date,at:Date.now(),by:me.name}]});toast(t("collectNote"));acts.pd(y.pid||y.custId+"-1")},
- async dcp(id){if(!confirm(t("confirmDel")))return;const r=doc(db,"customerPayments",id),y=(await getDoc(r)).data();await deleteDoc(r);acts.pd(y.pid||y.custId+"-1")},
+ async ep2(id){
+  const r=doc(db,"customerPayments",id),y=(await getDoc(r)).data(),a=+$("#da").value,d=$("#dd").value,pid=y.pid||y.custId+"-1";
+  if(!a||!d)return toast(t("needAD"));
+  const upd={amount:a,date:new Date(d+"T12:00:00").getTime(),hist:[...(y.hist||[]),{a:y.amount,d:y.date,at:Date.now(),by:me.name}]};
+  if(y.settle){const pr=doc(db,"products",pid),x=(await getDoc(pr)).data(),total=y.amount+(+y.discount||0),nd=total-a;if(nd<0)return toast(t("overDue")+" "+fmt(total));upd.discount=nd;await updateDoc(pr,{discount:Math.max(0,(+x.discount||0)-(+y.discount||0)+nd)})}
+  else{const{PR,CP}=await CD(),x=PR.find(z=>z.id===pid);if(x){const due=sch(x,CP.filter(z=>z.pid===pid&&z.id!==id)).due;if(a>due)return toast(t("overDue")+" "+fmt(due));if(a!==due&&a%x.emi!==0&&!confirm(t("warnAmt").replace("{e}",fmt(x.emi)).replace("{a}",fmt(a))))return}}
+  await updateDoc(r,upd);toast(t("collectNote"));acts.pd(pid)},
+ async dcp(id){if(!confirm(t("confirmDel")))return;const r=doc(db,"customerPayments",id),y=(await getDoc(r)).data(),pid=y.pid||y.custId+"-1";if(y.settle){const pr=doc(db,"products",pid),x=(await getDoc(pr)).data();await updateDoc(pr,{settled:false,discount:Math.max(0,(+x.discount||0)-(+y.discount||0))})}await deleteDoc(r);acts.pd(pid)},
  async dpr(pid){if(!confirm(t("confirmDelProd")))return;const CP=await list("customerPayments",where("pid","==",pid)),leg=await list("customerPayments",where("custId","==",pid.slice(0,-2)));await Promise.all([...CP,...leg.filter(x=>!x.pid&&pid.endsWith("-1"))].map(x=>deleteDoc(doc(db,"customerPayments",x.id))));await deleteDoc(doc(db,"products",pid));closeM();toast(t("deleted"));shell()},
  async dc(id){if(!confirm(t("confirmDelCust")))return;const[CP,PR]=await Promise.all([list("customerPayments",where("custId","==",id)),list("products",where("custId","==",id))]);await Promise.all([...CP.map(x=>deleteDoc(doc(db,"customerPayments",x.id))),...PR.map(x=>deleteDoc(doc(db,"products",x.id)))]);await deleteDoc(doc(db,"customerPrivate",id));await deleteDoc(doc(db,"customers",id));closeM();toast(t("deleted"));shell()}
 };
@@ -430,6 +479,7 @@ async function savP(c){
 applyTheme();
 document.addEventListener("input",e=>{const i=e.target.id;
  if(i==="q"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll("[data-s]").forEach(el=>el.style.display=el.dataset.s.includes(q)?"":"none")}
+ if(i==="da"){const h=$("#amh");if(h){const a=+e.target.value,E=+h.dataset.e,Dd=+h.dataset.d;h.className="hint";h.textContent="";if(a&&E){if(a>Dd){h.textContent=t("overDue")+" "+fmt(Dd);h.className="hint bad"}else if(a===Dd)h.textContent=t("eqDue");else if(a%E===0)h.textContent="= "+nn(a/E)+" "+t("moInst");else{h.textContent=t("chkAmt");h.className="hint bad"}}}}
  if(["sl","dn","mn"].includes(i)){const s=+$("#sl").value,d=+$("#dn").value||0,m=+$("#mn").value,h=$("#emh");if(h)h.textContent=s&&m?t("emi")+": "+fmt(Math.ceil((s-d)/m)):""}});
 document.addEventListener("click",async e=>{const a=e.target.closest("[data-a]");if(!a)return;try{await acts[a.dataset.a]?.(a.dataset.i,a,e)}catch(x){toast(t("err")+x.message)}});
 </script></body></html>
