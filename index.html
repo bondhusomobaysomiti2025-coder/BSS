@@ -123,7 +123,7 @@ nav a.on{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,updatePassword,reauthenticateWithCredential,EmailAuthProvider,verifyBeforeUpdateEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,collection,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,deleteField,collection,query,where,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===== Firebase চাবি ===== */
 const cfg={apiKey:"AIzaSyAUsyTd5FWX7_bqL7ss89t6-Ppfi_CDoMw",authDomain:"bondhu-somobay-932b1.firebaseapp.com",projectId:"bondhu-somobay-932b1",storageBucket:"bondhu-somobay-932b1.firebasestorage.app",messagingSenderId:"261134831596",appId:"1:261134831596:web:fb267866ac52a9a101bac9"};
@@ -132,7 +132,7 @@ const ADMIN_EMAIL="bondhusomobaysomiti2025@gmail.com";
 
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 let lang=localStorage.getItem("bss_lang")||"bn",B={};try{B=JSON.parse(localStorage.getItem("bss_b")||"{}")}catch(e){}
-let me=null,S={mode:"closed",openUntil:0,...B},tab="",sub="",regName="",mode="in";
+let me=null,S={mode:"closed",openUntil:0,...B},tab="",sub="",pid="",regName="",mode="in";
 const $=s=>document.querySelector(s),A=$("#app");
 const en=()=>lang==="en",loc=()=>en()?"en-US":"bn-BD";
 const D={
@@ -169,7 +169,7 @@ manual:["ম্যানুয়াল","manual"],noteL:["নোট","Note"],no
 extend:["মেয়াদ বাড়ান","Extend term"],extMonths:["কত মাস বাড়াবেন","Months to add"],extraChg:["বাড়তি চার্জ/মুনাফা (টাকা)","Extra charge / profit (amount)"],extNote:["দেরিতে পরিশোধের কারণে বাড়তি চার্জ থাকলে লিখুন, এটা মোট দামে যোগ হবে।","If a late-payment charge applies, enter it. It is added to the total price."],extHist:["মেয়াদ বাড়ানোর ইতিহাস","Term extensions"],
 perM:["মাসিক","Monthly"],perY:["বার্ষিক","Yearly"],perA:["সব সময়","All time"],totIn:["মোট প্রাপ্তি","Total received"],totOut:["মোট ব্যয়","Total spent"],netCash:["নিট নগদ","Net cash"],rcvMem:["সদস্যদের জমা","Member deposits"],rcvCust:["গ্রাহক থেকে আদায় (ডাউন ও কিস্তি)","Customer collections (down & installments)"],memFineT:["সদস্য জরিমানা","Member fines"],custFineT:["গ্রাহক জরিমানা","Customer fines"],outProd:["পণ্য ক্রয় (পাইকারি)","Product purchases (wholesale)"],outExtra:["অতিরিক্ত খরচ","Extra expenses"],
 expTitle:["অতিরিক্ত খরচ","Extra expenses"],addExp:["খরচ যোগ করুন","Add expense"],expCat:["খরচের ধরন","Expense type"],noExp:["এই সময়ে কোনো খরচ নেই","No expenses in this period"],byMember:["সদস্যভিত্তিক জমা","Deposits by member"],overall:["সার্বিক অবস্থা (সব সময়)","Overall position (all time)"],cat_transport:["গাড়ি ভাড়া","Transport"],cat_snacks:["চা-নাস্তা","Refreshments"],cat_other:["অন্যান্য","Other"],noPeriod:["এই সময়ে কিছু নেই","Nothing in this period"],
-rpT:["রিপোর্ট","Report"],rpOn:["তৈরির তারিখ","Generated"],rpSum:["সারসংক্ষেপ","Summary"],rpDate:["তারিখ","Date"],rpKind:["ধরন","Type"],rpName:["নাম ও বিবরণ","Name & details"],rpTot:["মোট","Total"],rpPdf:["PDF","PDF"],rpJpg:["JPG","JPG"],rpPrn:["প্রিন্ট","Print"],fRange:["তারিখ থেকে–পর্যন্ত","Date range"],fStat:["পণ্যের অবস্থা","Product status"],fMeth:["জমার মাধ্যম","Payment method"],fRef:["রেফারেন্স সদস্য","Referred by"],stA:["চলমান","Active"],stD:["পরিশোধিত","Paid"],stL:["বকেয়া/বিলম্বিত","Overdue"],kMem:["সদস্য জমা","Member deposit"],kCust:["গ্রাহক কিস্তি","Customer installment"],kProd:["পণ্য ক্রয়-বিক্রয়","Product sale"],kExp:["খরচ","Expense"],kFine:["জরিমানা","Fines"],quick:["দ্রুত কাজ","Quick access"],overview:["আর্থিক সারাংশ","Financial overview"],recent:["সাম্প্রতিক কার্যক্রম","Recent activity"],nAll:["সব দেখুন","View all"],dashT:["ড্যাশবোর্ড","Dashboard"],about:["সমিতির পরিচিতি ও ছবি","About & photos"],bioBn:["সমিতি সম্পর্কে (বাংলা)","About (Bangla)"],bioEn:["সমিতি সম্পর্কে (ইংরেজি)","About (English)"],photosL:["ছবি যোগ করুন (সর্বোচ্চ ৬টি)","Add photos (max 6)"],filter:["ফিল্টার","Filter"],fWhat:["কী দেখবেন","What to view"],fAll:["সব হিসাব","Everything"],fProd:["পণ্য","Product"],fWhen:["সময়","Period"],fApply:["প্রয়োগ করুন","Apply"],fReset:["রিসেট","Reset"],fNow:["এই মাস","This month"],prodCnt:["পণ্য সংখ্যা","Products count"],fPick:["পণ্যের নাম","Product name"],cardTap:["ক্লিক করে বিস্তারিত দেখুন","Tap for details"],instNote:["কিস্তি জমা হয়েছে","Installment saved"],pdate:["জমার তারিখ","Payment date"],collectNote:["আপডেট হয়েছে","Updated"]
+rpT:["রিপোর্ট","Report"],rpOn:["তৈরির তারিখ","Generated"],rpSum:["সারসংক্ষেপ","Summary"],rpDate:["তারিখ","Date"],rpKind:["ধরন","Type"],rpName:["নাম ও বিবরণ","Name & details"],rpTot:["মোট","Total"],rpPdf:["PDF","PDF"],rpJpg:["JPG","JPG"],rpPrn:["প্রিন্ট","Print"],fRange:["তারিখ থেকে–পর্যন্ত","Date range"],fStat:["পণ্যের অবস্থা","Product status"],fMeth:["জমার মাধ্যম","Payment method"],fRef:["রেফারেন্স সদস্য","Referred by"],stA:["চলমান","Active"],stD:["পরিশোধিত","Paid"],stL:["বকেয়া/বিলম্বিত","Overdue"],kMem:["সদস্য জমা","Member deposit"],kCust:["গ্রাহক কিস্তি","Customer installment"],kProd:["পণ্য ক্রয়-বিক্রয়","Product sale"],kExp:["খরচ","Expense"],kFine:["জরিমানা","Fines"],quick:["দ্রুত কাজ","Quick access"],overview:["আর্থিক সারাংশ","Financial overview"],recent:["সাম্প্রতিক কার্যক্রম","Recent activity"],nAll:["সব দেখুন","View all"],mprof:["সদস্যের প্রোফাইল","Member profile"],rst:["সব তথ্য রিসেট","Reset all data"],rstD:["সুপার অ্যাডমিন বাদে সব সদস্য, অ্যাডমিন, জমা, গ্রাহক, পণ্য, কিস্তি, খরচ, নোটিশ ও মেসেজ মুছে যাবে। সমিতির নাম, লোগো, ছবি ও সেটিংস থাকবে। এটা আর ফেরানো যাবে না।","Everything except the super admin will be deleted: members, admins, deposits, customers, products, installments, expenses, notices and messages. Name, logo, photos and settings stay. This cannot be undone."],rstTy:["নিশ্চিত করতে ইংরেজিতে RESET লিখুন","Type RESET to confirm"],rstB:["সব মুছে ফেলুন","Erase everything"],rstC:["সত্যিই সব মুছে ফেলবেন?","Really erase everything?"],rstOk:["রিসেট সম্পন্ন হয়েছে","Reset complete"],dashT:["ড্যাশবোর্ড","Dashboard"],about:["সমিতির পরিচিতি ও ছবি","About & photos"],bioBn:["সমিতি সম্পর্কে (বাংলা)","About (Bangla)"],bioEn:["সমিতি সম্পর্কে (ইংরেজি)","About (English)"],photosL:["ছবি যোগ করুন (সর্বোচ্চ ৬টি)","Add photos (max 6)"],filter:["ফিল্টার","Filter"],fWhat:["কী দেখবেন","What to view"],fAll:["সব হিসাব","Everything"],fProd:["পণ্য","Product"],fWhen:["সময়","Period"],fApply:["প্রয়োগ করুন","Apply"],fReset:["রিসেট","Reset"],fNow:["এই মাস","This month"],prodCnt:["পণ্য সংখ্যা","Products count"],fPick:["পণ্যের নাম","Product name"],cardTap:["ক্লিক করে বিস্তারিত দেখুন","Tap for details"],instNote:["কিস্তি জমা হয়েছে","Installment saved"],pdate:["জমার তারিখ","Payment date"],collectNote:["আপডেট হয়েছে","Updated"]
 };
 const t=k=>(D[k]||[k,k])[en()?1:0];
 const nn=n=>Number(n||0).toLocaleString(loc());
@@ -196,7 +196,7 @@ vis:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy=
 user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
 fin:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
 adm:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-filter:'<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',about:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+filter:'<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',rst:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',about:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
 lang:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'};
 const ic=(k,z=22)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||""}</svg>`;
 const EM={"auth/invalid-credential":"eCred","auth/email-already-in-use":"eUsed","auth/weak-password":"eWeak","auth/invalid-email":"eMail","auth/network-request-failed":"eNet","auth/wrong-password":"eCred","auth/requires-recent-login":"eRecent"};
@@ -214,7 +214,7 @@ const isM=u=>u.role==="member"||u.role==="admin";
 const isSU=u=>u.email===ADMIN_EMAIL,isMM=u=>isM(u)&&!isSU(u),isSup=()=>auth.currentUser?.email===ADMIN_EMAIL;
 let mo=false,skipP=0,TS=[],FC=[],FL={sc:"all",who:"",wn:"",pn:"",cat:"",meth:"",ref:"",rn:"",stat:"",from:"",to:"",t:"m",m:nowM(),y:String(new Date().getFullYear())};
 const ask=msg=>new Promise(r=>{const d=document.createElement("div");d.className="ov z";d.innerHTML=`<div class=dlg><p>${esc(msg)}</p><div class=dbt><button class=ghost data-k=0>${t("cancel")}</button><button data-k=1>${t("confirm")}</button></div></div>`;d.onclick=e=>{const k=e.target.dataset?.k;if(k!==undefined){d.remove();r(k==="1")}else if(e.target===d){d.remove();r(false)}};document.body.append(d)});
-async function go(nt,ns=""){if(nt===tab&&ns===sub)return;TS.push({tab,sub});history.pushState({n:1},"");tab=nt;sub=ns;await loadS();shell()}
+async function go(nt,ns="",id=""){if(nt===tab&&ns===sub&&id===pid)return;TS.push({tab,sub,pid});if(mo){rm();mo=false;history.replaceState({n:1},"")}else history.pushState({n:1},"");tab=nt;sub=ns;pid=id;await loadS();shell()}
 const dtm=x=>new Date(x).toLocaleString(loc(),{dateStyle:"short",timeStyle:"short"});
 const store=()=>localStorage.setItem("bss_b",JSON.stringify({name:S.name,nameEn:S.nameEn,logo:S.logo,theme:S.theme}));
 const setL=l=>{lang=l;localStorage.setItem("bss_lang",lang);if(me){me.lang=l;updateDoc(doc(db,"users",me.id),{lang}).catch(()=>{});shell()}else login()};
@@ -285,7 +285,7 @@ onAuthStateChanged(auth,async u=>{
   if(me.role==="admin"&&!me.mid&&!isSU(me)){try{const U=await list("users");me.mid=pad("M",maxN(U,"mid")+1);await updateDoc(r,{mid:me.mid})}catch(e){}}
   if(me.lang){lang=me.lang;localStorage.setItem("bss_lang",lang)}
   if(isM(me))await loadS();
-  tab="home";sub="";TS=[];history.replaceState({n:0},"");shell();
+  tab="home";sub="";pid="";TS=[];history.replaceState({n:0},"");shell();
  }catch(e){A.innerHTML=`<div class=box><p class=err>${t("err")}${esc(e.message)}</p><p class=mut>${t("rulesHint")}</p><button data-a=lo>${t("out")}</button></div>`}
 });
 
@@ -381,22 +381,36 @@ const V={
   $("#v").innerHTML=`<h3>${t("pendingMem")}</h3>${U.map(u=>`<div class=row><div>${av(u.photo,u.name)}<b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><div><button class=sm data-a=um data-i=${u.id}>${t("approve")}</button><button class="sm red" data-a=ub data-i=${u.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noReq")}</p>`}<h3>${t("payAppr")}</h3>${P.map(p=>`<div class=card><b>${esc(p.name)}</b> ${p.mid?`<span class="tag approved">${mf(p.mid)}</span>`:""} — ${fmt(p.amount)}${+p.fine?` + ${t("fine")} ${fmt(p.fine)}`:""}<small>${esc(p.month)} · ${t(p.method)} ${esc(p.ref||"")} · ${dt8(p.createdAt)}</small>${p.photo?`<img class=th src="${p.photo}" data-a=zm>`:""}<div><button class=sm data-a=pa data-i=${p.id}>${t("approve")}</button><button class="sm red" data-a=pr data-i=${p.id}>${t("reject")}</button></div></div>`).join("")||`<p class=mut>${t("noPending")}</p>`}`;
  },
  async mem(){
+  if(sub==="mprof")return V.mprof(pid);
   const ad=me.role==="admin";
   const[U0,P]=await Promise.all([list("users"),list("payments",where("status","==","approved"))]);
   if(ad)await ensureMid(U0);
   const tt={},ff={};P.forEach(p=>{tt[p.uid]=(tt[p.uid]||0)+(+p.amount||0);ff[p.uid]=(ff[p.uid]||0)+(+p.fine||0)});
-  $("#v").innerHTML=fb()+(U0.filter(isMM).sort((a,b)=>(a.mid||"").localeCompare(b.mid||"")).map(u=>`<div class=card data-s="${esc((u.name+" "+mf(u.mid)+" "+(ad?u.email+" "+(u.phone||""):"")).toLowerCase())}">${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${mf(u.mid)||"—"}</span>${u.role==="admin"?` <span class="tag pending">${t("adminTag")}</span>`:""}<small>${ad?esc(u.email)+" "+esc(u.phone||""):""}</small><p>${t("totalDep")}: <b>${fmt(tt[u.id])}</b> · ${t("fine")}: ${fmt(ff[u.id])}</p><button class=sm data-a=mp data-i=${u.id}>${t("profile")}</button>${ad?`<button class="sm" data-a=ad data-i=${u.id}>+ ${t("addInst")}</button><button class="sm ghost" data-a=mg data-i=${u.id}>${ic("msgs",15)}</button>`:""}</div>`).join("")||`<p class=mut>${t("noMem")}</p>`);
+  $("#v").innerHTML=fb()+(U0.filter(isMM).sort((a,b)=>(a.mid||"").localeCompare(b.mid||"")).map(u=>`<div class=card data-s="${esc((u.name+" "+mf(u.mid)+" "+(ad?u.email+" "+(u.phone||""):"")).toLowerCase())}"><span data-a=mp data-i=${u.id} style="cursor:pointer;display:block">${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${mf(u.mid)||"—"}</span></span>${u.role==="admin"?` <span class="tag pending">${t("adminTag")}</span>`:""}<small>${ad?esc(u.email)+" "+esc(u.phone||""):""}</small><p>${t("totalDep")}: <b>${fmt(tt[u.id])}</b> · ${t("fine")}: ${fmt(ff[u.id])}</p>${ad?`<button class="sm" data-a=ad data-i=${u.id}>+ ${t("addInst")}</button><button class="sm ghost" data-a=mg data-i=${u.id}>${ic("msgs",15)}</button>`:""}</div>`).join("")||`<p class=mut>${t("noMem")}</p>`);
  },
  async cust(){
   const{C,PR,CP}=await CD();
   $("#v").innerHTML=fb()+`<button class=fab data-a=nc>+ ${t("newCust")}</button>`+(C.map(c=>{const ps=PR.filter(p=>p.custId===c.id),ss=ps.map(p=>sch(p,CP.filter(x=>x.pid===p.id))),due=ss.reduce((s,x)=>s+x.due,0),ac=ss.filter(s=>!s.done).length;return`<div class=card data-a=cd data-i=${c.id} data-s="${esc((c.name+" "+(c.cid||"")+" "+(c.phone||"")+" "+ps.map(p=>p.name).join(" ")).toLowerCase())}"><b>${esc(c.name)}</b> <span class="tag approved">${c.cid||"—"}</span><small>${esc(c.phone||"")} · ${nn(ps.length)} ${t("products")} (${nn(ac)} ${t("active")})</small><small>${t("due")}: ${fmt(due)}</small></div>`}).join("")||`<p class=mut>${t("noCust")}</p>`);
  },
+ async mprof(id){
+  const ad=me.role==="admin",own=id===me.id;
+  const[us,P]=await Promise.all([getDoc(doc(db,"users",id)),list("payments",where("uid","==",id),...(ad||own?[]:[where("status","==","approved")]))]);
+  const u=us.data();if(!ad&&!own)P.forEach(x=>{x.photo="";x.ref=""});P.sort((a,b)=>b.createdAt-a.createdAt);
+  const ap=P.filter(p=>p.status==="approved"),mo={};ap.forEach(p=>{const x=mo[p.month]||(mo[p.month]={a:0,f:0});x.a+=+p.amount||0;x.f+=+p.fine||0});
+  let refs="";if(ad){const R=await list("products",where("refUid","==",id));refs=R.length?`<details><summary>${t("refd")} (${nn(R.length)})</summary>${R.map(p=>`<div class=row><div><b>${esc(p.custName||"")}</b><small>${esc(p.name)} · ${fmt(p.sell)}</small></div></div>`).join("")}</details>`:""}
+  $("#v").innerHTML=`<button class="sm ghost" data-a=bk style="margin:0 0 8px">← ${t("back")}</button><details><summary>${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${mf(u.mid)||"—"}</span></summary><div class=kv>${ad||own?`<span>${t("email")}</span><b>${esc(u.email)}</b><span>${t("phone")}</span><b>${esc(u.phone||"—")}</b><span>${t("address")}</span><b>${esc(u.address||"—")}</b>`:""}<span>${t("joined")}</span><b>${dt8(u.createdAt)}</b></div></details>
+  <div class=grid><div class=card><small>${t("totalDep")}</small><h3>${fmt(sum(ap,"amount"))}</h3></div><div class=card><small>${t("fineTot")}</small><h3>${fmt(sum(ap,"fine"))}</h3></div></div>
+  ${ad||own?`<button data-a=ad data-i=${id}>+ ${ad?t("addInst"):t("payInst")}</button>`:""}${ad&&!own?`<button class=ghost data-a=mg data-i=${id}>${ic("msgs",16)}${t("msgs")}</button>`:""}${refs}
+  <h3>${t("monthWise")}</h3><table><tr><th>${t("month")}</th><th>${t("inst")}</th><th>${t("fine")}</th></tr>${Object.keys(mo).sort().reverse().map(k=>`<tr><td>${k}</td><td>${fmt(mo[k].a)}</td><td>${fmt(mo[k].f)}</td></tr>`).join("")}</table>
+  <h3>${t("history")}</h3>${P.map(p=>payRow(p,ad)).join("")||`<p class=mut>${t("noDep")}</p>`}`;
+ },
+ async rst(){$("#v").innerHTML=`<div class=card><h3 style="color:var(--r)">⚠ ${t("rst")}</h3><p>${t("rstD")}</p><label>${t("rstTy")}</label><input id=rcf placeholder=RESET><button class=red data-a=rsgo>${t("rstB")}</button></div>`},
  async calc(){
   $("#v").innerHTML=`<div class=card><h3>${t("calcT")}</h3><label>${t("prodPrice")}</label><input id=kp type=number inputmode=numeric><label>${t("downType")}</label><select id=kt><option value=pct>${t("pct")}</option><option value=amt>${t("amt")}</option></select><input id=kd type=number inputmode=decimal placeholder="${t("downVal")}" value=20><label>${t("months")}</label><input id=km type=number value=4><label>${t("profitPct")}</label><input id=kr type=number inputmode=decimal value="${S.profit??10}"><select id=kb><option value=tot ${S.pbasis!=="yr"?"selected":""}>${t("pTot")}</option><option value=yr ${S.pbasis==="yr"?"selected":""}>${t("pYr")}</option></select><label>${t("firstMonth")}</label><input id=ks type=month value="${nowM()}"><button data-a=cc>${t("calcBtn")}</button><button class=ghost data-a=cs>${t("saveProfit")}</button></div><div id=cr></div>`;
  },
  async set(){
   if(sub&&V[sub]){await V[sub]();$("#v").insertAdjacentHTML("afterbegin",`<button class="sm ghost" data-a=gs data-i="" style="margin:0 0 8px">${t("back")}</button>`);return}
-  const ad=me.role==="admin",L=ad?[["brand"],["about"],["theme"],["appr"],["note"],["msgs"],["calc"],["fin"],["vis"],...(isSup()?[["adm"]]:[])]:[["note"]];
+  const ad=me.role==="admin",L=ad?[["brand"],["about"],["theme"],["appr"],["note"],["msgs"],["calc"],["fin"],["vis"],...(isSup()?[["adm"],["rst"]]:[])]:[["note"]];
   $("#v").innerHTML=`<div class=row data-a=pf><b>${ic("user",20)}${t("myProfile")}</b><span class=chev>›</span></div><div class=card><h3>${t("lang")}</h3><button class="sm ${en()?"ghost":""}" data-a=sl data-i=bn>বাংলা</button><button class="sm ${en()?"":"ghost"}" data-a=sl data-i=en>English</button></div>`+L.map(x=>`<div class=row data-a=gs data-i=${x[0]}><b>${ic(x[0],20)}${t(x[0])}</b><span class=chev>›</span></div>`).join("");
  },
  async adm(){
@@ -433,6 +447,10 @@ const V={
 };
 
 const acts={
+ async rsgo(){if(!isSup())return;if($("#rcf").value.trim()!=="RESET")return toast(t("rstTy"));if(!await ask(t("rstC")))return;
+  for(const c of["payments","customerPayments","products","customerPrivate","customers","expenses","notices","messages"]){const L=await list(c);for(let i=0;i<L.length;i+=20)await Promise.all(L.slice(i,i+20).map(x=>deleteDoc(doc(db,c,x.id))))}
+  const U=await list("users");for(const u of U)if(u.id!==me.id&&!isSU(u))await deleteDoc(doc(db,"users",u.id));
+  await updateDoc(doc(db,"users",me.id),{mid:deleteField()});delete me.mid;toast(t("rstOk"));tab="home";sub="";pid="";TS=[];shell()},
  ct(i,el){[...el.parentNode.children].forEach(x=>x.classList.toggle("on",x===el));$("#cta").style.display=i==="a"?"":"none";$("#ctd").style.display=i==="d"?"":"none"},
  async ec(id){const[cs,pv]=await Promise.all([getDoc(doc(db,"customers",id)),getDoc(doc(db,"customerPrivate",id))]),c=cs.data(),p=pv.data()||{},f=(k,l,v,x="")=>`<label>${t(l)}</label><input id=${k} ${x} value="${esc(v||"")}">`;M(`<h3>${t("editT")} — ${esc(c.name)}</h3>${f("ecn","cName",c.name)}${f("ecf","phone",c.phone,"type=tel")}${f("eca","address",p.address)}${f("ecni","cNid",p.nid)}${f("ecj","cJob",p.job)}${f("ecp","cPost",p.post)}${f("ecs","cSal",p.salary,"type=number")}${f("ecg","gName",p.gname)}${f("ecgf","gPhone",p.gphone,"type=tel")}<label>${t("cPhoto")}</label><input id=ecph type=file accept="image/*"><label>${t("cNidImg")}</label><input id=ecnm type=file accept="image/*"><button data-a=ec2 data-i=${id}>${t("save")}</button>`)},
  async ec2(id){const g=i=>$("#"+i).value.trim();if(!g("ecn"))return toast(t("needName"));const[ph,ni]=await Promise.all([fimg("ecph"),fimg("ecnm")]),d={address:g("eca"),nid:g("ecni"),job:g("ecj"),post:g("ecp"),salary:+g("ecs")||0,gname:g("ecg"),gphone:g("ecgf")};if(ph)d.photo=ph;if(ni)d.nidImg=ni;await updateDoc(doc(db,"customers",id),{name:g("ecn"),phone:g("ecf")});await setDoc(doc(db,"customerPrivate",id),d,{merge:true});const PR=await list("products",where("custId","==",id));await Promise.all(PR.map(x=>updateDoc(doc(db,"products",x.id),{custName:g("ecn")})));toast(t("saved"));acts.cd(id)},
@@ -478,18 +496,8 @@ const acts={
  async dp(id){if(!await ask(t("confirmDel")))return;await deleteDoc(doc(db,"payments",id));closeM();toast(t("deleted"));shell()},
  async pa(id){await updateDoc(doc(db,"payments",id),{status:"approved",by:me.name});toast(t("approvedT"));shell()},
  async pr(id){await updateDoc(doc(db,"payments",id),{status:"rejected",by:me.name});shell()},
- async mp(id){
-  const ad=me.role==="admin",own=id===me.id;
-  const[us,P]=await Promise.all([getDoc(doc(db,"users",id)),list("payments",where("uid","==",id),...(ad||own?[]:[where("status","==","approved")]))]);
-  const u=us.data();if(!ad&&!own)P.forEach(x=>{x.photo="";x.ref=""});P.sort((a,b)=>b.createdAt-a.createdAt);
-  const ap=P.filter(p=>p.status==="approved"),mo={};ap.forEach(p=>{const x=mo[p.month]||(mo[p.month]={a:0,f:0});x.a+=+p.amount||0;x.f+=+p.fine||0});
-  let refs="";if(ad){const R=await list("products",where("refUid","==",id));refs=R.length?`<details><summary>${t("refd")} (${nn(R.length)})</summary>${R.map(p=>`<div class=row><div><b>${esc(p.custName||"")}</b><small>${esc(p.name)} · ${fmt(p.sell)}</small></div></div>`).join("")}</details>`:""}
-  M(`<details><summary>${av(u.photo,u.name)}<b>${esc(u.name)}</b> <span class="tag approved">${mf(u.mid)||"—"}</span></summary><div class=kv>${ad||own?`<span>${t("email")}</span><b>${esc(u.email)}</b><span>${t("phone")}</span><b>${esc(u.phone||"—")}</b><span>${t("address")}</span><b>${esc(u.address||"—")}</b>`:""}<span>${t("joined")}</span><b>${dt8(u.createdAt)}</b></div></details>
-  <div class=grid><div class=card><small>${t("totalDep")}</small><h3>${fmt(sum(ap,"amount"))}</h3></div><div class=card><small>${t("fineTot")}</small><h3>${fmt(sum(ap,"fine"))}</h3></div></div>
-  ${ad||own?`<button data-a=ad data-i=${id}>+ ${ad?t("addInst"):t("payInst")}</button>`:""}${ad&&!own?`<button class=ghost data-a=mg data-i=${id}>${ic("msgs",16)}${t("msgs")}</button>`:""}${refs}
-  <h3>${t("monthWise")}</h3><table><tr><th>${t("month")}</th><th>${t("inst")}</th><th>${t("fine")}</th></tr>${Object.keys(mo).sort().reverse().map(k=>`<tr><td>${k}</td><td>${fmt(mo[k].a)}</td><td>${fmt(mo[k].f)}</td></tr>`).join("")}</table>
-  <h3>${t("history")}</h3>${P.map(p=>payRow(p,ad)).join("")||`<p class=mut>${t("noDep")}</p>`}`);
- },
+ async mp(id){if(tab==="mem"&&sub==="mprof"&&pid===id){if(mo)closeM();return shell()}return go("mem","mprof",id)},
+ bk(){history.back()},
  async rg(id){if(!isSup())return;const u=(await getDoc(doc(db,"users",id))).data();await updateDoc(doc(db,"users",id),{role:u.role==="admin"?"member":"admin"});shell()},
  async um(id){const U=await list("users");await updateDoc(doc(db,"users",id),{role:"member",mid:pad("M",maxN(U,"mid")+1)});toast(t("approvedT"));shell()},
  async ub(id){await updateDoc(doc(db,"users",id),{role:"blocked"});shell()},
@@ -603,5 +611,5 @@ document.addEventListener("input",e=>{const i=e.target.id;
  if(["sl","dn","mn"].includes(i)){const s=+$("#sl").value,d=+$("#dn").value||0,m=+$("#mn").value,h=$("#emh");if(h)h.textContent=s&&m?t("emi")+": "+fmt(Math.ceil((s-d)/m)):""}});
 document.addEventListener("click",async e=>{const a=e.target.closest("[data-a]");if(!a)return;const b=a.tagName==="BUTTON";if(b){if(a.disabled)return;a.disabled=true}try{await acts[a.dataset.a]?.(a.dataset.i,a,e)}catch(x){toast(t("err")+x.message)}finally{if(b)a.disabled=false}});
 document.addEventListener("change",e=>{const i=e.target.id,v=e.target.value;if(i==="fw"){FL.who=v;FL.wn=v?e.target.selectedOptions[0].text:""}if(i==="fpn")FL.pn=v;if(i==="fme")FL.meth=v;if(i==="fst")FL.stat=v;if(i==="frf"){FL.ref=v;FL.rn=v?e.target.selectedOptions[0].text:""}if(i==="ffr")FL.from=v;if(i==="fto")FL.to=v;if(i==="fm2"&&v)FL.m=v;if(i==="fy2"&&v)FL.y=String(v)});
-window.addEventListener("popstate",()=>{document.querySelectorAll(".ov.z").forEach(x=>x.remove());if(skipP>0){skipP--;return}if(mo){mo=false;rm();return}const q=TS.pop();if(q&&me){tab=q.tab;sub=q.sub;shell()}});
+window.addEventListener("popstate",()=>{document.querySelectorAll(".ov.z").forEach(x=>x.remove());if(skipP>0){skipP--;return}if(mo){mo=false;rm();return}const q=TS.pop();if(q&&me){tab=q.tab;sub=q.sub;pid=q.pid||"";shell()}});
 </script></body></html>
